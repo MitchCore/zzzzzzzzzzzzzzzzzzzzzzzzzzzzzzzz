@@ -1,0 +1,572 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KopeykaBlog</title>
+<style>
+*{box-sizing:border-box}
+:root{--blue:#3688ff;--panel:rgba(17,23,35,.94);--muted:#a9b5c8}
+body{
+ margin:0;color:white;font-family:Arial,sans-serif;
+ background:#101522;background-size:cover;background-position:center;
+ background-attachment:fixed;min-height:100vh
+}
+body:before{content:"";position:fixed;inset:0;background:#080d18a8;z-index:-1}
+button,input,textarea{font:inherit}
+button{border:0;border-radius:10px;padding:11px 16px;background:var(--blue);color:white;cursor:pointer;font-weight:bold}
+button:hover{filter:brightness(1.13)}
+button:disabled{opacity:.5;cursor:not-allowed}
+input,textarea{width:100%;padding:12px;border:1px solid #39465b;border-radius:9px;background:#111927;color:white;outline:none}
+textarea{resize:vertical;min-height:90px}
+header{position:sticky;top:0;z-index:10;background:#101722ed;backdrop-filter:blur(15px);border-bottom:1px solid #ffffff18}
+.nav{max-width:1100px;margin:auto;padding:14px 18px;display:flex;align-items:center;gap:14px;justify-content:space-between}
+.logo{font-size:23px;font-weight:900;letter-spacing:-1px}
+.logo span{color:#55a0ff}
+.navright{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.wrap{max-width:1000px;margin:auto;padding:25px 16px}
+.hero{text-align:center;padding:35px 10px 24px}
+.hero h1{font-size:38px;margin:0 0 10px}
+.hero p{color:#c4cede;margin:0}
+.panel{background:var(--panel);border:1px solid #ffffff16;border-radius:16px;padding:20px;margin-bottom:18px;box-shadow:0 12px 40px #0003}
+.hidden{display:none!important}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.row>*{flex:1}
+.authbox{max-width:420px;margin:25px auto}
+.authbox input{margin:7px 0}
+.secondary{background:#29364b}
+.danger{background:#bd414b}
+.post{overflow:hidden;padding:0}
+.cover{width:100%;height:230px;object-fit:cover;background:#202a3a;display:block}
+.postbody{padding:18px}
+.post h2{margin:0 0 9px;font-size:23px}
+.post p{color:#d1d9e6;line-height:1.55;white-space:pre-wrap}
+.postmeta{font-size:13px;color:var(--muted);margin:10px 0}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.actions button{background:#29364b}
+.actions button.active{background:#174f9c}
+.actions .download{background:#19865a}
+.comments{border-top:1px solid #ffffff18;margin-top:18px;padding-top:16px}
+.comment{background:#111927;border-radius:10px;padding:12px;margin:10px 0}
+.comment .comment{margin-left:20px}
+.comment p{margin:9px 0;white-space:pre-wrap}
+.comment button{padding:7px 10px;font-size:12px}
+.commentform{display:flex;gap:8px;margin-top:12px}
+.commentform input{flex:1;min-width:0}
+.modal{position:fixed;inset:0;background:#000b;z-index:30;display:flex;align-items:center;justify-content:center;padding:15px}
+.modalbox{width:100%;max-width:430px;background:#182232;border:1px solid #ffffff20;border-radius:16px;padding:22px}
+.modalbox input{margin:7px 0}
+.modalbox button{margin-top:8px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:17px}
+.tabs button{background:#29364b}
+.tabs button.active{background:var(--blue)}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:100;background:#202d42;padding:12px 20px;border-radius:12px;display:none;max-width:90%;text-align:center}
+.empty{text-align:center;padding:40px 10px;color:var(--muted)}
+footer{text-align:center;padding:30px;color:#aab4c5;font-size:13px}
+@media(max-width:600px){
+ .hero h1{font-size:29px}
+ .cover{height:175px}
+ .nav{align-items:flex-start}
+ .logo{font-size:20px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="nav">
+  <div class="logo">Kopeyka<span>Blog</span></div>
+  <div class="navright">
+   <span id="userLabel" class="small muted">Гость</span>
+   <button id="loginBtn" onclick="openAuth()">Войти</button>
+   <button id="logoutBtn" class="secondary hidden" onclick="logout()">Выйти</button>
+  </div>
+ </div>
+</header>
+
+<main class="wrap">
+ <section class="hero">
+  <h1>Привет, добро пожаловать!</h1>
+  <p>Новости, публикации и презентации KopeykaBlog</p>
+ </section>
+
+ <section id="adminPanel" class="panel hidden">
+  <h2>Панель администратора</h2>
+  <div class="tabs">
+   <button class="active" onclick="setType('post',this)">Новая новость</button>
+   <button onclick="setType('presentation',this)">Презентация</button>
+  </div>
+  <div id="adminForm">
+   <input id="postTitle" placeholder="Название">
+   <input id="postCover" placeholder="Ссылка на обложку (URL)">
+   <textarea id="postDescription" placeholder="Описание / текст публикации"></textarea>
+   <input id="presentationUrl" class="hidden" placeholder="Ссылка на презентацию (GitHub Raw или другой URL)">
+   <button onclick="publish()">Опубликовать</button>
+  </div>
+ </section>
+
+ <section>
+  <div class="row" style="margin-bottom:14px">
+   <h2 style="margin:0">Лента</h2>
+   <span class="muted small" style="text-align:right">Публикации KopeykaBlog</span>
+  </div>
+  <div id="feed"><div class="panel empty">Загрузка публикаций...</div></div>
+ </section>
+</main>
+
+<footer>KopeykaBlog · Все права защищены</footer>
+
+<div id="authModal" class="modal hidden">
+ <div class="modalbox">
+  <div class="row">
+   <h2 id="authTitle" style="margin:0">Вход</h2>
+   <button class="secondary" onclick="closeAuth()" style="flex:0 0 auto">✕</button>
+  </div>
+  <input id="authNick" placeholder="Ник (3–20 символов)">
+  <input id="authPassword" type="password" placeholder="Пароль">
+  <button id="authSubmit" style="width:100%" onclick="submitAuth()">Войти</button>
+  <p class="small muted" id="authSwitch">Нет аккаунта? <a href="#" onclick="switchAuth(event)">Зарегистрироваться</a></p>
+  <p class="small muted">Первый зарегистрированный аккаунт получает права администратора.</p>
+ </div>
+</div>
+
+<div id="toast"></div>
+
+<script type="module">
+import {initializeApp}
+ from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+
+import {
+ getAuth,onAuthStateChanged,createUserWithEmailAndPassword,
+ signInWithEmailAndPassword,signOut,deleteUser
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+import {
+ getDatabase,ref,get,set,push,onValue,runTransaction,update
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
+
+const firebaseConfig={
+ apiKey:"AIzaSyCkTMELneK805UcpkwmyStdZlnd2gekd1g",
+ authDomain:"kopdd-8a5d3.firebaseapp.com",
+ databaseURL:"https://kopdd-8a5d3-default-rtdb.firebaseio.com",
+ projectId:"kopdd-8a5d3",
+ storageBucket:"kopdd-8a5d3.firebasestorage.app",
+ messagingSenderId:"317847678221",
+ appId:"1:317847678221:web:d58e8d4e1c7001948b1444",
+ measurementId:"G-BXCCQSN4XP"
+};
+
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getDatabase(app);
+
+let currentUser=null;
+let currentNick=null;
+let isAdmin=false;
+let authMode="login";
+let postType="post";
+let allPosts={};
+
+const $=id=>document.getElementById(id);
+
+function toast(message){
+ const el=$("toast");
+ el.textContent=message;
+ el.style.display="block";
+ clearTimeout(window.toastTimer);
+ window.toastTimer=setTimeout(()=>el.style.display="none",3200);
+}
+
+function escapeHTML(value=""){
+ return String(value).replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+function validUrl(value){
+ try{
+  const u=new URL(value);
+  return u.protocol==="https:"||u.protocol==="http:";
+ }catch{return false}
+}
+
+// Сезонный фон
+function setSeasonBackground(){
+ const now=new Date();
+ const month=now.getMonth();
+ const winter=month===11||month===0||month===1;
+ document.body.style.backgroundImage=
+  `url("${winter?"2.png":"1.png"}")`;
+}
+setSeasonBackground();
+
+// Регистрация и вход
+window.openAuth=()=>{$("authModal").classList.remove("hidden")};
+window.closeAuth=()=>{$("authModal").classList.add("hidden")};
+
+window.switchAuth=e=>{
+ e.preventDefault();
+ authMode=authMode==="login"?"register":"login";
+ $("authTitle").textContent=authMode==="login"?"Вход":"Регистрация";
+ $("authSubmit").textContent=authMode==="login"?"Войти":"Зарегистрироваться";
+ $("authSwitch").innerHTML=authMode==="login"
+  ?'Нет аккаунта? <a href="#" id="switchLink">Зарегистрироваться</a>'
+  :'Уже есть аккаунт? <a href="#" id="switchLink">Войти</a>';
+ $("switchLink").onclick=window.switchAuth;
+};
+
+function makeEmail(nick){
+ return nick.toLowerCase()+"@kopeykablog.local";
+}
+
+window.submitAuth=async()=>{
+ const nick=$("authNick").value.trim();
+ const password=$("authPassword").value;
+
+ if(!/^[a-zA-Z0-9_]{3,20}$/.test(nick)){
+  toast("Ник: 3–20 символов, латиница, цифры и _");
+  return;
+ }
+ if(password.length<8){
+  toast("Пароль должен содержать минимум 8 символов");
+  return;
+ }
+
+ const key=nick.toLowerCase();
+ const email=makeEmail(key);
+ $("authSubmit").disabled=true;
+
+ try{
+  if(authMode==="register"){
+   // Проверка занятости ника
+   const nickSnap=await get(ref(db,"nicknames/"+key));
+   if(nickSnap.exists()){
+    toast("Этот ник уже занят!");
+    return;
+   }
+
+   // Создание аккаунта Firebase Authentication
+   const credential=await createUserWithEmailAndPassword(auth,email,password);
+   const uid=credential.user.uid;
+
+   // Атомарное резервирование ника
+   const reservation=await runTransaction(
+    ref(db,"nicknames/"+key),
+    current=>current===null?uid:undefined
+   );
+
+   if(!reservation.committed){
+    await deleteUser(credential.user);
+    await signOut(auth);
+    toast("К сожалению, этот ник уже заняли.");
+    return;
+   }
+
+   await set(ref(db,"profiles/"+uid),{
+    nick:key,
+    createdAt:Date.now()
+   });
+
+   // Только один аккаунт может занять слот администратора
+   const claim=await runTransaction(ref(db,"system/adminUid"),
+    current=>current===null?uid:current
+   );
+
+   const becameAdmin=claim.committed&&claim.snapshot.val()===uid;
+   toast(becameAdmin
+    ?"Регистрация успешна! Ты первый — теперь ты администратор!"
+    :"Аккаунт создан! Добро пожаловать!");
+
+  }else{
+   await signInWithEmailAndPassword(auth,email,password);
+   toast("Добро пожаловать!");
+  }
+  closeAuth();
+ }catch(error){
+  console.error(error);
+  const messages={
+   "auth/email-already-in-use":"Этот аккаунт уже существует.",
+   "auth/weak-password":"Слишком простой пароль.",
+   "auth/invalid-credential":"Неверный ник или пароль.",
+   "auth/too-many-requests":"Слишком много попыток. Попробуй позже.",
+   "PERMISSION_DENIED":"Проверь правила Firebase Realtime Database."
+  };
+  toast(messages[error.code]||error.message);
+ }finally{
+  $("authSubmit").disabled=false;
+ }
+};
+
+window.logout=async()=>{
+ await signOut(auth);
+ toast("Ты вышел из аккаунта.");
+};
+
+onAuthStateChanged(auth,async user=>{
+ currentUser=user;
+ currentNick=null;
+ isAdmin=false;
+
+ if(user){
+  try{
+   const [profile,admin]=await Promise.all([
+    get(ref(db,"profiles/"+user.uid)),
+    get(ref(db,"system/adminUid"))
+   ]);
+   currentNick=profile.val()?.nick||"Пользователь";
+   isAdmin=admin.val()===user.uid;
+  }catch(e){console.error(e)}
+ }
+
+ $("userLabel").textContent=user
+  ?(isAdmin?"★ ":"")+currentNick
+  :"Гость";
+ $("loginBtn").classList.toggle("hidden",!!user);
+ $("logoutBtn").classList.toggle("hidden",!user);
+ $("adminPanel").classList.toggle("hidden",!isAdmin);
+ renderFeed();
+});
+
+// Форма публикации
+window.setType=(type,button)=>{
+ postType=type;
+ document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));
+ button.classList.add("active");
+ $("presentationUrl").classList.toggle("hidden",type!=="presentation");
+ $("postDescription").placeholder=type==="presentation"
+  ?"Описание презентации":"Текст новости";
+};
+
+window.publish=async()=>{
+ if(!currentUser||!isAdmin){
+  toast("Нет прав администратора.");
+  return;
+ }
+
+ const title=$("postTitle").value.trim();
+ const cover=$("postCover").value.trim();
+ const description=$("postDescription").value.trim();
+ const url=$("presentationUrl").value.trim();
+
+ if(!title||!description){
+  toast("Заполни название и описание.");
+  return;
+ }
+ if(cover&&!validUrl(cover)){
+  toast("Неверная ссылка на обложку.");
+  return;
+ }
+ if(postType==="presentation"&&!validUrl(url)){
+  toast("Укажи правильную ссылку на презентацию.");
+  return;
+ }
+
+ try{
+  await push(ref(db,"posts"),{
+   title,cover,description,
+   type:postType,
+   url:postType==="presentation"?url:"",
+   author:currentNick,
+   authorUid:currentUser.uid,
+   createdAt:Date.now()
+  });
+  $("postTitle").value="";
+  $("postCover").value="";
+  $("postDescription").value="";
+  $("presentationUrl").value="";
+  toast("Публикация добавлена!");
+ }catch(e){
+  console.error(e);
+  toast("Не удалось опубликовать. Проверь правила базы.");
+ }
+};
+
+// Получение ленты
+onValue(ref(db,"posts"),snapshot=>{
+ allPosts=snapshot.val()||{};
+ renderFeed();
+});
+
+function renderFeed(){
+ const feed=$("feed");
+ const entries=Object.entries(allPosts)
+  .sort((a,b)=>(b[1].createdAt||0)-(a[1].createdAt||0));
+
+ if(!entries.length){
+  feed.innerHTML='<div class="panel empty">Пока публикаций нет.</div>';
+  return;
+ }
+
+ feed.innerHTML=entries.map(([id,p])=>{
+  const date=p.createdAt?new Date(p.createdAt).toLocaleString("ru-RU"):"";
+  const cover=validUrl(p.cover||"")?p.cover:"";
+  const isPresentation=p.type==="presentation";
+
+  return `
+  <article class="panel post">
+   ${cover?`<img class="cover" src="${escapeHTML(cover)}" alt="" loading="lazy">`:""}
+   <div class="postbody">
+    <div class="small muted">${isPresentation?"ПРЕЗЕНТАЦИЯ":"НОВОСТЬ"} · ${escapeHTML(date)}</div>
+    <h2>${escapeHTML(p.title)}</h2>
+    <div class="postmeta">Автор: ${escapeHTML(p.author||"Администратор")}</div>
+    <p>${escapeHTML(p.description)}</p>
+    ${isPresentation&&validUrl(p.url||"")?
+     `<a href="${escapeHTML(p.url)}" target="_blank" rel="noopener">
+       <button class="download">Скачать презентацию</button>
+      </a>`:""}
+    <div class="actions">
+     <button class="${p.likes&&currentUser&&p.likes[currentUser.uid]?"active":""}"
+      onclick="likePost('${id}')">♥ <span id="count-${id}">${Object.keys(p.likes||{}).length}</span></button>
+     <button onclick="toggleComments('${id}')">Комментарии</button>
+     ${isAdmin?`<button class="danger" onclick="deletePost('${id}')">Удалить</button>`:""}
+    </div>
+    <div id="comments-${id}" class="comments hidden">
+     <div id="commentlist-${id}">Загрузка комментариев...</div>
+     <div class="commentform">
+      <input id="commentinput-${id}" placeholder="${currentUser?"Написать комментарий...":"Войди, чтобы комментировать"}" ${currentUser?"":"disabled"}>
+      <button onclick="addComment('${id}')" ${currentUser?"":"disabled"}>Отправить</button>
+     </div>
+    </div>
+   </div>
+  </article>`;
+ }).join("");
+}
+
+window.likePost=async id=>{
+ if(!currentUser){toast("Сначала войди в аккаунт.");return}
+ const likeRef=ref(db,`postLikes/${id}/${currentUser.uid}`);
+ try{
+  const snap=await get(likeRef);
+  if(snap.exists())await set(likeRef,null);
+  else await set(likeRef,true);
+  // Счётчик хранится отдельно от публикации
+  const likesSnap=await get(ref(db,`postLikes/${id}`));
+  const count=Object.keys(likesSnap.val()||{}).length;
+  const countEl=$("count-"+id);
+  if(countEl)countEl.textContent=count;
+  const btn=countEl?.parentElement;
+  if(btn)btn.classList.toggle("active",!snap.exists());
+ }catch(e){toast("Не удалось поставить лайк.")}
+};
+
+// Комментарии
+const openedComments=new Set();
+
+window.toggleComments=id=>{
+ const box=$("comments-"+id);
+ if(!box)return;
+ box.classList.toggle("hidden");
+ if(!openedComments.has(id)){
+  openedComments.add(id);
+  onValue(ref(db,"comments/"+id),snap=>{
+   renderComments(id,snap.val()||{});
+  });
+ }
+};
+
+function renderComments(postId,comments){
+ const target=$("commentlist-"+postId);
+ if(!target)return;
+ const list=Object.entries(comments)
+  .sort((a,b)=>(a[1].createdAt||0)-(b[1].createdAt||0));
+
+ if(!list.length){
+  target.innerHTML='<div class="muted small">Комментариев пока нет.</div>';
+  return;
+ }
+
+ const roots=list.filter(([id,c])=>!c.parentId);
+ const children=list.filter(([id,c])=>c.parentId);
+
+ function draw(c,depth=0){
+  const childList=children.filter(([id,x])=>x.parentId===c[0]);
+  const data=c[1];
+  return `<div class="comment" style="margin-left:${Math.min(depth,3)*16}px">
+   <strong>${escapeHTML(data.author||"Пользователь")}</strong>
+   <span class="muted small"> · ${data.createdAt?new Date(data.createdAt).toLocaleString("ru-RU"):""}</span>
+   <p>${escapeHTML(data.text||"")}</p>
+   <div class="row">
+    <button class="secondary" onclick="likeComment('${postId}','${c[0]}')">
+     ♥ ${Object.keys(data.likes||{}).length}
+    </button>
+    <button class="secondary" onclick="replyComment('${postId}','${c[0]}')">Ответить</button>
+   </div>
+   <div id="reply-${c[0]}" class="commentform hidden">
+    <input id="replyinput-${c[0]}" placeholder="Твой ответ...">
+    <button onclick="sendReply('${postId}','${c[0]}')">Ответить</button>
+   </div>
+   ${childList.map(x=>draw(x,depth+1)).join("")}
+  </div>`;
+ }
+ target.innerHTML=roots.map(c=>draw(c)).join("");
+}
+
+window.addComment=async postId=>{
+ if(!currentUser){toast("Войди в аккаунт.");return}
+ const input=$("commentinput-"+postId);
+ const value=input.value.trim();
+ if(!value)return;
+ try{
+  await push(ref(db,"comments/"+postId),{
+   text:value,author:currentNick,uid:currentUser.uid,
+   createdAt:Date.now()
+  });
+  input.value="";
+ }catch(e){toast("Ошибка комментария.")}
+};
+
+window.replyComment=(postId,commentId)=>{
+ if(!currentUser){toast("Войди в аккаунт.");return}
+ $("reply-"+commentId)?.classList.toggle("hidden");
+};
+
+window.sendReply=async(postId,parentId)=>{
+ const input=$("replyinput-"+parentId);
+ const value=input.value.trim();
+ if(!value||!currentUser)return;
+ try{
+  await push(ref(db,"comments/"+postId),{
+   text:value,parentId,author:currentNick,
+   uid:currentUser.uid,createdAt:Date.now()
+  });
+ }catch(e){toast("Не удалось отправить ответ.")}
+};
+
+window.likeComment=async(postId,commentId)=>{
+ if(!currentUser){toast("Войди в аккаунт.");return}
+ const path=`commentLikes/${commentId}/${currentUser.uid}`;
+ try{
+  const snap=await get(ref(db,path));
+  await set(ref(db,path),snap.exists()?null:true);
+ }catch(e){toast("Не удалось поставить лайк.")}
+};
+
+window.deletePost=async id=>{
+ if(!isAdmin||!confirm("Удалить публикацию?"))return;
+ try{
+  await Promise.all([
+   set(ref(db,"posts/"+id),null),
+   set(ref(db,"comments/"+id),null),
+   set(ref(db,"postLikes/"+id),null)
+  ]);
+  toast("Публикация удалена.");
+ }catch(e){toast("Ошибка удаления.")}
+};
+
+// Лайки комментариев хранятся отдельно, обновляем их отображение
+onValue(ref(db,"commentLikes"),snap=>{
+ const likes=snap.val()||{};
+ for(const [postId,comments] of Object.entries(allPosts)){
+  const list=$("commentlist-"+postId);
+  if(list&&openedComments.has(postId)){
+   // Обновление будет выполнено подпиской комментариев.
+  }
+ }
+});
+
+</script>
+</body>
+</html>
