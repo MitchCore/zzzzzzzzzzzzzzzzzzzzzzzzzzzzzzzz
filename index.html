@@ -17,11 +17,11 @@ button:disabled{opacity:.5;cursor:not-allowed}
 input,textarea,select{width:100%;padding:12px;border:1px solid #39465b;border-radius:9px;background:#111927;color:white;outline:none}
 textarea{resize:vertical;min-height:100px}
 header{position:sticky;top:0;z-index:10;background:#101722ed;backdrop-filter:blur(15px);border-bottom:1px solid #ffffff18}
-.nav{max-width:1200px;margin:auto;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.nav{width:100%;max-width:none;margin:auto;padding:14px clamp(16px,2.2vw,40px);display:flex;align-items:center;justify-content:space-between;gap:12px}
 .logo{font-size:23px;font-weight:900;letter-spacing:-1px}
 .logo span{color:#55a0ff}
 .navright{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
-.wrap{max-width:1200px;margin:auto;padding:24px 16px}
+.wrap{width:100%;max-width:none;margin:0;padding:24px clamp(16px,2.2vw,40px)}
 .hero{text-align:center;padding:35px 10px 28px}
 .hero h1{font-size:38px;margin:0 0 10px}
 .hero p{color:#c4cede;margin:0}
@@ -42,7 +42,10 @@ header{position:sticky;top:0;z-index:10;background:#101722ed;backdrop-filter:blu
 .search-wrap{position:relative}
 .search-wrap input{padding:14px 15px 14px 43px;font-size:15px}
 .search-icon{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:#9eabc0;font-size:18px;pointer-events:none}
-.feed-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));align-items:start;gap:16px}
+.feed-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:20px}
+.feature-nav{display:flex;gap:9px;flex-wrap:wrap;margin:8px 0 22px}.feature-nav button{background:#29364b}.feature-nav button.active{background:var(--blue)}
+.feature-section{margin:22px 0 34px}.feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}.feature-card{background:var(--panel);border:1px solid #ffffff18;border-radius:14px;padding:16px;min-width:0}.feature-card h3{margin:0 0 8px}.feature-card p{color:#c4cede;line-height:1.45}.feature-cover{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;background:#202a3a}.report-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border:1px solid #ffffff18;border-radius:10px;margin:9px 0}.report-row>div{min-width:0}.pill{display:inline-block;padding:4px 8px;border-radius:99px;background:#263a58;color:#cfe2ff;font-size:12px}.achievement{display:flex;gap:10px;align-items:center;padding:11px;background:#111927;border-radius:10px}.achievement b{font-size:23px}.feature-empty{padding:24px;text-align:center;color:var(--muted);background:#111927;border-radius:12px}
+@media(max-width:600px){.feature-nav button{flex:1 1 45%}.report-row{align-items:flex-start;flex-direction:column}}
 .feed-caption{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 14px}
 .feed-caption h2{margin:0;font-size:24px}
 .post{padding:0;overflow:hidden;min-width:0}
@@ -77,8 +80,7 @@ a{color:#8abaff}
  .nav{align-items:flex-start}
  .logo{font-size:20px}
  .feed-grid{grid-template-columns:1fr}
- .feed-switches{display:grid;grid-template-columns:1fr}
- .feed-caption h2{font-size:22px}
+ .feed-heading h2{font-size:22px}
 }
 </style>
 </head>
@@ -99,6 +101,31 @@ a{color:#8abaff}
  <section class="hero">
   <h1>Привет, добро пожаловать!</h1>
   <p>Новости, публикации и презентации KopeykaBlog</p>
+ </section>
+
+ <nav class="feature-nav" aria-label="Разделы сайта">
+  <button class="active" id="sectionFeedBtn" onclick="showSection('feed')">🏠 Лента</button>
+  <button id="sectionExploreBtn" onclick="showSection('explore')">🔥 Интересное</button>
+  <button id="sectionAchievementsBtn" onclick="showSection('achievements')">🏆 Достижения</button>
+  <button id="sectionMediaBtn" onclick="showSection('media')">🖼️ Медиатека</button>
+  <button id="sectionModerationBtn" class="hidden" onclick="showSection('moderation')">🛡️ Модерация</button>
+ </nav>
+
+ <section id="exploreSection" class="feature-section hidden">
+  <div class="feed-caption"><h2>🔥 Интересное</h2><span class="muted small">Популярные публикации</span></div>
+  <div id="exploreGrid" class="feature-grid"></div>
+ </section>
+ <section id="achievementsSection" class="feature-section hidden">
+  <div class="feed-caption"><h2>🏆 Достижения авторов</h2></div>
+  <div id="achievementsGrid" class="feature-grid"></div>
+ </section>
+ <section id="mediaSection" class="feature-section hidden">
+  <div class="feed-caption"><h2>🖼️ Медиатека</h2><span id="mediaCount" class="muted small"></span></div>
+  <div id="mediaGrid" class="feature-grid"></div>
+ </section>
+ <section id="moderationSection" class="feature-section hidden">
+  <div class="feed-caption"><h2>🛡️ Центр модерации</h2><span class="muted small">Жалобы пользователей</span></div>
+  <div id="moderationList" class="feature-card">Загрузка жалоб...</div>
  </section>
 
  <!-- Панель администратора -->
@@ -138,25 +165,22 @@ a{color:#8abaff}
  </section>
 
  <!-- Переключатель категорий и поиск -->
- <section class="feed-section">
+ <section id="feedSection" class="feed-section">
   <div class="feed-toolbar">
    <div class="feed-switches" role="tablist" aria-label="Категории публикаций">
     <button class="active" id="tabMain" role="tab" aria-selected="true" onclick="setFeed('main')">⭐ Главные новости</button>
     <button id="tabNews" role="tab" aria-selected="false" onclick="setFeed('news')">📰 Новости</button>
     <button id="tabUsers" role="tab" aria-selected="false" onclick="setFeed('users')">👥 От пользователей</button>
    </div>
-
    <div class="search-wrap">
     <span class="search-icon">⌕</span>
     <input id="feedSearch" type="search" placeholder="Поиск по публикациям..." oninput="searchFeed(this.value)" autocomplete="off">
    </div>
   </div>
-
   <div class="feed-caption">
    <h2 id="currentFeedTitle">⭐ Главные новости</h2>
    <span id="feedCount" class="muted small"></span>
   </div>
-
   <div id="feed" class="feed-grid">
    <div class="panel empty">Загрузка публикаций...</div>
   </div>
@@ -224,6 +248,8 @@ let authMode="login";
 let postType="post";
 let allPosts={};
 let allPostLikes={};
+let allReports={};
+let activeSection="feed";
 let selectedFeed="main";
 let feedSearchQuery="";
 let openedComments=new Set();
@@ -399,8 +425,10 @@ onAuthStateChanged(auth,async user=>{
  $("logoutBtn").classList.toggle("hidden",!user);
  $("adminPanel").classList.toggle("hidden",!isAdmin);
  $("userPublishPanel").classList.toggle("hidden",!user||isAdmin);
+ $("sectionModerationBtn").classList.toggle("hidden",!isAdmin);
 
  renderFeed();
+ renderAllFeatures();
 });
 
 // Выбор типа публикации
@@ -513,11 +541,18 @@ window.publishUserPost=async()=>{
 onValue(ref(db,"posts"),snapshot=>{
  allPosts=snapshot.val()||{};
  renderFeed();
+ renderAllFeatures();
 });
 
 onValue(ref(db,"postLikes"),snapshot=>{
  allPostLikes=snapshot.val()||{};
  renderFeed();
+ renderAllFeatures();
+});
+
+onValue(ref(db,"reports"),snapshot=>{
+ allReports=snapshot.val()||{};
+ if(isAdmin)renderModeration();
 });
 
 // Переключение категорий: на странице отображается только одна лента.
@@ -574,6 +609,7 @@ function renderFeed(){
   :"";
 
  renderFeedSection("feed",entries);
+ renderAllFeatures();
 }
 
 function renderFeedSection(targetId,entries){
@@ -614,7 +650,7 @@ function renderFeedSection(targetId,entries){
      </button>
 
      <button onclick="toggleComments('${id}')">Комментарии</button>
-
+     ${currentUser&&!isAdmin?`<button onclick="reportPost('${id}')">⚑ Пожаловаться</button>`:""}
      ${isAdmin?`<button class="danger" onclick="deletePost('${id}')">Удалить</button>`:""}
     </div>
 
@@ -788,6 +824,63 @@ window.likeComment=async(postId,commentId)=>{
   console.error(error);
   toast("Не удалось поставить лайк.");
  }
+};
+
+// Переключение крупных разделов
+window.showSection=section=>{
+ if(section==="moderation"&&!isAdmin){toast("Раздел доступен только администратору.");return;}
+ activeSection=section;
+ const ids={feed:"feedSection",explore:"exploreSection",achievements:"achievementsSection",media:"mediaSection",moderation:"moderationSection"};
+ Object.entries(ids).forEach(([key,id])=>$(id).classList.toggle("hidden",key!==section));
+ document.querySelectorAll(".feature-nav button").forEach(b=>b.classList.remove("active"));
+ const btn=$("section"+section.charAt(0).toUpperCase()+section.slice(1)+"Btn");
+ if(btn)btn.classList.add("active");
+ renderAllFeatures();
+};
+
+// Жалоба на публикацию
+window.reportPost=async id=>{
+ if(!currentUser){toast("Войди, чтобы отправить жалобу.");return;}
+ const reason=prompt("Почему ты жалуешься? Например: спам, оскорбления, чужой контент.");
+ if(!reason||!reason.trim())return;
+ try{
+  await push(ref(db,"reports"),{postId:id,reason:reason.trim().slice(0,500),from:currentUser.uid,author:currentNick,createdAt:Date.now(),status:"open"});
+  toast("Жалоба отправлена модератору.");
+ }catch(e){console.error(e);toast("Не удалось отправить жалобу. Проверь Firebase Rules.");}
+};
+
+function renderModeration(){
+ const target=$("moderationList");if(!target||!isAdmin)return;
+ const items=Object.entries(allReports).filter(([,r])=>r.status!=="resolved").sort((a,b)=>(b[1].createdAt||0)-(a[1].createdAt||0));
+ if(!items.length){target.innerHTML='<div class="feature-empty">Новых жалоб нет. Всё спокойно ✨</div>';return;}
+ target.innerHTML=items.map(([rid,r])=>{
+  const post=allPosts[r.postId]||{};
+  return `<div class="report-row"><div><span class="pill">Открытая жалоба</span><h3>${escapeHTML(post.title||"Публикация удалена")}</h3><p>${escapeHTML(r.reason||"")}</p><div class="muted small">От: ${escapeHTML(r.author||"Пользователь")} · ${r.createdAt?new Date(r.createdAt).toLocaleString("ru-RU"):""}</div></div><div class="row"><button class="secondary" onclick="resolveReport('${rid}')">Закрыть жалобу</button>${post.title?`<button class="danger" onclick="moderateDelete('${rid}','${r.postId}')">Удалить пост</button>`:""}</div></div>`;
+ }).join("");
+}
+window.resolveReport=async rid=>{if(!isAdmin)return;try{await set(ref(db,"reports/"+rid+"/status"),"resolved");toast("Жалоба закрыта.");}catch(e){console.error(e);toast("Не удалось закрыть жалобу.");}};
+window.moderateDelete=async(rid,postId)=>{if(!isAdmin||!confirm("Удалить эту публикацию?"))return;try{await set(ref(db,"posts/"+postId),null);await set(ref(db,"reports/"+rid+"/status"),"resolved");toast("Публикация удалена, жалоба закрыта.");}catch(e){console.error(e);toast("Не удалось удалить публикацию.");}};
+
+function renderAllFeatures(){
+ renderModeration();
+ const posts=Object.entries(allPosts);
+ const popular=posts.map(([id,p])=>({id,p,likes:Object.keys(allPostLikes[id]||{}).length})).sort((a,b)=>b.likes-a.likes||(b.p.createdAt||0)-(a.p.createdAt||0));
+ const explore=$("exploreGrid");
+ if(explore){explore.innerHTML=popular.length?popular.slice(0,30).map(x=>`<article class="feature-card">${validUrl(x.p.cover||"")?`<img class="feature-cover" src="${escapeHTML(x.p.cover)}" loading="lazy" alt="">`:""}<span class="pill">♥ ${x.likes} лайков</span><h3>${escapeHTML(x.p.title||"Без названия")}</h3><p>${escapeHTML((x.p.description||"").slice(0,180))}</p><div class="muted small">${escapeHTML(x.p.author||"Пользователь")}</div><button class="secondary" onclick="openPostFromFeature('${x.id}')">Открыть публикацию</button></article>`).join(""):'<div class="feature-empty">Пока нет публикаций.</div>';}
+ const ach=$("achievementsGrid");
+ if(ach){
+  const authors={};
+  posts.forEach(([id,p])=>{const uid=p.authorUid||p.author||"unknown";if(!authors[uid])authors[uid]={nick:p.author||"Пользователь",posts:0,likes:0};authors[uid].posts++;authors[uid].likes+=Object.keys(allPostLikes[id]||{}).length;});
+  const rows=Object.values(authors).sort((a,b)=>b.likes-a.likes||b.posts-a.posts);
+  ach.innerHTML=rows.length?rows.map(a=>{const awards=[];if(a.posts>=1)awards.push(["📝","Первый пост"]);if(a.posts>=5)awards.push(["✍️","Автор"]);if(a.posts>=10)awards.push(["📚","Много публикаций"]);if(a.likes>=10)awards.push(["❤️","Любимец читателей"]);if(a.likes>=50)awards.push(["🌟","Популярный автор"]);return `<article class="feature-card"><h3>👤 ${escapeHTML(a.nick)}</h3><p>${a.posts} публикаций · ${a.likes} лайков</p>${awards.map(w=>`<div class="achievement"><b>${w[0]}</b><span>${w[1]}</span></div>`).join("")}</article>`;}).join(""):'<div class="feature-empty">Достижения появятся после первых публикаций.</div>';
+ }
+ const media=$("mediaGrid");
+ if(media){const assets=[];posts.forEach(([id,p])=>{if(validUrl(p.cover||""))assets.push({url:p.cover,title:p.title||"Обложка",author:p.author||"Пользователь",kind:"Изображение"});if(p.type==="presentation"&&validUrl(p.url||""))assets.push({url:p.url,title:p.title||"Презентация",author:p.author||"Пользователь",kind:"Презентация",link:true});});$("mediaCount").textContent=assets.length+" материалов";media.innerHTML=assets.length?assets.map(a=>`<article class="feature-card">${a.link?'<div class="feature-empty">📄 Презентация</div>':`<img class="feature-cover" src="${escapeHTML(a.url)}" loading="lazy" alt="">`}<h3>${escapeHTML(a.title)}</h3><div class="muted small">${escapeHTML(a.kind)} · ${escapeHTML(a.author)}</div><p><a href="${escapeHTML(a.url)}" target="_blank" rel="noopener">Открыть материал ↗</a></p></article>`).join(""):'<div class="feature-empty">Медиатека пока пуста.</div>';}
+}
+window.openPostFromFeature=id=>{
+ const p=allPosts[id];if(!p)return;
+ const feed=p.feed||"news";showSection("feed");window.setFeed(["main","news","users"].includes(feed)?feed:"news");
+ setTimeout(()=>{const card=[...document.querySelectorAll(".post")].find(el=>el.innerHTML.includes(`likePost('${id}')`));if(card)card.scrollIntoView({behavior:"smooth",block:"center"});else toast("Публикация не найдена в текущей категории.");},100);
 };
 
 // Удаление публикации администратором
