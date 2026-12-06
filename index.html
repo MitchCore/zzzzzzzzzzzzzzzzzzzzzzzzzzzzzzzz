@@ -43,27 +43,12 @@ header{position:sticky;top:0;z-index:10;background:#101722ed;backdrop-filter:blu
 .search-wrap input{padding:14px 15px 14px 43px;font-size:15px}
 .search-icon{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:#9eabc0;font-size:18px;pointer-events:none}
 .feed-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:20px}
-.feature-nav{display:flex;gap:9px;flex-wrap:wrap;margin:8px 0 22px}
-.feature-nav button{background:#29364b}
-.feature-nav button.active{background:var(--blue)}
-.feature-section{margin:22px 0 34px}
-.feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
-.feature-card{background:var(--panel);border:1px solid #ffffff18;border-radius:14px;padding:16px;min-width:0}
-.feature-card h3{margin:0 0 8px}
-.feature-card p{color:#c4cede;line-height:1.45}
-.feature-cover{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;background:#202a3a}
-.report-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border:1px solid #ffffff18;border-radius:10px;margin:9px 0}
-.report-row>div{min-width:0}
-.pill{display:inline-block;padding:4px 8px;border-radius:99px;background:#263a58;color:#cfe2ff;font-size:12px}
-.achievement{display:flex;gap:10px;align-items:center;padding:11px;background:#111927;border-radius:10px}
-.achievement b{font-size:23px}
-.feature-empty{padding:24px;text-align:center;color:var(--muted);background:#111927;border-radius:12px}
 .feed-caption{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 14px}
 .feed-caption h2{margin:0;font-size:24px}
-.post{padding:0;overflow:hidden;min-width:0}
+.post{padding:0;overflow:hidden;min-width:0;content-visibility:auto;contain-intrinsic-size:auto 420px}
 .cover{width:100%;height:190px;object-fit:cover;display:block;background:#202a3a}
 .postbody{padding:18px}
-.post h2{margin:8px 0;font-size:23px}
+.post h2{margin:8px 0;font-size:23px;overflow-wrap:anywhere}
 .post p{color:#d1d9e6;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
 .postmeta{font-size:13px;color:var(--muted);margin:10px 0}
 .actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
@@ -76,6 +61,9 @@ header{position:sticky;top:0;z-index:10;background:#101722ed;backdrop-filter:blu
 .comment button{padding:7px 10px;font-size:12px}
 .commentform{display:flex;gap:8px;margin-top:12px}
 .commentform input{flex:1;min-width:0}
+.load-more-wrap{text-align:center;padding:20px 0}
+#loadMoreBtn{min-width:210px;padding:14px 24px}
+.load-info{margin-top:9px;color:var(--muted);font-size:13px}
 .modal{position:fixed;inset:0;background:#000b;z-index:30;display:flex;align-items:center;justify-content:center;padding:15px}
 .modalbox{width:100%;max-width:430px;background:#182232;border:1px solid #ffffff20;border-radius:16px;padding:22px}
 .modalbox input{margin:7px 0}
@@ -86,38 +74,17 @@ header{position:sticky;top:0;z-index:10;background:#101722ed;backdrop-filter:blu
 footer{text-align:center;padding:30px;color:#aab4c5;font-size:13px}
 a{color:#8abaff}
 #toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:100;background:#202d42;padding:12px 20px;border-radius:12px;display:none;max-width:90%;text-align:center}
-.ban-panel{border:1px solid #bd414b55}
-.banned-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;margin:8px 0;background:#111927;border:1px solid #ffffff16;border-radius:10px}
-.banned-item>div{min-width:0;overflow-wrap:anywhere}
-#blockedScreen{position:fixed;inset:0;z-index:99999;background:#101522 url("3.png") center/cover no-repeat;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px}
-#blockedScreen:before{content:"";position:absolute;inset:0;background:#050914c9}
-.blocked-content{position:relative;max-width:650px}
-.blocked-content h1{font-size:clamp(28px,5vw,48px);margin:0 0 20px}
-.blocked-content p{font-size:18px;line-height:1.5;color:#e0e7f2}
-.blocked-ip{position:absolute;left:18px;bottom:14px;color:#fff;font-size:13px}
 @media(max-width:600px){
  .hero h1{font-size:29px}
  .cover{height:175px}
  .nav{align-items:flex-start}
  .logo{font-size:20px}
  .feed-grid{grid-template-columns:1fr}
- .report-row{align-items:flex-start;flex-direction:column}
- .feature-nav button{flex:1 1 45%}
  .feed-caption h2{font-size:22px}
- .banned-item{align-items:flex-start;flex-direction:column}
 }
 </style>
 </head>
 <body>
-
-<div id="blockedScreen" class="hidden">
- <div class="blocked-content">
-  <h1>Доступ к сайту заблокирован</h1>
-  <p id="blockedReason">Доступ к KopeykaBlog ограничен администрацией.</p>
-  <p class="small">Если ты считаешь блокировку ошибочной, свяжись с администрацией сайта.</p>
- </div>
- <div class="blocked-ip" id="blockedIp"></div>
-</div>
 
 <header>
  <div class="nav">
@@ -134,51 +101,6 @@ a{color:#8abaff}
  <section class="hero">
   <h1>Привет, добро пожаловать!</h1>
   <p>Новости, публикации и презентации KopeykaBlog</p>
- </section>
-
- <nav class="feature-nav" aria-label="Разделы сайта">
-  <button class="active" id="sectionFeedBtn" onclick="showSection('feed')">🏠 Лента</button>
-  <button id="sectionExploreBtn" onclick="showSection('explore')">🔥 Интересное</button>
-  <button id="sectionAchievementsBtn" onclick="showSection('achievements')">🏆 Достижения</button>
-  <button id="sectionMediaBtn" onclick="showSection('media')">🖼️ Медиатека</button>
-  <button id="sectionModerationBtn" class="hidden" onclick="showSection('moderation')">🛡️ Модерация</button>
- </nav>
-
- <section id="exploreSection" class="feature-section hidden">
-  <div class="feed-caption"><h2>🔥 Интересное</h2><span class="muted small">Популярные публикации</span></div>
-  <div id="exploreGrid" class="feature-grid"></div>
- </section>
-
- <section id="achievementsSection" class="feature-section hidden">
-  <div class="feed-caption"><h2>🏆 Достижения авторов</h2></div>
-  <div id="achievementsGrid" class="feature-grid"></div>
- </section>
-
- <section id="mediaSection" class="feature-section hidden">
-  <div class="feed-caption"><h2>🖼️ Медиатека</h2><span id="mediaCount" class="muted small"></span></div>
-  <div id="mediaGrid" class="feature-grid"></div>
- </section>
-
- <section id="moderationSection" class="feature-section hidden">
-  <div class="feed-caption"><h2>🛡️ Центр модерации</h2><span class="muted small">Жалобы и блокировки</span></div>
-
-  <div class="feature-card ban-panel">
-   <h3>🚫 Заблокировать пользователя по нику</h3>
-   <p class="muted small">Блокировка запретит пользователю публиковать записи и комментарии. Его публикации будут удалены.</p>
-   <input id="banNick" placeholder="Ник пользователя" autocomplete="off">
-   <textarea id="banReason" placeholder="Причина блокировки" style="min-height:75px"></textarea>
-   <button class="danger" id="banButton" onclick="banByNick()">Заблокировать пользователя</button>
-  </div>
-
-  <div class="feature-card" style="margin-top:14px">
-   <h3>🔒 Заблокированные пользователи</h3>
-   <div id="bannedUsersList"><div class="feature-empty">Загрузка...</div></div>
-  </div>
-
-  <div class="feature-card" style="margin-top:14px">
-   <h3>⚑ Жалобы пользователей</h3>
-   <div id="moderationList">Загрузка жалоб...</div>
-  </div>
  </section>
 
  <section id="adminPanel" class="panel hidden">
@@ -209,7 +131,7 @@ a{color:#8abaff}
   <button class="green" onclick="publishUserPost()">Опубликовать</button>
  </section>
 
- <section id="feedSection" class="feed-section">
+ <section class="feed-section">
   <div class="feed-toolbar">
    <div class="feed-switches" role="tablist" aria-label="Категории публикаций">
     <button class="active" id="tabMain" role="tab" aria-selected="true" onclick="setFeed('main')">⭐ Главные новости</button>
@@ -228,6 +150,11 @@ a{color:#8abaff}
   <div id="feed" class="feed-grid">
    <div class="panel empty">Загрузка публикаций...</div>
   </div>
+
+  <div id="loadMoreWrap" class="load-more-wrap hidden">
+   <button id="loadMoreBtn" onclick="loadMore()">Загрузить ещё</button>
+   <div id="loadInfo" class="load-info"></div>
+  </div>
  </section>
 </main>
 
@@ -242,7 +169,9 @@ a{color:#8abaff}
   <input id="authNick" placeholder="Ник (3–20 символов)">
   <input id="authPassword" type="password" placeholder="Пароль (минимум 8 символов)">
   <button id="authSubmit" style="width:100%" onclick="submitAuth()">Войти</button>
-  <p class="small muted" id="authSwitch">Нет аккаунта? <a href="#" onclick="switchAuth(event)">Зарегистрироваться</a></p>
+  <p class="small muted" id="authSwitch">
+   Нет аккаунта? <a href="#" onclick="switchAuth(event)">Зарегистрироваться</a>
+  </p>
   <p class="small muted">Первый зарегистрированный аккаунт получает права администратора.</p>
  </div>
 </div>
@@ -250,11 +179,14 @@ a{color:#8abaff}
 <div id="toast"></div>
 
 <script type="module">
-import {initializeApp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import {initializeApp}
+ from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+
 import {
  getAuth,onAuthStateChanged,createUserWithEmailAndPassword,
  signInWithEmailAndPassword,signOut,deleteUser
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
 import {
  getDatabase,ref,get,set,push,onValue,runTransaction,update
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
@@ -275,18 +207,16 @@ const auth=getAuth(app);
 const db=getDatabase(app);
 const $=id=>document.getElementById(id);
 
+const PAGE_SIZE=10;
+let visiblePostLimit=PAGE_SIZE;
+
 let currentUser=null;
 let currentNick=null;
 let isAdmin=false;
-let isBlocked=false;
 let authMode="login";
 let postType="post";
 let allPosts={};
 let allPostLikes={};
-let allReports={};
-let allBans={};
-let allBanReasons={};
-let activeSection="feed";
 let selectedFeed="main";
 let feedSearchQuery="";
 let openedComments=new Set();
@@ -313,32 +243,10 @@ function validUrl(value){
  }catch{return false}
 }
 
-function ensureAllowed(){
- if(isBlocked){
-  toast("Твой аккаунт заблокирован.");
-  return false;
- }
- return true;
-}
-
-function showBlockedScreen(reason){
- isBlocked=true;
- $("blockedReason").textContent=reason||"Нарушение правил KopeykaBlog.";
- $("blockedScreen").classList.remove("hidden");
- $("blockedIp").textContent="";
- $("adminPanel").classList.add("hidden");
- $("userPublishPanel").classList.add("hidden");
- $("authModal").classList.add("hidden");
-}
-
-function hideBlockedScreen(){
- isBlocked=false;
- $("blockedScreen").classList.add("hidden");
-}
-
 function setSeasonBackground(){
  const month=new Date().getMonth();
- document.body.style.backgroundImage=`url("${month===11||month===0||month===1?"2.png":"1.png"}")`;
+ document.body.style.backgroundImage=
+  `url("${month===11||month===0||month===1?"2.png":"1.png"}")`;
 }
 setSeasonBackground();
 
@@ -388,25 +296,33 @@ window.submitAuth=async()=>{
    const credential=await createUserWithEmailAndPassword(auth,email,password);
    const uid=credential.user.uid;
 
-   const reservation=await runTransaction(ref(db,"nicknames/"+key),current=>current===null?uid:undefined);
+   const reservation=await runTransaction(
+    ref(db,"nicknames/"+key),
+    current=>current===null?uid:undefined
+   );
+
    if(!reservation.committed){
     await deleteUser(credential.user);
     toast("Этот ник уже успели занять.");
     return;
    }
 
-   await set(ref(db,"profiles/"+uid),{nick:key,createdAt:Date.now()});
+   await set(ref(db,"profiles/"+uid),{
+    nick:key,
+    createdAt:Date.now()
+   });
 
    const adminRef=ref(db,"system/adminUid");
    const existingAdmin=await get(adminRef);
    let becameAdmin=existingAdmin.val()===uid;
 
    if(!existingAdmin.exists()){
-    const claim=await runTransaction(adminRef,current=>current===null?uid:current);
+    const claim=await runTransaction(adminRef,current=>{
+     return current===null?uid:current;
+    });
     becameAdmin=claim.snapshot.val()===uid;
    }
 
-   await set(ref(db,"banned/"+uid),"good");
    toast(becameAdmin
     ?"Регистрация успешна! Ты первый — теперь ты администратор!"
     :"Аккаунт создан! Добро пожаловать!");
@@ -433,7 +349,6 @@ window.submitAuth=async()=>{
 
 window.logout=async()=>{
  await signOut(auth);
- hideBlockedScreen();
  toast("Ты вышел из аккаунта.");
 };
 
@@ -441,53 +356,29 @@ onAuthStateChanged(auth,async user=>{
  currentUser=user;
  currentNick=null;
  isAdmin=false;
- hideBlockedScreen();
 
  if(user){
   try{
-   const [profile,admin,banned,reason]=await Promise.all([
+   const [profile,admin]=await Promise.all([
     get(ref(db,"profiles/"+user.uid)),
-    get(ref(db,"system/adminUid")),
-    get(ref(db,"banned/"+user.uid)),
-    get(ref(db,"banReasons/"+user.uid))
+    get(ref(db,"system/adminUid"))
    ]);
-
    currentNick=profile.val()?.nick||"Пользователь";
    isAdmin=admin.val()===user.uid;
-
-   if(banned.val()==="banned"){
-    showBlockedScreen(reason.val()||"Нарушение правил KopeykaBlog.");
-   }
   }catch(error){
    console.error(error);
-   toast("Не удалось проверить статус аккаунта.");
   }
  }
 
- $("userLabel").textContent=user?(isAdmin?"★ ":"")+currentNick:"Гость";
+ $("userLabel").textContent=user
+  ?(isAdmin?"★ ":"")+currentNick
+  :"Гость";
+
  $("loginBtn").classList.toggle("hidden",!!user);
  $("logoutBtn").classList.toggle("hidden",!user);
- $("adminPanel").classList.toggle("hidden",!isAdmin||isBlocked);
- $("userPublishPanel").classList.toggle("hidden",!user||isAdmin||isBlocked);
- $("sectionModerationBtn").classList.toggle("hidden",!isAdmin);
+ $("adminPanel").classList.toggle("hidden",!isAdmin);
+ $("userPublishPanel").classList.toggle("hidden",!user||isAdmin);
  renderFeed();
- renderAllFeatures();
- renderModeration();
-});
-
-onValue(ref(db,"banned"),snapshot=>{
- allBans=snapshot.val()||{};
- if(currentUser&&allBans[currentUser.uid]==="banned"){
-  get(ref(db,"banReasons/"+currentUser.uid)).then(s=>{
-   showBlockedScreen(s.val()||"Нарушение правил KopeykaBlog.");
-  });
- }
- renderBannedUsers();
-});
-
-onValue(ref(db,"banReasons"),snapshot=>{
- allBanReasons=snapshot.val()||{};
- renderBannedUsers();
 });
 
 window.setType=(type,button)=>{
@@ -495,11 +386,12 @@ window.setType=(type,button)=>{
  document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));
  button.classList.add("active");
  $("presentationUrl").classList.toggle("hidden",type!=="presentation");
- $("postDescription").placeholder=type==="presentation"?"Описание презентации":"Текст новости";
+ $("postDescription").placeholder=type==="presentation"
+  ?"Описание презентации":"Текст новости";
 };
 
 window.publish=async()=>{
- if(!currentUser||!isAdmin||!ensureAllowed()){
+ if(!currentUser||!isAdmin){
   toast("Нет прав администратора.");
   return;
  }
@@ -509,15 +401,28 @@ window.publish=async()=>{
  const description=$("postDescription").value.trim();
  const url=$("presentationUrl").value.trim();
 
- if(!title||!description){toast("Заполни название и описание.");return;}
- if(cover&&!validUrl(cover)){toast("Неверная ссылка на обложку.");return;}
- if(postType==="presentation"&&!validUrl(url)){toast("Укажи правильную ссылку на презентацию.");return;}
+ if(!title||!description){
+  toast("Заполни название и описание.");
+  return;
+ }
+ if(cover&&!validUrl(cover)){
+  toast("Неверная ссылка на обложку.");
+  return;
+ }
+ if(postType==="presentation"&&!validUrl(url)){
+  toast("Укажи правильную ссылку на презентацию.");
+  return;
+ }
 
  try{
   await push(ref(db,"posts"),{
-   title,cover,description,type:postType,feed:$("adminFeed").value,
+   title,cover,description,
+   type:postType,
+   feed:$("adminFeed").value,
    url:postType==="presentation"?url:"",
-   author:currentNick,authorUid:currentUser.uid,createdAt:Date.now()
+   author:currentNick,
+   authorUid:currentUser.uid,
+   createdAt:Date.now()
   });
   $("postTitle").value="";
   $("postCover").value="";
@@ -526,90 +431,141 @@ window.publish=async()=>{
   toast("Публикация добавлена!");
  }catch(error){
   console.error(error);
-  toast("Не удалось опубликовать. Проверь права Firebase.");
+  toast("Не удалось опубликовать. Проверь права администратора.");
  }
 };
 
 window.publishUserPost=async()=>{
- if(!currentUser||!ensureAllowed()){toast("Сначала войди в аккаунт.");return;}
- if(isAdmin){toast("Администратор публикует через панель администратора.");return;}
+ if(!currentUser){
+  toast("Сначала войди в аккаунт.");
+  return;
+ }
+ if(isAdmin){
+  toast("Администратор публикует через панель администратора.");
+  return;
+ }
 
  const title=$("userPostTitle").value.trim();
  const cover=$("userPostCover").value.trim();
  const description=$("userPostDescription").value.trim();
 
- if(!title||!description){toast("Заполни название и текст публикации.");return;}
- if(cover&&!validUrl(cover)){toast("Неверная ссылка на обложку.");return;}
+ if(!title||!description){
+  toast("Заполни название и текст публикации.");
+  return;
+ }
+ if(cover&&!validUrl(cover)){
+  toast("Неверная ссылка на обложку.");
+  return;
+ }
 
  try{
   await push(ref(db,"posts"),{
-   title,cover,description,type:"post",feed:"users",url:"",
-   author:currentNick,authorUid:currentUser.uid,createdAt:Date.now()
+   title,cover,description,
+   type:"post",
+   feed:"users",
+   url:"",
+   author:currentNick,
+   authorUid:currentUser.uid,
+   createdAt:Date.now()
   });
   $("userPostTitle").value="";
   $("userPostCover").value="";
   $("userPostDescription").value="";
   toast("Публикация добавлена в ленту «От пользователей»!");
  }catch(error){
-  console.error(error);
-  toast("Не удалось опубликовать. Возможно, аккаунт заблокирован.");
+  console.error("Ошибка пользовательской публикации:",error);
+  toast("Не удалось опубликовать. Проверь правила Firebase Realtime Database.");
  }
 };
 
+// Подписки Firebase
 onValue(ref(db,"posts"),snapshot=>{
  allPosts=snapshot.val()||{};
  renderFeed();
- renderAllFeatures();
 });
+
 onValue(ref(db,"postLikes"),snapshot=>{
  allPostLikes=snapshot.val()||{};
  renderFeed();
- renderAllFeatures();
-});
-onValue(ref(db,"reports"),snapshot=>{
- allReports=snapshot.val()||{};
- if(isAdmin)renderModeration();
 });
 
-const feedNames={main:"⭐ Главные новости",news:"📰 Новости",users:"👥 От пользователей"};
+const feedNames={
+ main:"⭐ Главные новости",
+ news:"📰 Новости",
+ users:"👥 От пользователей"
+};
 
 window.setFeed=feed=>{
  if(!feedNames[feed])return;
  selectedFeed=feed;
+ visiblePostLimit=PAGE_SIZE;
+
  document.querySelectorAll(".feed-switches button").forEach(button=>{
   const active=button.id==="tab"+feed.charAt(0).toUpperCase()+feed.slice(1);
   button.classList.toggle("active",active);
   button.setAttribute("aria-selected",active?"true":"false");
  });
+
  $("currentFeedTitle").textContent=feedNames[feed];
  renderFeed();
 };
 
 window.searchFeed=value=>{
  feedSearchQuery=String(value||"").trim().toLocaleLowerCase("ru");
+ visiblePostLimit=PAGE_SIZE;
+ renderFeed();
+};
+
+// Загрузить следующие 10 публикаций
+window.loadMore=()=>{
+ visiblePostLimit+=PAGE_SIZE;
  renderFeed();
 };
 
 function renderFeed(){
  const feed=$("feed");
  if(!feed)return;
- const allEntries=Object.entries(allPosts).sort((a,b)=>(b[1].createdAt||0)-(a[1].createdAt||0));
- let entries=allEntries.filter(([id,p])=>(p.feed||"news")===selectedFeed);
+
+ const allEntries=Object.entries(allPosts)
+  .filter(([id,p])=>p&&typeof p==="object")
+  .sort((a,b)=>(b[1].createdAt||0)-(a[1].createdAt||0));
+
+ let entries=allEntries.filter(([id,p])=>{
+  const category=p.feed||"news";
+  return category===selectedFeed;
+ });
 
  if(feedSearchQuery){
   entries=entries.filter(([id,p])=>{
-   const text=[p.title||"",p.description||"",p.author||""].join(" ").toLocaleLowerCase("ru");
+   const text=[
+    p.title||"",
+    p.description||"",
+    p.author||""
+   ].join(" ").toLocaleLowerCase("ru");
    return text.includes(feedSearchQuery);
   });
  }
 
- $("feedCount").textContent=entries.length?`${entries.length} публикаций`:"";
- renderFeedSection("feed",entries);
+ const total=entries.length;
+ const visibleEntries=entries.slice(0,visiblePostLimit);
+
+ $("feedCount").textContent=total
+  ?`${total} публикаций`
+  :"";
+
+ renderFeedSection("feed",visibleEntries);
+
+ const remaining=total-visibleEntries.length;
+ $("loadMoreWrap").classList.toggle("hidden",remaining<=0);
+ $("loadInfo").textContent=remaining>0
+  ?`Показано ${visibleEntries.length} из ${total}. Осталось: ${remaining}`
+  :`Показаны все публикации: ${total}`;
 }
 
 function renderFeedSection(targetId,entries){
  const feed=$(targetId);
  if(!feed)return;
+
  if(!entries.length){
   feed.innerHTML=feedSearchQuery
    ?'<div class="panel empty" style="grid-column:1/-1">Ничего не найдено. Попробуй изменить запрос.</div>'
@@ -626,24 +582,31 @@ function renderFeedSection(targetId,entries){
 
   return `
   <article class="panel post">
-   ${cover?`<img class="cover" src="${escapeHTML(cover)}" alt="" loading="lazy">`:""}
+   ${cover?`<img class="cover" src="${escapeHTML(cover)}" alt="" loading="lazy" decoding="async">`:""}
    <div class="postbody">
     <div class="small muted">${presentation?"ПРЕЗЕНТАЦИЯ":"ПУБЛИКАЦИЯ"} · ${escapeHTML(date)}</div>
-    <h2>${escapeHTML(p.title)}</h2>
+    <h2>${escapeHTML(p.title||"Без названия")}</h2>
     <div class="postmeta">Автор: ${escapeHTML(p.author||"Пользователь")}</div>
-    <p>${escapeHTML(p.description)}</p>
-    ${presentation&&validUrl(p.url||"")?`<a href="${escapeHTML(p.url)}" target="_blank" rel="noopener"><button class="download">Скачать презентацию</button></a>`:""}
+    <p>${escapeHTML(p.description||"")}</p>
+
+    ${presentation&&validUrl(p.url||"")?
+     `<a href="${escapeHTML(p.url)}" target="_blank" rel="noopener">
+       <button class="download">Скачать презентацию</button>
+      </a>`:""}
+
     <div class="actions">
-     <button class="${liked?"active":""}" onclick="likePost('${id}')">♥ ${Object.keys(likes).length}</button>
+     <button class="${liked?"active":""}" onclick="likePost('${id}')">
+      ♥ ${Object.keys(likes).length}
+     </button>
      <button onclick="toggleComments('${id}')">Комментарии</button>
-     ${currentUser&&!isAdmin&&!isBlocked?`<button onclick="reportPost('${id}')">⚑ Пожаловаться</button>`:""}
      ${isAdmin?`<button class="danger" onclick="deletePost('${id}')">Удалить</button>`:""}
     </div>
+
     <div id="comments-${id}" class="comments ${openedComments.has(id)?"":"hidden"}">
      <div id="commentlist-${id}">Загрузка комментариев...</div>
      <div class="commentform">
-      <input id="commentinput-${id}" placeholder="${currentUser&&!isBlocked?"Написать комментарий...":"Войди, чтобы комментировать"}" ${currentUser&&!isBlocked?"":"disabled"}>
-      <button onclick="addComment('${id}')" ${currentUser&&!isBlocked?"":"disabled"}>Отправить</button>
+      <input id="commentinput-${id}" placeholder="${currentUser?"Написать комментарий...":"Войди, чтобы комментировать"}" ${currentUser?"":"disabled"}>
+      <button onclick="addComment('${id}')" ${currentUser?"":"disabled"}>Отправить</button>
      </div>
     </div>
    </div>
@@ -657,21 +620,31 @@ function renderFeedSection(targetId,entries){
 }
 
 window.likePost=async id=>{
- if(!currentUser||!ensureAllowed()){toast("Сначала войди в аккаунт.");return;}
+ if(!currentUser){
+  toast("Сначала войди в аккаунт.");
+  return;
+ }
  const likeRef=ref(db,`postLikes/${id}/${currentUser.uid}`);
  try{
   const snap=await get(likeRef);
   await set(likeRef,snap.exists()?null:true);
- }catch(error){console.error(error);toast("Не удалось поставить лайк.");}
+ }catch(error){
+  console.error(error);
+  toast("Не удалось поставить лайк.");
+ }
 };
 
 window.toggleComments=id=>{
  const box=$("comments-"+id);
  if(!box)return;
+
  box.classList.toggle("hidden");
+
  if(!openedComments.has(id)){
   openedComments.add(id);
-  commentSubscriptions[id]=onValue(ref(db,"comments/"+id),snap=>renderComments(id,snap.val()||{}));
+  commentSubscriptions[id]=onValue(ref(db,"comments/"+id),snap=>{
+   renderComments(id,snap.val()||{});
+  });
  }else{
   openedComments.delete(id);
  }
@@ -680,8 +653,14 @@ window.toggleComments=id=>{
 function renderComments(postId,comments){
  const target=$("commentlist-"+postId);
  if(!target)return;
- const list=Object.entries(comments).sort((a,b)=>(a[1].createdAt||0)-(b[1].createdAt||0));
- if(!list.length){target.innerHTML='<div class="muted small">Комментариев пока нет.</div>';return;}
+
+ const list=Object.entries(comments)
+  .sort((a,b)=>(a[1].createdAt||0)-(b[1].createdAt||0));
+
+ if(!list.length){
+  target.innerHTML='<div class="muted small">Комментариев пока нет.</div>';
+  return;
+ }
 
  const roots=list.filter(([id,c])=>!c.parentId);
  const children=list.filter(([id,c])=>!!c.parentId);
@@ -689,13 +668,16 @@ function renderComments(postId,comments){
  function draw(item,depth=0){
   const childList=children.filter(([id,x])=>x.parentId===item[0]);
   const data=item[1];
+
   return `
    <div class="comment" style="margin-left:${Math.min(depth,3)*16}px">
     <strong>${escapeHTML(data.author||"Пользователь")}</strong>
     <span class="muted small"> · ${data.createdAt?new Date(data.createdAt).toLocaleString("ru-RU"):""}</span>
     <p>${escapeHTML(data.text||"")}</p>
     <div class="row">
-     <button class="secondary" onclick="likeComment('${postId}','${item[0]}')">♥ ${Object.keys(data.likes||{}).length}</button>
+     <button class="secondary" onclick="likeComment('${postId}','${item[0]}')">
+      ♥ ${Object.keys(data.likes||{}).length}
+     </button>
      <button class="secondary" onclick="replyComment('${postId}','${item[0]}')">Ответить</button>
     </div>
     <div id="reply-${item[0]}" class="commentform hidden">
@@ -709,322 +691,95 @@ function renderComments(postId,comments){
 }
 
 window.addComment=async postId=>{
- if(!currentUser||!ensureAllowed()){toast("Войди в аккаунт.");return;}
+ if(!currentUser){
+  toast("Войди в аккаунт.");
+  return;
+ }
  const input=$("commentinput-"+postId);
  const value=input.value.trim();
  if(!value)return;
+
  try{
   await push(ref(db,"comments/"+postId),{
-   text:value,author:currentNick,uid:currentUser.uid,createdAt:Date.now()
+   text:value,
+   author:currentNick,
+   uid:currentUser.uid,
+   createdAt:Date.now()
   });
   input.value="";
- }catch(error){console.error(error);toast("Не удалось отправить комментарий.");}
+ }catch(error){
+  console.error(error);
+  toast("Не удалось отправить комментарий.");
+ }
 };
 
 window.replyComment=(postId,commentId)=>{
- if(!currentUser||!ensureAllowed()){toast("Войди в аккаунт.");return;}
+ if(!currentUser){
+  toast("Войди в аккаунт.");
+  return;
+ }
  $("reply-"+commentId)?.classList.toggle("hidden");
 };
 
 window.sendReply=async(postId,parentId)=>{
- if(!currentUser||!ensureAllowed())return;
+ if(!currentUser)return;
  const input=$("replyinput-"+parentId);
  const value=input.value.trim();
  if(!value)return;
+
  try{
   await push(ref(db,"comments/"+postId),{
-   text:value,parentId,author:currentNick,uid:currentUser.uid,createdAt:Date.now()
+   text:value,
+   parentId,
+   author:currentNick,
+   uid:currentUser.uid,
+   createdAt:Date.now()
   });
   input.value="";
- }catch(error){console.error(error);toast("Не удалось отправить ответ.");}
+ }catch(error){
+  console.error(error);
+  toast("Не удалось отправить ответ.");
+ }
 };
 
 window.likeComment=async(postId,commentId)=>{
- if(!currentUser||!ensureAllowed()){toast("Войди в аккаунт.");return;}
+ if(!currentUser){
+  toast("Войди в аккаунт.");
+  return;
+ }
  const commentRef=ref(db,`comments/${postId}/${commentId}/likes/${currentUser.uid}`);
  try{
   const snap=await get(commentRef);
   await set(commentRef,snap.exists()?null:true);
- }catch(error){console.error(error);toast("Не удалось поставить лайк.");}
-};
-
-window.showSection=section=>{
- if(section==="moderation"&&!isAdmin){toast("Раздел доступен только администратору.");return;}
- activeSection=section;
- const ids={feed:"feedSection",explore:"exploreSection",achievements:"achievementsSection",media:"mediaSection",moderation:"moderationSection"};
- Object.entries(ids).forEach(([key,id])=>$(id).classList.toggle("hidden",key!==section));
- document.querySelectorAll(".feature-nav button").forEach(b=>b.classList.remove("active"));
- const btn=$("section"+section.charAt(0).toUpperCase()+section.slice(1)+"Btn");
- if(btn)btn.classList.add("active");
- renderAllFeatures();
- if(section==="moderation")renderModeration();
-};
-
-window.reportPost=async id=>{
- if(!currentUser||!ensureAllowed()){toast("Войди, чтобы отправить жалобу.");return;}
- const reason=prompt("Почему ты жалуешься? Например: спам, оскорбления, чужой контент.");
- if(!reason||!reason.trim())return;
- try{
-  await push(ref(db,"reports"),{
-   postId:id,reason:reason.trim().slice(0,500),from:currentUser.uid,
-   author:currentNick,createdAt:Date.now(),status:"open"
-  });
-  toast("Жалоба отправлена модератору.");
- }catch(e){console.error(e);toast("Не удалось отправить жалобу.");}
-};
-
-/* БАН ПО НИКУ */
-window.banByNick=async()=>{
- if(!currentUser||!isAdmin){toast("Нет прав администратора.");return;}
-
- const nick=$("banNick").value.trim().toLowerCase();
- const reason=$("banReason").value.trim();
-
- if(!/^[a-zA-Z0-9_]{3,20}$/.test(nick)){
-  toast("Введи корректный ник пользователя.");
-  return;
- }
- if(!reason){
-  toast("Укажи причину блокировки.");
-  return;
- }
-
- const button=$("banButton");
- button.disabled=true;
-
- try{
-  const [nickSnap,adminSnap]=await Promise.all([
-   get(ref(db,"nicknames/"+nick)),
-   get(ref(db,"system/adminUid"))
-  ]);
-
-  if(!nickSnap.exists()){
-   toast("Пользователь с таким ником не найден.");
-   return;
-  }
-
-  const targetUid=nickSnap.val();
-
-  if(targetUid===currentUser.uid||targetUid===adminSnap.val()){
-   toast("Нельзя заблокировать администратора.");
-   return;
-  }
-
-  const profileSnap=await get(ref(db,"profiles/"+targetUid));
-  if(!profileSnap.exists()){
-   toast("Профиль пользователя не найден.");
-   return;
-  }
-
-  const targetNick=profileSnap.val().nick||nick;
-  const postsSnap=await get(ref(db,"posts"));
-  const posts=postsSnap.val()||{};
-  const changes={};
-
-  changes["banned/"+targetUid]="banned";
-  changes["banReasons/"+targetUid]=reason.slice(0,500);
-
-  let removed=0;
-  for(const [postId,post] of Object.entries(posts)){
-   if(post.authorUid===targetUid){
-    changes["posts/"+postId]=null;
-    changes["comments/"+postId]=null;
-    changes["postLikes/"+postId]=null;
-    removed++;
-   }
-  }
-
-  await update(ref(db),changes);
-
-  $("banNick").value="";
-  $("banReason").value="";
-  toast(`Пользователь ${targetNick} заблокирован. Удалено публикаций: ${removed}.`);
- }catch(error){
-  console.error("Ошибка бана:",error);
-  toast("Не удалось заблокировать. Проверь Firebase Rules.");
- }finally{
-  button.disabled=false;
- }
-};
-
-window.unbanUser=async uid=>{
- if(!currentUser||!isAdmin)return;
- if(!confirm("Снять блокировку с этого пользователя?"))return;
-
- try{
-  await update(ref(db),{
-   ["banned/"+uid]:"good",
-   ["banReasons/"+uid]:null
-  });
-  toast("Блокировка снята. Статус пользователя: good.");
  }catch(error){
   console.error(error);
-  toast("Не удалось снять блокировку. Проверь Firebase Rules.");
+  toast("Не удалось поставить лайк.");
  }
-};
-
-function renderBannedUsers(){
- const target=$("bannedUsersList");
- if(!target||!isAdmin)return;
-
- const list=Object.entries(allBans).filter(([uid,status])=>status==="banned");
-
- if(!list.length){
-  target.innerHTML='<div class="feature-empty">Заблокированных пользователей нет.</div>';
-  return;
- }
-
- target.innerHTML=list.map(([uid])=>{
-  const reason=allBanReasons[uid]||"Причина не указана";
-  return `
-   <div class="banned-item">
-    <div>
-     <strong>UID: ${escapeHTML(uid)}</strong>
-     <div class="muted small">Статус: banned</div>
-     <div class="small">Причина: ${escapeHTML(reason)}</div>
-    </div>
-    <button class="green" onclick="unbanUser('${uid}')">Разбанить</button>
-   </div>`;
- }).join("");
-}
-
-function renderModeration(){
- const target=$("moderationList");
- if(!target||!isAdmin)return;
- const items=Object.entries(allReports)
-  .filter(([,r])=>r.status!=="resolved")
-  .sort((a,b)=>(b[1].createdAt||0)-(a[1].createdAt||0));
-
- if(!items.length){
-  target.innerHTML='<div class="feature-empty">Новых жалоб нет. Всё спокойно ✨</div>';
-  return;
- }
-
- target.innerHTML=items.map(([rid,r])=>{
-  const post=allPosts[r.postId]||{};
-  return `
-   <div class="report-row">
-    <div>
-     <span class="pill">Открытая жалоба</span>
-     <h3>${escapeHTML(post.title||"Публикация удалена")}</h3>
-     <p>${escapeHTML(r.reason||"")}</p>
-     <div class="muted small">От: ${escapeHTML(r.author||"Пользователь")} · ${r.createdAt?new Date(r.createdAt).toLocaleString("ru-RU"):""}</div>
-    </div>
-    <div class="row">
-     <button class="secondary" onclick="resolveReport('${rid}')">Закрыть жалобу</button>
-     ${post.title?`<button class="danger" onclick="moderateDelete('${rid}','${r.postId}')">Удалить пост</button>`:""}
-    </div>
-   </div>`;
- }).join("");
-}
-
-window.resolveReport=async rid=>{
- if(!isAdmin)return;
- try{
-  await set(ref(db,"reports/"+rid+"/status"),"resolved");
-  toast("Жалоба закрыта.");
- }catch(e){console.error(e);toast("Не удалось закрыть жалобу.");}
-};
-
-window.moderateDelete=async(rid,postId)=>{
- if(!isAdmin||!confirm("Удалить эту публикацию?"))return;
- try{
-  await update(ref(db),{
-   ["posts/"+postId]:null,
-   ["comments/"+postId]:null,
-   ["postLikes/"+postId]:null,
-   ["reports/"+rid+"/status"]:"resolved"
-  });
-  toast("Публикация удалена, жалоба закрыта.");
- }catch(e){console.error(e);toast("Не удалось удалить публикацию.");}
-};
-
-function renderAllFeatures(){
- renderModeration();
- renderBannedUsers();
-
- const posts=Object.entries(allPosts);
- const popular=posts.map(([id,p])=>({
-  id,p,likes:Object.keys(allPostLikes[id]||{}).length
- })).sort((a,b)=>b.likes-a.likes||(b.p.createdAt||0)-(a.p.createdAt||0));
-
- const explore=$("exploreGrid");
- if(explore){
-  explore.innerHTML=popular.length?popular.slice(0,30).map(x=>`
-   <article class="feature-card">
-    ${validUrl(x.p.cover||"")?`<img class="feature-cover" src="${escapeHTML(x.p.cover)}" loading="lazy" alt="">`:""}
-    <span class="pill">♥ ${x.likes} лайков</span>
-    <h3>${escapeHTML(x.p.title||"Без названия")}</h3>
-    <p>${escapeHTML((x.p.description||"").slice(0,180))}</p>
-    <div class="muted small">${escapeHTML(x.p.author||"Пользователь")}</div>
-    <button class="secondary" onclick="openPostFromFeature('${x.id}')">Открыть публикацию</button>
-   </article>`).join(""):'<div class="feature-empty">Пока нет публикаций.</div>';
- }
-
- const ach=$("achievementsGrid");
- if(ach){
-  const authors={};
-  posts.forEach(([id,p])=>{
-   const uid=p.authorUid||p.author||"unknown";
-   if(!authors[uid])authors[uid]={nick:p.author||"Пользователь",posts:0,likes:0};
-   authors[uid].posts++;
-   authors[uid].likes+=Object.keys(allPostLikes[id]||{}).length;
-  });
-  const rows=Object.values(authors).sort((a,b)=>b.likes-a.likes||b.posts-a.posts);
-  ach.innerHTML=rows.length?rows.map(a=>{
-   const awards=[];
-   if(a.posts>=1)awards.push(["📝","Первый пост"]);
-   if(a.posts>=5)awards.push(["✍️","Автор"]);
-   if(a.posts>=10)awards.push(["📚","Много публикаций"]);
-   if(a.likes>=10)awards.push(["❤️","Любимец читателей"]);
-   if(a.likes>=50)awards.push(["🌟","Популярный автор"]);
-   return `<article class="feature-card"><h3>👤 ${escapeHTML(a.nick)}</h3><p>${a.posts} публикаций · ${a.likes} лайков</p>${awards.map(w=>`<div class="achievement"><b>${w[0]}</b><span>${w[1]}</span></div>`).join("")}</article>`;
-  }).join(""):'<div class="feature-empty">Достижения появятся после первых публикаций.</div>';
- }
-
- const media=$("mediaGrid");
- if(media){
-  const assets=[];
-  posts.forEach(([id,p])=>{
-   if(validUrl(p.cover||""))assets.push({url:p.cover,title:p.title||"Обложка",author:p.author||"Пользователь",kind:"Изображение"});
-   if(p.type==="presentation"&&validUrl(p.url||""))assets.push({url:p.url,title:p.title||"Презентация",author:p.author||"Пользователь",kind:"Презентация",link:true});
-  });
-  $("mediaCount").textContent=assets.length+" материалов";
-  media.innerHTML=assets.length?assets.map(a=>`
-   <article class="feature-card">
-    ${a.link?'<div class="feature-empty">📄 Презентация</div>':`<img class="feature-cover" src="${escapeHTML(a.url)}" loading="lazy" alt="">`}
-    <h3>${escapeHTML(a.title)}</h3>
-    <div class="muted small">${escapeHTML(a.kind)} · ${escapeHTML(a.author)}</div>
-    <p><a href="${escapeHTML(a.url)}" target="_blank" rel="noopener">Открыть материал ↗</a></p>
-   </article>`).join(""):'<div class="feature-empty">Медиатека пока пуста.</div>';
- }
-}
-
-window.openPostFromFeature=id=>{
- const p=allPosts[id];
- if(!p)return;
- const feed=p.feed||"news";
- showSection("feed");
- window.setFeed(["main","news","users"].includes(feed)?feed:"news");
- setTimeout(()=>{
-  const card=[...document.querySelectorAll(".post")].find(el=>el.innerHTML.includes(`likePost('${id}')`));
-  if(card)card.scrollIntoView({behavior:"smooth",block:"center"});
-  else toast("Публикация не найдена в текущей категории.");
- },100);
 };
 
 window.deletePost=async id=>{
- if(!isAdmin||!confirm("Удалить публикацию?"))return;
+ if(!currentUser||!isAdmin){
+  toast("Нет прав администратора.");
+  return;
+ }
+ if(!id||!confirm("Удалить публикацию?"))return;
+
  try{
   await update(ref(db),{
    ["posts/"+id]:null,
    ["comments/"+id]:null,
    ["postLikes/"+id]:null
   });
+
+  openedComments.delete(id);
+  if(commentSubscriptions[id]){
+   commentSubscriptions[id]();
+   delete commentSubscriptions[id];
+  }
   toast("Публикация удалена.");
  }catch(error){
-  console.error(error);
-  toast("Не удалось удалить публикацию.");
+  console.error("Ошибка удаления публикации:",error);
+  toast("Не удалось удалить: "+(error.message||"проверь Firebase Rules"));
  }
 };
 </script>
