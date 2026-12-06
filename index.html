@@ -155,7 +155,7 @@ a{color:#8abaff}
    <span id="feedCount" class="muted small"></span>
   </div>
   <div id="feed" class="feed-grid">
-   <div class="panel empty">Загрузка публикаций...</div>
+   <div class="panel empty" style="grid-column:1/-1">Загрузка публикаций...</div>
   </div>
 
   <div id="loadMoreWrap" class="load-more-wrap hidden">
@@ -201,7 +201,12 @@ import {
 const firebaseConfig={
  apiKey:"AIzaSyCkTMELneK805UcpkwmyStdZlnd2gekd1g",
  authDomain:"kopdd-8a5d3.firebaseapp.com",
- databaseURL:"https://kopdd-8a5d-default-rtdb.firebaseio.com",
+
+ // Исправлен адрес: добавлена цифра 3 из projectId.
+ // Если в Firebase Console указан другой URL базы,
+ // здесь нужно поставить именно адрес из раздела Realtime Database.
+ databaseURL:"https://kopdd-8a5d3-default-rtdb.firebaseio.com",
+
  projectId:"kopdd-8a5d3",
  storageBucket:"kopdd-8a5d3.firebasestorage.app",
  messagingSenderId:"317847678221",
@@ -224,6 +229,8 @@ let authMode="login";
 let postType="post";
 let allPosts={};
 let allPostLikes={};
+let postsLoaded=false;
+let postsError=null;
 let selectedFeed="main";
 let feedSearchQuery="";
 let openedComments=new Set();
@@ -234,7 +241,7 @@ function toast(message){
  el.textContent=message;
  el.style.display="block";
  clearTimeout(window.toastTimer);
- window.toastTimer=setTimeout(()=>el.style.display="none",3500);
+ window.toastTimer=setTimeout(()=>el.style.display="none",4500);
 }
 
 function escapeHTML(value=""){
@@ -355,8 +362,13 @@ window.submitAuth=async()=>{
 };
 
 window.logout=async()=>{
- await signOut(auth);
- toast("Ты вышел из аккаунта.");
+ try{
+  await signOut(auth);
+  toast("Ты вышел из аккаунта.");
+ }catch(error){
+  console.error(error);
+  toast("Не удалось выйти из аккаунта.");
+ }
 };
 
 onAuthStateChanged(auth,async user=>{
@@ -373,7 +385,8 @@ onAuthStateChanged(auth,async user=>{
    currentNick=profile.val()?.nick||"Пользователь";
    isAdmin=admin.val()===user.uid;
   }catch(error){
-   console.error(error);
+   console.error("Ошибка загрузки профиля:",error);
+   toast("Не удалось загрузить профиль. Проверь Firebase Rules.");
   }
  }
 
@@ -437,8 +450,8 @@ window.publish=async()=>{
   $("presentationUrl").value="";
   toast("Публикация добавлена!");
  }catch(error){
-  console.error(error);
-  toast("Не удалось опубликовать. Проверь права администратора.");
+  console.error("Ошибка публикации:",error);
+  toast("Не удалось опубликовать: "+(error.message||"проверь Firebase Rules"));
  }
 };
 
@@ -481,18 +494,31 @@ window.publishUserPost=async()=>{
   toast("Публикация добавлена в ленту «От пользователей»!");
  }catch(error){
   console.error("Ошибка пользовательской публикации:",error);
-  toast("Не удалось опубликовать. Проверь правила Firebase Realtime Database.");
+  toast("Не удалось опубликовать: "+(error.message||"проверь Firebase Rules"));
  }
 };
 
-// Подписки Firebase
+// Загрузка публикаций с обработкой ошибок
 onValue(ref(db,"posts"),snapshot=>{
  allPosts=snapshot.val()||{};
+ postsLoaded=true;
+ postsError=null;
  renderFeed();
+},error=>{
+ console.error("Ошибка чтения posts:",error);
+ postsLoaded=true;
+ postsError=error;
+ renderFeed();
+ toast("Не удалось загрузить новости: "+(error.message||error.code||"ошибка Firebase"));
 });
 
+// Лайки загружаются отдельно от публикаций
 onValue(ref(db,"postLikes"),snapshot=>{
  allPostLikes=snapshot.val()||{};
+ renderFeed();
+},error=>{
+ console.error("Ошибка чтения postLikes:",error);
+ allPostLikes={};
  renderFeed();
 });
 
@@ -531,6 +557,25 @@ window.loadMore=()=>{
 function renderFeed(){
  const feed=$("feed");
  if(!feed)return;
+
+ if(postsError){
+  feed.innerHTML=`
+   <div class="panel empty" style="grid-column:1/-1">
+    <h3>Не удалось загрузить публикации</h3>
+    <p>${escapeHTML(postsError.message||postsError.code||"Ошибка подключения к Firebase")}</p>
+    <p class="small">Проверь адрес Realtime Database и правила доступа Firebase.</p>
+   </div>`;
+  $("feedCount").textContent="";
+  $("loadMoreWrap").classList.add("hidden");
+  return;
+ }
+
+ if(!postsLoaded){
+  feed.innerHTML='<div class="panel empty" style="grid-column:1/-1">Загрузка публикаций...</div>';
+  $("feedCount").textContent="";
+  $("loadMoreWrap").classList.add("hidden");
+  return;
+ }
 
  const allEntries=Object.entries(allPosts)
   .filter(([id,p])=>p&&typeof p==="object")
@@ -636,7 +681,7 @@ window.likePost=async id=>{
   await set(likeRef,snap.exists()?null:true);
  }catch(error){
   console.error(error);
-  toast("Не удалось поставить лайк.");
+  toast("Не удалось поставить лайк: "+(error.message||"проверь Firebase Rules"));
  }
 };
 
@@ -644,13 +689,21 @@ window.toggleComments=id=>{
  const box=$("comments-"+id);
  if(!box)return;
 
+ const isOpening=box.classList.contains("hidden");
  box.classList.toggle("hidden");
 
- if(!openedComments.has(id)){
+ if(isOpening){
   openedComments.add(id);
-  commentSubscriptions[id]=onValue(ref(db,"comments/"+id),snap=>{
-   renderComments(id,snap.val()||{});
-  });
+
+  if(!commentSubscriptions[id]){
+   commentSubscriptions[id]=onValue(ref(db,"comments/"+id),snap=>{
+    renderComments(id,snap.val()||{});
+   },error=>{
+    console.error("Ошибка загрузки комментариев:",error);
+    const target=$("commentlist-"+id);
+    if(target)target.textContent="Не удалось загрузить комментарии. Проверь Firebase Rules.";
+   });
+  }
  }else{
   openedComments.delete(id);
  }
@@ -661,6 +714,7 @@ function renderComments(postId,comments){
  if(!target)return;
 
  const list=Object.entries(comments)
+  .filter(([id,c])=>c&&typeof c==="object")
   .sort((a,b)=>(a[1].createdAt||0)-(b[1].createdAt||0));
 
  if(!list.length){
@@ -715,7 +769,7 @@ window.addComment=async postId=>{
   input.value="";
  }catch(error){
   console.error(error);
-  toast("Не удалось отправить комментарий.");
+  toast("Не удалось отправить комментарий: "+(error.message||"проверь Firebase Rules"));
  }
 };
 
@@ -744,7 +798,7 @@ window.sendReply=async(postId,parentId)=>{
   input.value="";
  }catch(error){
   console.error(error);
-  toast("Не удалось отправить ответ.");
+  toast("Не удалось отправить ответ: "+(error.message||"проверь Firebase Rules"));
  }
 };
 
@@ -759,7 +813,7 @@ window.likeComment=async(postId,commentId)=>{
   await set(commentRef,snap.exists()?null:true);
  }catch(error){
   console.error(error);
-  toast("Не удалось поставить лайк.");
+  toast("Не удалось поставить лайк: "+(error.message||"проверь Firebase Rules"));
  }
 };
 
