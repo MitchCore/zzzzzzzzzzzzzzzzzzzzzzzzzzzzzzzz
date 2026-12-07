@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -76,24 +75,7 @@ header{position:sticky;top:0;z-index:10;background:#101722ed;backdrop-filter:blu
 .verified{color:#4da2ff;font-weight:bold}
 .tag{color:#78b5ff;font-weight:bold}
 .profile-cover{width:100%;height:190px;object-fit:cover;border-radius:12px;background:#202a3a}
-
-/* ИСПРАВЛЕНИЕ: аватар профиля всегда квадратный */
-.avatar{
- width:92px;
- height:92px;
- min-width:92px;
- min-height:92px;
- max-width:92px;
- max-height:92px;
- flex:0 0 92px;
- aspect-ratio:1/1;
- display:block;
- border-radius:50%;
- object-fit:cover;
- object-position:center;
- border:3px solid #3988ff;
- background:#26364b;
-}
+.avatar{width:92px;height:92px;border-radius:50%;object-fit:cover;border:3px solid #3988ff;background:#26364b}
 .avatar.frame-gold{border:4px solid #ffc94a;box-shadow:0 0 16px #ffc94a88}
 .avatar.frame-purple{border:4px solid #b77bff;box-shadow:0 0 16px #b77bff88}
 .avatar.frame-green{border:4px solid #36d69a;box-shadow:0 0 16px #36d69a88}
@@ -383,4 +365,8 @@ async function uploadCloudinary(file,progressId){
 }
 
 async function canUseAccount(){
- if(!currentU
+ if(!currentUser){toast("Сначала войди в аккаунт.");return false}
+ try{
+  const snap=await get(ref(db,"moderation/users/"+currentUser.uid));
+  if(snap.val()?.status==="banned"){
+   showBanPage(snap.val().reason||"Нарушение прав
