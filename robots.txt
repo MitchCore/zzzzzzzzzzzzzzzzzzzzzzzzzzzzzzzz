@@ -1,0 +1,64 @@
+# ==========================================
+# robots.txt для KopeykaBlog
+# Сайт: http://kopeykablog.p7z.ru/
+# ==========================================
+
+User-agent: *
+Allow: /
+
+# --- Скрываем служебные и системные файлы ---
+Disallow: /admin/
+Disallow: /panel/
+Disallow: /login/
+Disallow: /moderation/
+Disallow: /settings/
+Disallow: /api/
+Disallow: /config/
+Disallow: /backup/
+Disallow: /tmp/
+Disallow: /cache/
+Disallow: /logs/
+
+# --- Скрываем технические файлы ---
+Disallow: /*.php$
+Disallow: /*.ini$
+Disallow: /*.log$
+Disallow: /*.sql$
+Disallow: /*.bak$
+Disallow: /*.conf$
+
+# --- Скрываем параметры поиска и сортировки (чтобы не плодить дубли) ---
+Disallow: /*?search=
+Disallow: /*?sort=
+Disallow: /*?page=
+Disallow: /search/
+
+# --- Запрет на индексацию панели администратора ---
+Disallow: /wp-admin/          # Если вдруг используется WordPress
+Disallow: /administrator/     # Если используется Joomla или другая CMS
+
+# --- Разрешаем индексацию картинок и медиа ---
+Allow: /uploads/
+Allow: /images/
+Allow: /media/
+
+# --- Указываем карту сайта (если есть) ---
+# Sitemap: http://kopeykablog.p7z.ru/sitemap.xml
+
+# --- Для конкретных поисковых систем ---
+User-agent: Yandex
+Crawl-delay: 1
+Disallow: /admin/
+
+User-agent: Googlebot
+Crawl-delay: 1
+Disallow: /admin/
+
+User-agent: AhrefsBot
+Disallow: /
+
+User-agent: SemrushBot
+Disallow: /
+
+User-agent: MJ12bot
+Disallow: /
