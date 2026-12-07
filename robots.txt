@@ -1,7 +1,6 @@
 # =====================================================================
 # СУПЕР-ROBOTS.TXT ДЛЯ KOPEYKABLOG
 # Сайт: http://kopeykablog.p7z.ru/
-# Дата генерации: 2026-12-07
 # =====================================================================
 
 # --- Основные правила для всех роботов ---
@@ -35,7 +34,7 @@ Disallow: /node_modules/
 Disallow: /includes/
 Disallow: /core/
 
-# --- Закрываем системные файлы (чтобы не светить базу и настройки) ---
+# --- Закрываем системные файлы ---
 Disallow: /*.php$
 Disallow: /*.ini$
 Disallow: /*.log$
@@ -50,9 +49,10 @@ Disallow: /*.DS_Store
 Disallow: /*.yml
 Disallow: /*.yaml
 Disallow: /*.json$
-Disallow: /*.xml$  # (кроме sitemap, но мы дадим его отдельно)
+# Временно закрываем XML, кроме sitemap (sitemap разрешим ниже)
+Disallow: /*.xml$
 
-# --- Закрываем параметры поиска, сортировки и пагинации (чтобы не плодить дубли) ---
+# --- Закрываем параметры поиска, сортировки и пагинации ---
 Disallow: /*?search=
 Disallow: /*?sort=
 Disallow: /*?page=
@@ -66,7 +66,7 @@ Disallow: /tags/
 Disallow: /category/
 Disallow: /author/
 
-# --- Специфические правила для популярных CMS (на всякий случай) ---
+# --- Специфические правила для CMS ---
 Disallow: /wp-admin/
 Disallow: /wp-content/plugins/
 Disallow: /wp-content/themes/
@@ -75,7 +75,69 @@ Disallow: /components/
 Disallow: /modules/
 Disallow: /plugins/
 
-# --- Блокируем злых парсеров, SEO-краулеров и сборщиков контента ---
+# --- Блокировка файлов резервных копий и дампов ---
+Disallow: /*.zip$
+Disallow: /*.rar$
+Disallow: /*.tar$
+Disallow: /*.gz$
+Disallow: /*.7z$
+Disallow: /*.old$
+Disallow: /*.orig$
+Disallow: /*.swp$
+Disallow: /*.tmp$
+
+# --- Блокировка файлов с ключами ---
+Disallow: /*.key
+Disallow: /*.pem
+Disallow: /*.crt
+Disallow: /*.p12
+Disallow: /*.pfx
+Disallow: /*.pub
+Disallow: /*.pass
+Disallow: /*.secret
+
+# --- Блокировка конфигов ---
+Disallow: /*composer.json$
+Disallow: /*composer.lock$
+Disallow: /*package.json$
+Disallow: /*package-lock.json$
+Disallow: /*.htpasswd$
+
+# --- Блокировка скачивания баз ---
+Disallow: /*.sql.gz$
+Disallow: /*.sql.zip$
+Disallow: /backup.sql
+Disallow: /dump.sql
+Disallow: /database.sql
+
+# --- Блокировка нежелательных расширений ---
+Disallow: /*.exe$
+Disallow: /*.dll$
+Disallow: /*.bin$
+Disallow: /*.iso$
+Disallow: /*.apk$
+Disallow: /*.ipa$
+
+# --- Блокировка системных папок ---
+Disallow: /.env/
+Disallow: /.git/
+Disallow: /.svn/
+Disallow: /.idea/
+Disallow: /.vscode/
+Disallow: /.cache/
+
+# --- Блокировка UTM-меток ---
+Disallow: /*?utm_source=
+Disallow: /*?utm_medium=
+Disallow: /*?utm_campaign=
+Disallow: /*?utm_term=
+Disallow: /*?utm_content=
+Disallow: /*?fbclid=
+Disallow: /*?gclid=
+Disallow: /*?yclid=
+Disallow: /*?aff=
+
+# --- Блокировка злых парсеров и ИИ-ботов ---
 User-agent: AhrefsBot
 Disallow: /
 
@@ -118,108 +180,6 @@ Disallow: /
 User-agent: Google-Extended
 Disallow: /
 
-# --- Настраиваем скорость для Яндекса (чтобы сервер не падал) ---
-User-agent: Yandex
-Crawl-delay: 1.5
-Disallow: /admin/
-Disallow: /api/
-Disallow: /search/
-
-# --- Настраиваем скорость для Гугла ---
-User-agent: Googlebot
-Crawl-delay: 1
-Disallow: /admin/
-
-# --- Настраиваем скорость для Бинга ---
-User-agent: Bingbot
-Crawl-delay: 1.5
-Disallow: /admin/
-
-# --- Разрешаем индексацию картинок и медиа ---
-User-agent: Googlebot-Image
-Allow: /images/
-Allow: /uploads/
-Allow: /media/
-
-User-agent: YandexImages
-Allow: /images/
-Allow: /uploads/
-Allow: /media/
-
-# --- Указываем карту сайта (Sitemap) ---
-Sitemap: http://kopeykablog.p7z.ru/sitemap.xml
-
-# =====================================================
-# ДОПОЛНИТЕЛЬНЫЕ ПРАВИЛА ДЛЯ KOPEYKABLOG (EXTRA)
-# =====================================================
-
-# --- Блокировка файлов резервных копий и дампов ---
-Disallow: /*.zip$
-Disallow: /*.rar$
-Disallow: /*.tar$
-Disallow: /*.gz$
-Disallow: /*.7z$
-Disallow: /*.bak$
-Disallow: /*.old$
-Disallow: /*.orig$
-Disallow: /*.swp$
-Disallow: /*.tmp$
-
-# --- Блокировка файлов, которые могут содержать пароли или ключи ---
-Disallow: /*.key
-Disallow: /*.pem
-Disallow: /*.crt
-Disallow: /*.p12
-Disallow: /*.pfx
-Disallow: /*.pub
-Disallow: /*.pass
-Disallow: /*.secret
-
-# --- Блокировка файлов конфигурации фреймворков (на всякий случай) ---
-Disallow: /*composer.json$
-Disallow: /*composer.lock$
-Disallow: /*package.json$
-Disallow: /*package-lock.json$
-Disallow: /*.htaccess$
-Disallow: /*.htpasswd$
-
-# --- Блокировка скачивания баз данных и бекапов ---
-Disallow: /*.sql.gz$
-Disallow: /*.sql.zip$
-Disallow: /backup.sql
-Disallow: /dump.sql
-Disallow: /database.sql
-
-# --- Блокировка нежелательных расширений (чтобы не индексировались) ---
-Disallow: /*.exe$
-Disallow: /*.dll$
-Disallow: /*.bin$
-Disallow: /*.iso$
-Disallow: /*.apk$
-Disallow: /*.ipa$
-
-# --- Блокировка системных папок (если есть) ---
-Disallow: /.env/
-Disallow: /.git/
-Disallow: /.svn/
-Disallow: /.idea/
-Disallow: /.vscode/
-Disallow: /.cache/
-
-# --- Блокировка мусорных UTM-меток и параметров отслеживания ---
-Disallow: /*?utm_source=
-Disallow: /*?utm_medium=
-Disallow: /*?utm_campaign=
-Disallow: /*?utm_term=
-Disallow: /*?utm_content=
-Disallow: /*?fbclid=
-Disallow: /*?gclid=
-Disallow: /*?yclid=
-Disallow: /*?ref=
-Disallow: /*?from=
-Disallow: /*?aff=
-
-# --- Блокировка дополнительных парсеров и спам-ботов ---
 User-agent: Bytespider
 Disallow: /
 
@@ -259,30 +219,39 @@ Disallow: /
 User-agent: WebDataStats
 Disallow: /
 
-# --- Указываем, что мы не хотим быть в базе архивов интернета ---
 User-agent: ia_archiver
 Disallow: /
 
-# --- Указываем карту сайта ---
-Sitemap: http://kopeykablog.p7z.ru/sitemap.xml
+# --- УСКОРЕНИЕ ИНДЕКСАЦИИ И НАСТРОЙКА ЯНДЕКСА/ГУГЛА ---
+# (Объединяем настройки в один блок, чтобы не было дублей)
 
-# ==========================================
-# УСКОРЕНИЕ ИНДЕКСАЦИИ (ЗАЛЕТАЕМ)
-# ==========================================
-
-# Разрешаем индексировать всё, что не запрещено
-Allow: /
-
-# Даем понять, что sitemap обновляется часто
-Sitemap: http://kopeykablog.p7z.ru/sitemap.xml
-
-# Яндекс: говорим, что сайт главный, и просим заходить чаще
 User-agent: Yandex
 Allow: /
-Crawl-delay: 0.5  # Уменьшаем задержку, чтобы бот ходил быстрее (если хостинг мощный)
-# Host: http://kopeykablog.p7z.ru (Иногда используется, но Яндекс сейчас больше любит 301 редирект)
+Crawl-delay: 1
+Disallow: /admin/
+Disallow: /api/
+Disallow: /search/
 
-# Google: даем понять, что сайт активный
 User-agent: Googlebot
 Allow: /
-Crawl-delay: 0.5
+Crawl-delay: 1
+Disallow: /admin/
+
+User-agent: Bingbot
+Allow: /
+Crawl-delay: 1
+Disallow: /admin/
+
+# Разрешаем индексировать картинки
+User-agent: Googlebot-Image
+Allow: /images/
+Allow: /uploads/
+Allow: /media/
+
+User-agent: YandexImages
+Allow: /images/
+Allow: /uploads/
+Allow: /media/
+
+# --- ЕДИНСТВЕННЫЙ SITEMAP (в самом конце) ---
+Sitemap: http://kopeykablog.p7z.ru/sitemap.xml
