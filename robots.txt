@@ -149,4 +149,119 @@ Allow: /media/
 # --- Указываем карту сайта (Sitemap) ---
 Sitemap: http://kopeykablog.p7z.ru/sitemap.xml
 
-# --- Конец файла ---
+# =====================================================
+# ДОПОЛНИТЕЛЬНЫЕ ПРАВИЛА ДЛЯ KOPEYKABLOG (EXTRA)
+# =====================================================
+
+# --- Блокировка файлов резервных копий и дампов ---
+Disallow: /*.zip$
+Disallow: /*.rar$
+Disallow: /*.tar$
+Disallow: /*.gz$
+Disallow: /*.7z$
+Disallow: /*.bak$
+Disallow: /*.old$
+Disallow: /*.orig$
+Disallow: /*.swp$
+Disallow: /*.tmp$
+
+# --- Блокировка файлов, которые могут содержать пароли или ключи ---
+Disallow: /*.key
+Disallow: /*.pem
+Disallow: /*.crt
+Disallow: /*.p12
+Disallow: /*.pfx
+Disallow: /*.pub
+Disallow: /*.pass
+Disallow: /*.secret
+
+# --- Блокировка файлов конфигурации фреймворков (на всякий случай) ---
+Disallow: /*composer.json$
+Disallow: /*composer.lock$
+Disallow: /*package.json$
+Disallow: /*package-lock.json$
+Disallow: /*.htaccess$
+Disallow: /*.htpasswd$
+
+# --- Блокировка скачивания баз данных и бекапов ---
+Disallow: /*.sql.gz$
+Disallow: /*.sql.zip$
+Disallow: /backup.sql
+Disallow: /dump.sql
+Disallow: /database.sql
+
+# --- Блокировка нежелательных расширений (чтобы не индексировались) ---
+Disallow: /*.exe$
+Disallow: /*.dll$
+Disallow: /*.bin$
+Disallow: /*.iso$
+Disallow: /*.apk$
+Disallow: /*.ipa$
+
+# --- Блокировка системных папок (если есть) ---
+Disallow: /.env/
+Disallow: /.git/
+Disallow: /.svn/
+Disallow: /.idea/
+Disallow: /.vscode/
+Disallow: /.cache/
+
+# --- Блокировка мусорных UTM-меток и параметров отслеживания ---
+Disallow: /*?utm_source=
+Disallow: /*?utm_medium=
+Disallow: /*?utm_campaign=
+Disallow: /*?utm_term=
+Disallow: /*?utm_content=
+Disallow: /*?fbclid=
+Disallow: /*?gclid=
+Disallow: /*?yclid=
+Disallow: /*?ref=
+Disallow: /*?from=
+Disallow: /*?aff=
+
+# --- Блокировка дополнительных парсеров и спам-ботов ---
+User-agent: Bytespider
+Disallow: /
+
+User-agent: Amazonbot
+Disallow: /
+
+User-agent: Applebot
+Disallow: /
+
+User-agent: DuckDuckBot
+Disallow: /
+
+User-agent: Baiduspider
+Disallow: /
+
+User-agent: Sogou
+Disallow: /
+
+User-agent: YisouSpider
+Disallow: /
+
+User-agent: ZoominfoBot
+Disallow: /
+
+User-agent: SeekportBot
+Disallow: /
+
+User-agent: DataForSeoBot
+Disallow: /
+
+User-agent: serpstatbot
+Disallow: /
+
+User-agent: Squider
+Disallow: /
+
+User-agent: WebDataStats
+Disallow: /
+
+# --- Указываем, что мы не хотим быть в базе архивов интернета ---
+User-agent: ia_archiver
+Disallow: /
+
+# --- Указываем карту сайта ---
+Sitemap: http://kopeykablog.p7z.ru/sitemap.xml
