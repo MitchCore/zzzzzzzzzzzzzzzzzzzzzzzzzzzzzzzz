@@ -101,8 +101,8 @@
 <h2 align="center">👤 Автор проекта</h2>
 
 <div align="center">
-  <a href="https://github.com/Дмитрий">
-    <img src="https://github.com/Дмитрий.png" width="120" style="border-radius: 50%;" alt="Дмитрий" />
+  <a href="https://github.com/Mitchcore">
+    <img src="https://github.com/Mitchcore.png" width="120" style="border-radius: 50%;" alt="Дмитрий" />
   </a>
   <br>
   <br>
@@ -113,7 +113,7 @@
     <a href="http://kopeykablog.p7z.ru/">
       <img src="https://img.shields.io/badge/Сайт-kopeykablog.p7z.ru-blue?style=for-the-badge&logo=google-chrome&logoColor=white" alt="Website" />
     </a>
-    <a href="https://github.com/Дмитрий">
+    <a href="https://github.com/mitchcore">
       <img src="https://img.shields.io/badge/GitHub-Дмитрий-black?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" />
     </a>
   </p>
