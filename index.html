@@ -4,123 +4,526 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>KopeykaBlog</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            accent: '#f59e0b'
-          }
-        }
-      }
-    };
-  </script>
+  <style>
+    :root {
+      --bg: #111113;
+      --panel: #1b1b1f;
+      --panel-2: #242429;
+      --text: #f4f4f6;
+      --muted: #a1a1aa;
+      --accent: #f59e0b;
+      --border: #32323a;
+      --danger: #ef4444;
+    }
+
+    body.light-theme {
+      --bg: #f4f4f5;
+      --panel: #ffffff;
+      --panel-2: #ececef;
+      --text: #18181b;
+      --muted: #52525b;
+      --border: #d4d4d8;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    #seasonalBg {
+      position: fixed;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      opacity: 0.22;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 20px 16px 60px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    #logoBtn {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      border: none;
+      background: var(--accent);
+      color: #111;
+      font-weight: 900;
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    .title {
+      margin: 0;
+      font-size: 22px;
+    }
+
+    .stats {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    button, input, textarea, select {
+      font: inherit;
+      color: inherit;
+    }
+
+    .btn {
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      border-color: var(--accent);
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #111;
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+
+    .panel {
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 14px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Истории (24 часа) */
+    .stories-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      overflow-x: auto;
+      padding: 12px 0;
+      margin-top: 12px;
+    }
+
+    .story-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      min-width: 72px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 0;
+    }
+
+    .story-ring {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, var(--accent), #fb7185);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .story-ring.seen {
+      background: var(--border);
+    }
+
+    .story-thumb {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      background: var(--panel-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      overflow: hidden;
+    }
+
+    .story-label {
+      font-size: 11px;
+      color: var(--muted);
+      max-width: 76px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Плеер историй */
+    #storyViewer {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.94);
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 14px;
+    }
+
+    .story-progress-wrap {
+      display: flex;
+      gap: 4px;
+    }
+
+    .story-progress-seg {
+      flex: 1;
+      height: 3px;
+      background: rgba(255, 255, 255, 0.25);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .story-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.08s linear;
+    }
+
+    .story-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 10px;
+      color: #fff;
+      font-size: 13px;
+    }
+
+    .story-stage {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+      margin: 10px 0;
+    }
+
+    .story-media {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 12px;
+    }
+
+    .story-media.fit-cover {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .story-caption {
+      text-align: center;
+      color: #fff;
+      font-size: 14px;
+      padding: 8px 12px;
+      background: rgba(0, 0, 0, 0.55);
+      border-radius: 10px;
+      max-width: 640px;
+      margin: 0 auto 10px;
+    }
+
+    .story-controls {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    /* Формы и посты */
+    .field {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      margin-bottom: 10px;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      margin-top: 14px;
+    }
+
+    .post {
+      margin-top: 14px;
+      padding: 16px;
+      border-radius: 14px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+    }
+
+    .post.pinned {
+      border-color: var(--accent);
+    }
+
+    .post-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .post-title {
+      margin: 4px 0 0;
+      font-size: 19px;
+    }
+
+    .post-media {
+      margin-top: 10px;
+      max-width: 100%;
+      max-height: 420px;
+      border-radius: 10px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .post-footer {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .tag {
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .poll-box {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 10px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+    }
+
+    .poll-opt {
+      width: 100%;
+      text-align: left;
+      padding: 8px 10px;
+      margin-top: 6px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .mod-bar {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      font-size: 12px;
+    }
+
+    .pagination {
+      margin-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    #toast {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 200;
+      background: var(--accent);
+      color: #111;
+      font-weight: 700;
+      padding: 10px 14px;
+      border-radius: 10px;
+    }
+  </style>
 </head>
-<body class="min-h-screen bg-stone-100 text-stone-900 dark:bg-stone-950 dark:text-stone-100 transition-colors">
-  <div id="app" class="max-w-5xl mx-auto px-4 py-6">
-    <!-- Шапка -->
-    <header class="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-stone-200 dark:border-stone-800">
-      <div class="flex items-center gap-3">
-        <button
-          id="logoBtn"
-          type="button"
-          title="Кликни несколько раз..."
-          class="w-11 h-11 rounded-2xl bg-amber-400 text-stone-950 font-black text-xl flex items-center justify-center shadow active:scale-95 transition select-none"
-        >
-          ₽
-        </button>
+<body>
+  <div id="seasonalBg"></div>
+
+  <!-- Плеер историй (24 часа) -->
+  <div id="storyViewer" class="hidden">
+    <div>
+      <div id="storyProgressWrap" class="story-progress-wrap"></div>
+      <div class="story-top">
         <div>
-          <h1 class="text-2xl font-extrabold tracking-tight">KopeykaBlog</h1>
-          <p id="statsBar" class="text-xs text-stone-500 dark:text-stone-400">
-            Постов: <span id="statPosts">0</span> · Реакций: <span id="statReactions">0</span> · Голосов в опросах: <span id="statVotes">0</span>
+          <strong id="storyAuthor">История</strong>
+          <span id="storyExpires" style="opacity:0.75; margin-left:8px;"></span>
+        </div>
+        <button id="closeStoryBtn" class="btn" type="button">✕ Закрыть</button>
+      </div>
+    </div>
+
+    <div id="storyStage" class="story-stage"></div>
+
+    <div>
+      <div id="storyCaption" class="story-caption"></div>
+      <div class="story-controls">
+        <button id="prevStoryBtn" class="btn" type="button">← Назад</button>
+        <button id="toggleFitBtn" class="btn" type="button">Режим: Авто</button>
+        <button id="nextStoryBtn" class="btn" type="button">Далее →</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <header>
+      <div class="brand">
+        <button id="logoBtn" type="button" title="Кликни 5 раз">₽</button>
+        <div>
+          <h1 class="title">KopeykaBlog</h1>
+          <p class="stats">
+            Постов: <span id="statPosts">0</span> ·
+            Историй (24ч): <span id="statStories">0</span> ·
+            Реакций: <span id="statReactions">0</span> ·
+            Фон: <span id="seasonInfo">-</span>
           </p>
         </div>
       </div>
 
-      <div class="flex flex-wrap items-center gap-2">
-        <button id="randomPostBtn" type="button" class="px-3 py-2 rounded-xl text-sm font-medium bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 hover:border-amber-400 transition">
-          Случайный пост
-        </button>
-        <button id="newPostToggleBtn" type="button" class="px-3 py-2 rounded-xl text-sm font-semibold bg-amber-400 text-stone-950 hover:bg-amber-300 transition">
-          + Новый пост
-        </button>
-        <button id="modToggleBtn" type="button" class="px-3 py-2 rounded-xl text-sm font-medium bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 hover:border-amber-400 transition">
-          Модерация: <span id="modStateLabel">OFF</span>
-        </button>
-        <button id="themeBtn" type="button" class="px-3 py-2 rounded-xl text-sm font-medium bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 hover:border-amber-400 transition">
-          Тема
-        </button>
+      <div class="actions">
+        <button id="addStoryBtn" class="btn" type="button">+ История</button>
+        <button id="newPostBtn" class="btn btn-accent" type="button">+ Пост</button>
+        <button id="randomPostBtn" class="btn" type="button">Случайный</button>
+        <button id="modBtn" class="btn" type="button">Мод: <span id="modLabel">OFF</span></button>
+        <button id="themeBtn" class="btn" type="button">Тема</button>
       </div>
     </header>
 
-    <!-- Баннер пасхалки -->
-    <div id="easterEggBanner" class="hidden mt-4 p-3 rounded-2xl bg-amber-400/20 border border-amber-400/50 text-sm flex items-center justify-between">
-      <span>🪙 Пасхалка активирована: каждая копейка в этом блоге имеет вес!</span>
-      <button id="closeEasterBtn" type="button" class="text-xs underline">Скрыть</button>
+    <div id="easterBox" class="panel hidden">
+      🪙 Пасхалка: каждая копейка имеет вес!
+      <button id="hideEasterBtn" class="btn" type="button" style="margin-left:10px;">Скрыть</button>
     </div>
 
-    <!-- Форма создания поста -->
-    <section id="createPostPanel" class="hidden mt-6 p-5 rounded-2xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 shadow-sm">
-      <h2 class="text-lg font-bold mb-3">Новая публикация</h2>
-      <form id="postForm" class="space-y-3">
-        <input id="postTitle" type="text" required placeholder="Заголовок поста" class="w-full px-3.5 py-2 rounded-xl bg-stone-100 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 outline-none focus:border-amber-400" />
-        <input id="postTags" type="text" placeholder="Теги через запятую (например: заметки, жизнь, код)" class="w-full px-3.5 py-2 rounded-xl bg-stone-100 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 outline-none focus:border-amber-400" />
-        <input id="postMediaUrl" type="url" placeholder="Ссылка на картинку или медиа (опционально)" class="w-full px-3.5 py-2 rounded-xl bg-stone-100 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 outline-none focus:border-amber-400" />
-        <textarea id="postContent" rows="4" required placeholder="Текст публикации..." class="w-full px-3.5 py-2 rounded-xl bg-stone-100 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 outline-none focus:border-amber-400"></textarea>
+    <!-- Лента историй (срок жизни 24 часа) -->
+    <section class="stories-bar" id="storiesBar"></section>
 
-        <div class="p-3.5 rounded-xl bg-stone-50 dark:bg-stone-800/60 border border-dashed border-stone-300 dark:border-stone-700 space-y-2">
-          <div class="text-sm font-semibold">Опрос к посту (необязательно)</div>
-          <input id="pollQuestion" type="text" placeholder="Вопрос опроса" class="w-full px-3 py-1.5 rounded-lg bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-700 text-sm" />
-          <div class="grid sm:grid-cols-2 gap-2">
-            <input id="pollOpt1" type="text" placeholder="Вариант 1" class="px-3 py-1.5 rounded-lg bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-700 text-sm" />
-            <input id="pollOpt2" type="text" placeholder="Вариант 2" class="px-3 py-1.5 rounded-lg bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-700 text-sm" />
-          </div>
-        </div>
-
-        <div class="flex justify-end gap-2 pt-1">
-          <button id="cancelPostBtn" type="button" class="px-4 py-2 rounded-xl text-sm bg-stone-200 dark:bg-stone-800">Отмена</button>
-          <button type="submit" class="px-4 py-2 rounded-xl text-sm font-semibold bg-amber-400 text-stone-950 hover:bg-amber-300">Опубликовать</button>
-        </div>
+    <!-- Загрузка истории в Cloudinary (живёт 24 часа) -->
+    <section id="storyFormPanel" class="panel hidden">
+      <h2 style="margin-top:0;">Новая история (живёт 24 часа)</h2>
+      <form id="storyForm">
+        <input id="storyFile" type="file" accept="image/*,video/*" required class="field" />
+        <input id="storyText" type="text" placeholder="Подпись к истории (опционально)" class="field" />
+        <label style="display:block; margin-bottom:10px; font-size:13px;">
+          Подгонка под экран:
+          <select id="storyFitSelect" class="field" style="margin-top:6px;">
+            <option value="auto">Авто (по пропорциям экрана/медиа)</option>
+            <option value="contain">Вместить целиком (contain)</option>
+            <option value="cover">Заполнить экран (cover)</option>
+          </select>
+        </label>
+        <button type="submit" class="btn btn-accent">Загрузить в облако</button>
+        <button id="cancelStoryBtn" type="button" class="btn">Отмена</button>
       </form>
     </section>
 
-    <!-- Поиск и фильтры -->
-    <section class="mt-6 flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
-      <div class="flex-1 flex gap-2">
-        <input id="tagSearchInput" type="text" placeholder="Поиск по тегам или заголовку..." class="w-full px-4 py-2.5 rounded-xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 outline-none focus:border-amber-400" />
-        <button id="clearFilterBtn" type="button" class="px-3 py-2.5 rounded-xl text-sm bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 hover:border-amber-400">
-          Сброс
-        </button>
-      </div>
-      <div class="flex items-center gap-2">
-        <label for="sortSelect" class="text-xs text-stone-500">Сортировка:</label>
-        <select id="sortSelect" class="px-3 py-2.5 rounded-xl text-sm bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 outline-none focus:border-amber-400">
-          <option value="newest">Сначала новые</option>
-          <option value="popular">По реакциям</option>
-          <option value="pinned">Закреплённые сверху</option>
-        </select>
-      </div>
+    <!-- Форма создания поста -->
+    <section id="postFormPanel" class="panel hidden">
+      <h2 style="margin-top:0;">Новый пост</h2>
+      <form id="postForm">
+        <input id="postTitle" type="text" required placeholder="Заголовок" class="field" />
+        <input id="postTags" type="text" placeholder="Теги через запятую" class="field" />
+        <input id="postFile" type="file" accept="image/*,video/*" class="field" />
+        <textarea id="postContent" rows="4" required placeholder="Текст поста..." class="field"></textarea>
+
+        <div class="poll-box">
+          <strong>Опрос (необязательно)</strong>
+          <input id="pollQuestion" type="text" placeholder="Вопрос" class="field" style="margin-top:8px;" />
+          <input id="pollOpt1" type="text" placeholder="Вариант 1" class="field" />
+          <input id="pollOpt2" type="text" placeholder="Вариант 2" class="field" />
+        </div>
+
+        <button type="submit" class="btn btn-accent">Опубликовать</button>
+        <button id="cancelPostBtn" type="button" class="btn">Отмена</button>
+      </form>
     </section>
 
-    <!-- Лента постов -->
-    <main id="postsFeed" class="mt-6 space-y-5"></main>
+    <!-- Поиск и сортировка -->
+    <div class="toolbar">
+      <div style="display:flex; gap:8px; flex:1; min-width:220px;">
+        <input id="searchInput" type="text" placeholder="Поиск по тегам или заголовку..." class="field" style="margin-bottom:0;" />
+        <button id="resetSearchBtn" type="button" class="btn">Сброс</button>
+      </div>
+      <select id="sortSelect" class="field" style="width:auto; margin-bottom:0;">
+        <option value="pinned">Закреплённые сверху</option>
+        <option value="newest">Сначала новые</option>
+        <option value="popular">По реакциям</option>
+      </select>
+    </div>
 
-    <!-- Пагинация -->
-    <div id="paginationBar" class="mt-8 flex items-center justify-between gap-4">
-      <button id="prevPageBtn" type="button" class="px-4 py-2 rounded-xl text-sm bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 disabled:opacity-40">
-        ← Назад
-      </button>
-      <span id="pageIndicator" class="text-sm text-stone-500">Страница 1</span>
-      <button id="nextPageBtn" type="button" class="px-4 py-2 rounded-xl text-sm bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 disabled:opacity-40">
-        Вперёд →
-      </button>
+    <main id="feed"></main>
+
+    <div class="pagination">
+      <button id="prevPageBtn" type="button" class="btn">← Назад</button>
+      <span id="pageLabel" class="stats">Страница 1</span>
+      <button id="nextPageBtn" type="button" class="btn">Вперёд →</button>
     </div>
   </div>
 
-  <!-- Toast уведомление -->
-  <div id="toast" class="fixed bottom-5 right-5 hidden px-4 py-2.5 rounded-xl bg-stone-900 text-white dark:bg-amber-400 dark:text-stone-950 text-sm font-medium shadow-lg z-50"></div>
+  <div id="toast" class="hidden"></div>
 
   <script type="module">
     import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
@@ -135,7 +538,7 @@
       serverTimestamp
     } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 
-    // Подставь свои данные проекта Firebase
+    // 1. Firebase конфиг
     const firebaseConfig = {
       apiKey: 'YOUR_API_KEY',
       authDomain: 'YOUR_PROJECT_ID.firebaseapp.com',
@@ -145,263 +548,156 @@
       appId: 'YOUR_APP_ID'
     };
 
+    // 2. Cloudinary конфиг
+    const CLOUDINARY_CLOUD_NAME = 'YOUR_CLOUD_NAME';
+    const CLOUDINARY_UPLOAD_PRESET = 'YOUR_UNSIGNED_PRESET';
+
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
-    const postsRef = collection(db, 'posts');
+    const postsCol = collection(db, 'posts');
+    const storiesCol = collection(db, 'stories');
 
+    const STORY_TTL_MS = 24 * 60 * 60 * 1000;
     const PAGE_SIZE = 5;
-    const REACTION_KEYS = ['🔥', '👍', '💡', '😂'];
+    const EMOJIS = ['🔥', '👍', '💡', '😂'];
 
     let state = {
       posts: [],
-      searchQuery: '',
-      sortBy: 'pinned',
+      stories: [],
+      search: '',
+      sort: 'pinned',
       page: 1,
-      modMode: false,
+      mod: false,
       logoClicks: 0,
-      votedPolls: JSON.parse(localStorage.getItem('kopeyka_voted_polls') || '{}')
+      storyIndex: 0,
+      storyTimer: null,
+      storyFitOverride: null,
+      votedPolls: JSON.parse(localStorage.getItem('kopeyka_voted_polls') || '{}'),
+      seenStories: JSON.parse(localStorage.getItem('kopeyka_seen_stories') || '{}')
     };
 
-    // Тема
-    const savedTheme = localStorage.getItem('kopeyka_theme');
-    if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-      document.documentElement.classList.add('dark');
+    // Сезонный фон по текущему месяцу: 1.png, 2.png, 3.png
+    function initSeasonalBg() {
+      const month = new Date().getMonth() + 1; // 1..12
+      // 1-4: 1.png, 5-8: 2.png, 9-12: 3.png
+      const img = month <= 4 ? '1.png' : month <= 8 ? '2.png' : '3.png';
+      document.getElementById('seasonalBg').style.backgroundImage = `url("${img}")`;
+      document.getElementById('seasonInfo').textContent = `${img} (мес. ${month})`;
+    }
+    initSeasonalBg();
+
+    if (localStorage.getItem('kopeyka_theme') === 'light') {
+      document.body.classList.add('light-theme');
     }
 
-    function showToast(message) {
+    function toast(msg) {
       const el = document.getElementById('toast');
-      el.textContent = message;
+      el.textContent = msg;
       el.classList.remove('hidden');
-      clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => el.classList.add('hidden'), 2200);
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => el.classList.add('hidden'), 2200);
     }
 
-    function escapeHtml(str = '') {
-      return String(str)
+    function esc(s = '') {
+      return String(s)
         .replaceAll('&', '&amp;')
         .replaceAll('<', '&lt;')
         .replaceAll('>', '&gt;')
         .replaceAll('"', '&quot;');
     }
 
-    function updateStats(posts) {
-      let reactionsTotal = 0;
-      let votesTotal = 0;
-      for (const p of posts) {
-        if (p.hidden && !state.modMode) continue;
-        const r = p.reactions || {};
-        reactionsTotal += Object.values(r).reduce((a, b) => a + (Number(b) || 0), 0);
-        if (p.poll && Array.isArray(p.poll.options)) {
-          votesTotal += p.poll.options.reduce((sum, opt) => sum + (Number(opt.votes) || 0), 0);
-        }
-      }
-      const visibleCount = posts.filter((p) => !p.hidden || state.modMode).length;
-      document.getElementById('statPosts').textContent = visibleCount;
-      document.getElementById('statReactions').textContent = reactionsTotal;
-      document.getElementById('statVotes').textContent = votesTotal;
+    async function uploadToCloudinary(file) {
+      const url = `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/auto/upload`;
+      const fd = new FormData();
+      fd.append('file', file);
+      fd.append('upload_preset', CLOUDINARY_UPLOAD_PRESET);
+      const res = await fetch(url, { method: 'POST', body: fd });
+      if (!res.ok) throw new Error('Ошибка загрузки в Cloudinary');
+      const data = await res.json();
+      return {
+        url: data.secure_url,
+        resourceType: data.resource_type, // 'image' | 'video'
+        width: data.width,
+        height: data.height
+      };
     }
 
-    function getFilteredSortedPosts() {
-      const q = state.searchQuery.trim().toLowerCase();
-      let list = state.posts.filter((p) => {
-        if (p.hidden && !state.modMode) return false;
-        if (!q) return true;
-        const title = (p.title || '').toLowerCase();
-        const tags = (p.tags || []).join(' ').toLowerCase();
-        return title.includes(q) || tags.includes(q);
-      });
-
-      const totalReactions = (p) =>
-        Object.values(p.reactions || {}).reduce((a, b) => a + (Number(b) || 0), 0);
-      const createdMs = (p) => (p.createdAt?.toMillis ? p.createdAt.toMillis() : Number(p.createdAt) || 0);
-
-      list.sort((a, b) => {
-        if (state.sortBy === 'pinned') {
-          if (Boolean(b.pinned) !== Boolean(a.pinned)) return Number(Boolean(b.pinned)) - Number(Boolean(a.pinned));
-          return createdMs(b) - createdMs(a);
-        }
-        if (state.sortBy === 'popular') {
-          return totalReactions(b) - totalReactions(a) || createdMs(b) - createdMs(a);
-        }
-        return createdMs(b) - createdMs(a);
-      });
-
-      return list;
+    function isStoryExpired(story) {
+      const created = story.createdAt?.toMillis ? story.createdAt.toMillis() : Number(story.createdAt) || 0;
+      if (!created) return false;
+      return Date.now() - created > STORY_TTL_MS;
     }
 
-    function renderFeed() {
-      const feed = document.getElementById('postsFeed');
-      const filtered = getFilteredSortedPosts();
-      const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
-      if (state.page > totalPages) state.page = totalPages;
+    function renderStoriesBar() {
+      const bar = document.getElementById('storiesBar');
+      const activeStories = state.stories.filter((s) => !isStoryExpired(s));
+      document.getElementById('statStories').textContent = activeStories.length;
 
-      const start = (state.page - 1) * PAGE_SIZE;
-      const slice = filtered.slice(start, start + PAGE_SIZE);
-
-      document.getElementById('pageIndicator').textContent = `Страница ${state.page} из ${totalPages}`;
-      document.getElementById('prevPageBtn').disabled = state.page <= 1;
-      document.getElementById('nextPageBtn').disabled = state.page >= totalPages;
-
-      if (!slice.length) {
-        feed.innerHTML = `
-          <div class="p-8 rounded-2xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 text-center text-stone-500">
-            Постов пока нет или фильтр ничего не нашёл.
-          </div>
-        `;
+      if (!activeStories.length) {
+        bar.innerHTML = `<span class="stats">Активных историй за последние 24 часа пока нет.</span>`;
         return;
       }
 
-      feed.innerHTML = slice.map((post) => {
-        const reactions = post.reactions || {};
-        const tagsHtml = (post.tags || [])
-          .map((t) => `<button type="button" data-tag="${escapeHtml(t)}" class="tag-chip px-2.5 py-0.5 rounded-full text-xs bg-stone-100 dark:bg-stone-800 hover:bg-amber-400 hover:text-stone-950 transition">#${escapeHtml(t)}</button>`)
-          .join('');
-
-        const mediaHtml = post.mediaUrl
-          ? `<img src="${escapeHtml(post.mediaUrl)}" alt="${escapeHtml(post.title)}" class="mt-3 w-full max-h-96 object-cover rounded-xl border border-stone-200 dark:border-stone-800" loading="lazy" />`
-          : '';
-
-        const reactionButtonsHtml = REACTION_KEYS.map((emoji) => {
-          const count = Number(reactions[emoji]) || 0;
-          return `
-            <button type="button" data-post-id="${post.id}" data-emoji="${emoji}" class="react-btn px-2.5 py-1 rounded-xl text-xs bg-stone-100 dark:bg-stone-800 hover:bg-amber-400/30 border border-stone-200 dark:border-stone-700 transition">
-              ${emoji} <span class="font-semibold">${count}</span>
-            </button>
-          `;
-        }).join('');
-
-        let pollHtml = '';
-        if (post.poll && post.poll.question && Array.isArray(post.poll.options)) {
-          const totalPollVotes = post.poll.options.reduce((s, o) => s + (Number(o.votes) || 0), 0);
-          const alreadyVoted = state.votedPolls[post.id];
-          pollHtml = `
-            <div class="mt-4 p-3.5 rounded-xl bg-stone-50 dark:bg-stone-800/70 border border-stone-200 dark:border-stone-700 space-y-2">
-              <div class="text-sm font-semibold">📊 ${escapeHtml(post.poll.question)}</div>
-              <div class="space-y-1.5">
-                ${post.poll.options.map((opt, idx) => {
-                  const v = Number(opt.votes) || 0;
-                  const pct = totalPollVotes ? Math.round((v / totalPollVotes) * 100) : 0;
-                  return `
-                    <button type="button" data-post-id="${post.id}" data-opt-idx="${idx}" ${alreadyVoted ? 'disabled' : ''} class="poll-opt-btn w-full text-left relative overflow-hidden px-3 py-2 rounded-lg border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-900 disabled:cursor-default transition">
-                      <div class="absolute inset-y-0 left-0 bg-amber-400/25" style="width: ${pct}%"></div>
-                      <div class="relative flex items-center justify-between text-sm">
-                        <span>${escapeHtml(opt.label)}</span>
-                        <span class="font-mono text-xs">${v} (${pct}%)</span>
-                      </div>
-                    </button>
-                  `;
-                }).join('')}
-              </div>
-            </div>
-          `;
-        }
-
-        const modControlsHtml = state.modMode
-          ? `
-            <div class="mt-3 pt-3 border-t border-dashed border-amber-400/50 flex flex-wrap items-center gap-2 text-xs">
-              <span class="font-semibold text-amber-600 dark:text-amber-400">Модерация:</span>
-              <button type="button" data-post-id="${post.id}" class="pin-btn px-2.5 py-1 rounded-lg bg-stone-200 dark:bg-stone-800 hover:bg-amber-400 hover:text-stone-950">
-                ${post.pinned ? 'Открепить' : 'Закрепить'}
-              </button>
-              <button type="button" data-post-id="${post.id}" class="hide-btn px-2.5 py-1 rounded-lg bg-stone-200 dark:bg-stone-800 hover:bg-amber-400 hover:text-stone-950">
-                ${post.hidden ? 'Показать' : 'Скрыть'}
-              </button>
-              <button type="button" data-post-id="${post.id}" class="del-btn px-2.5 py-1 rounded-lg bg-red-500/15 text-red-600 dark:text-red-400 hover:bg-red-500 hover:text-white">
-                Удалить
-              </button>
-            </div>
-          `
-          : '';
-
+      bar.innerHTML = activeStories.map((st, idx) => {
+        const seen = Boolean(state.seenStories[st.id]);
+        const thumbContent = st.resourceType === 'video'
+          ? `<span>▶</span>`
+          : `<img src="${esc(st.mediaUrl)}" alt="story" style="width:100%;height:100%;object-fit:cover;" />`;
         return `
-          <article id="post-${post.id}" class="p-5 rounded-2xl bg-white dark:bg-stone-900 border ${post.pinned ? 'border-amber-400' : 'border-stone-200 dark:border-stone-800'} shadow-sm ${post.hidden ? 'opacity-60' : ''}">
-            <div class="flex items-start justify-between gap-3">
-              <div>
-                <div class="flex items-center gap-2">
-                  ${post.pinned ? '<span class="px-2 py-0.5 rounded-md text-xs font-bold bg-amber-400 text-stone-950">📌 Закреплено</span>' : ''}
-                  ${post.hidden ? '<span class="px-2 py-0.5 rounded-md text-xs font-bold bg-stone-500 text-white">Скрыт</span>' : ''}
-                </div>
-                <h2 class="text-xl font-bold mt-1">${escapeHtml(post.title)}</h2>
-              </div>
-              <button type="button" data-copy-id="${post.id}" class="copy-link-btn shrink-0 px-2.5 py-1.5 rounded-xl text-xs bg-stone-100 dark:bg-stone-800 hover:border-amber-400 border border-stone-200 dark:border-stone-700">
-                🔗 Ссылка
-              </button>
+          <button type="button" class="story-item" data-story-idx="${idx}">
+            <div class="story-ring ${seen ? 'seen' : ''}">
+              <div class="story-thumb">${thumbContent}</div>
             </div>
-
-            <p class="mt-2.5 whitespace-pre-line leading-relaxed text-stone-700 dark:text-stone-300">${escapeHtml(post.content)}</p>
-            ${mediaHtml}
-            ${pollHtml}
-
-            <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
-              <div class="flex flex-wrap gap-1.5">${reactionButtonsHtml}</div>
-              <div class="flex flex-wrap gap-1.5">${tagsHtml}</div>
-            </div>
-
-            ${modControlsHtml}
-          </article>
+            <span class="story-label">${esc(st.text || 'История')}</span>
+          </button>
         `;
       }).join('');
     }
 
-    // Подписка на Firestore
-    onSnapshot(postsRef, (snapshot) => {
-      state.posts = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
-      updateStats(state.posts);
-      renderFeed();
-    });
+    function resolveFitClass(story) {
+      if (state.storyFitOverride === 'cover') return 'story-media fit-cover';
+      if (state.storyFitOverride === 'contain') return 'story-media';
+      if (story.fitMode === 'cover') return 'story-media fit-cover';
+      if (story.fitMode === 'contain') return 'story-media';
 
-    // Обработчики UI
-    document.getElementById('themeBtn').addEventListener('click', () => {
-      const isDark = document.documentElement.classList.toggle('dark');
-      localStorage.setItem('kopeyka_theme', isDark ? 'dark' : 'light');
-    });
+      // Авто-подбор пропорций под экран
+      const winRatio = window.innerWidth / Math.max(1, window.innerHeight);
+      const mediaRatio = (story.width && story.height) ? story.width / story.height : winRatio;
+      const diff = Math.abs(winRatio - mediaRatio);
+      return diff < 0.35 ? 'story-media fit-cover' : 'story-media';
+    }
 
-    document.getElementById('modToggleBtn').addEventListener('click', () => {
-      state.modMode = !state.modMode;
-      document.getElementById('modStateLabel').textContent = state.modMode ? 'ON' : 'OFF';
-      updateStats(state.posts);
-      renderFeed();
-    });
+    function openStoryViewer(idx) {
+      const activeStories = state.stories.filter((s) => !isStoryExpired(s));
+      if (!activeStories.length) return;
+      state.storyIndex = Math.max(0, Math.min(idx, activeStories.length - 1));
+      state.storyFitOverride = null;
 
-    document.getElementById('logoBtn').addEventListener('click', () => {
-      state.logoClicks += 1;
-      if (state.logoClicks >= 5) {
-        document.getElementById('easterEggBanner').classList.remove('hidden');
-        state.logoClicks = 0;
-      }
-    });
+      const story = activeStories[state.storyIndex];
+      state.seenStories[story.id] = true;
+      localStorage.setItem('kopeyka_seen_stories', JSON.stringify(state.seenStories));
+      renderStoriesBar();
 
-    document.getElementById('closeEasterBtn').addEventListener('click', () => {
-      document.getElementById('easterEggBanner').classList.add('hidden');
-    });
+      const viewer = document.getElementById('storyViewer');
+      viewer.classList.remove('hidden');
 
-    document.getElementById('newPostToggleBtn').addEventListener('click', () => {
-      document.getElementById('createPostPanel').classList.toggle('hidden');
-    });
+      const progWrap = document.getElementById('storyProgressWrap');
+      progWrap.innerHTML = activeStories.map((_, i) => `
+        <div class="story-progress-seg">
+          <div id="prog-${i}" class="story-progress-fill" style="width:${i < state.storyIndex ? '100%' : '0%'}"></div>
+        </div>
+      `).join('');
 
-    document.getElementById('cancelPostBtn').addEventListener('click', () => {
-      document.getElementById('createPostPanel').classList.add('hidden');
-    });
+      const createdMs = story.createdAt?.toMillis ? story.createdAt.toMillis() : Date.now();
+      const leftHours = Math.max(0, Math.ceil((STORY_TTL_MS - (Date.now() - createdMs)) / 3600000));
+      document.getElementById('storyAuthor').textContent = `История ${state.storyIndex + 1}/${activeStories.length}`;
+      document.getElementById('storyExpires').textContent = `осталось ~${leftHours} ч`;
+      document.getElementById('storyCaption').textContent = story.text || '';
+      document.getElementById('storyCaption').classList.toggle('hidden', !story.text);
 
-    document.getElementById('postForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const title = document.getElementById('postTitle').value.trim();
-      const tags = document
-        .getElementById('postTags')
-        .value.split(',')
-        .map((t) => t.trim().toLowerCase())
-        .filter(Boolean);
-      const mediaUrl = document.getElementById('postMediaUrl').value.trim();
-      const content = document.getElementById('postContent').value.trim();
+      const stage = document.getElementById('storyStage');
+      const fitClass = resolveFitClass(story);
+      document.getElementById('toggleFitBtn').textContent = `Режим: ${state.storyFitOverride || story.fitMode || 'авто'}`;
 
-      const pollQuestion = document.getElementById('pollQuestion').value.trim();
-      const opt1 = document.getElementById('pollOpt1').value.trim();
-      const opt2 = document.getElementById('pollOpt2').value.trim();
-      const poll =
-        pollQuestion && opt1 && opt2
-          ? {
-              question: pollQuestion,
-              options: [
-                { label: opt1, votes: 0 },
-                { label: opt2, votes: 0 }
-       
+      if (story.resourceType === 'video') {
+        stage.innerHTML = `<video id="activeStoryVideo" src="${esc(stor
