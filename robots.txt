@@ -1,15 +1,23 @@
-# ==========================================
-# robots.txt для KopeykaBlog
+# =====================================================================
+# СУПЕР-ROBOTS.TXT ДЛЯ KOPEYKABLOG
 # Сайт: http://kopeykablog.p7z.ru/
-# ==========================================
+# Дата генерации: 2026-12-07
+# =====================================================================
 
+# --- Основные правила для всех роботов ---
 User-agent: *
 Allow: /
+Allow: /uploads/
+Allow: /images/
+Allow: /media/
+Allow: /public/
+Allow: /assets/
 
-# --- Скрываем служебные и системные файлы ---
+# --- Закрываем служебные и административные разделы ---
 Disallow: /admin/
 Disallow: /panel/
 Disallow: /login/
+Disallow: /logout/
 Disallow: /moderation/
 Disallow: /settings/
 Disallow: /api/
@@ -18,42 +26,56 @@ Disallow: /backup/
 Disallow: /tmp/
 Disallow: /cache/
 Disallow: /logs/
+Disallow: /install/
+Disallow: /setup/
+Disallow: /cron/
+Disallow: /system/
+Disallow: /vendor/
+Disallow: /node_modules/
+Disallow: /includes/
+Disallow: /core/
 
-# --- Скрываем технические файлы ---
+# --- Закрываем системные файлы (чтобы не светить базу и настройки) ---
 Disallow: /*.php$
 Disallow: /*.ini$
 Disallow: /*.log$
 Disallow: /*.sql$
 Disallow: /*.bak$
 Disallow: /*.conf$
+Disallow: /*.env
+Disallow: /*.htaccess
+Disallow: /*.git
+Disallow: /*.svn
+Disallow: /*.DS_Store
+Disallow: /*.yml
+Disallow: /*.yaml
+Disallow: /*.json$
+Disallow: /*.xml$  # (кроме sitemap, но мы дадим его отдельно)
 
-# --- Скрываем параметры поиска и сортировки (чтобы не плодить дубли) ---
+# --- Закрываем параметры поиска, сортировки и пагинации (чтобы не плодить дубли) ---
 Disallow: /*?search=
 Disallow: /*?sort=
 Disallow: /*?page=
+Disallow: /*?filter=
+Disallow: /*?orderby=
+Disallow: /*?utm_
+Disallow: /*?from=
+Disallow: /*?ref=
 Disallow: /search/
+Disallow: /tags/
+Disallow: /category/
+Disallow: /author/
 
-# --- Запрет на индексацию панели администратора ---
-Disallow: /wp-admin/          # Если вдруг используется WordPress
-Disallow: /administrator/     # Если используется Joomla или другая CMS
+# --- Специфические правила для популярных CMS (на всякий случай) ---
+Disallow: /wp-admin/
+Disallow: /wp-content/plugins/
+Disallow: /wp-content/themes/
+Disallow: /administrator/
+Disallow: /components/
+Disallow: /modules/
+Disallow: /plugins/
 
-# --- Разрешаем индексацию картинок и медиа ---
-Allow: /uploads/
-Allow: /images/
-Allow: /media/
-
-# --- Указываем карту сайта (если есть) ---
-# Sitemap: http://kopeykablog.p7z.ru/sitemap.xml
-
-# --- Для конкретных поисковых систем ---
-User-agent: Yandex
-Crawl-delay: 1
-Disallow: /admin/
-
-User-agent: Googlebot
-Crawl-delay: 1
-Disallow: /admin/
-
+# --- Блокируем злых парсеров, SEO-краулеров и сборщиков контента ---
 User-agent: AhrefsBot
 Disallow: /
 
@@ -62,3 +84,69 @@ Disallow: /
 
 User-agent: MJ12bot
 Disallow: /
+
+User-agent: DotBot
+Disallow: /
+
+User-agent: BLEXBot
+Disallow: /
+
+User-agent: PetalBot
+Disallow: /
+
+User-agent: MauiBot
+Disallow: /
+
+User-agent: SEOPrankster
+Disallow: /
+
+User-agent: rogerbot
+Disallow: /
+
+User-agent: Exabot
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+User-agent: GPTBot
+Disallow: /
+
+User-agent: ChatGPT-User
+Disallow: /
+
+User-agent: Google-Extended
+Disallow: /
+
+# --- Настраиваем скорость для Яндекса (чтобы сервер не падал) ---
+User-agent: Yandex
+Crawl-delay: 1.5
+Disallow: /admin/
+Disallow: /api/
+Disallow: /search/
+
+# --- Настраиваем скорость для Гугла ---
+User-agent: Googlebot
+Crawl-delay: 1
+Disallow: /admin/
+
+# --- Настраиваем скорость для Бинга ---
+User-agent: Bingbot
+Crawl-delay: 1.5
+Disallow: /admin/
+
+# --- Разрешаем индексацию картинок и медиа ---
+User-agent: Googlebot-Image
+Allow: /images/
+Allow: /uploads/
+Allow: /media/
+
+User-agent: YandexImages
+Allow: /images/
+Allow: /uploads/
+Allow: /media/
+
+# --- Указываем карту сайта (Sitemap) ---
+Sitemap: http://kopeykablog.p7z.ru/sitemap.xml
+
+# --- Конец файла ---
