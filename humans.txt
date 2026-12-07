@@ -1,0 +1,10 @@
+/* TEAM */
+Разработчик: Lynorik
+Сайт: http://kopeykablog.p7z.ru/
+
+/* SITE */
+Язык: Русский
+Стандарты: HTML5, CSS3, ES6
+Программное обеспечение: Собственная разработка (без CMS)
+Хостинг: GitHub Pages
+Дизайн: Lynorik
