@@ -6,76 +6,156 @@
 <title>KopeykaBlog</title>
 <style>
 *{box-sizing:border-box}
-:root{--blue:#3988ff;--panel:rgba(17,24,37,.96);--muted:#aab6c9}
-body{margin:0;min-height:100vh;background:#101522;color:white;font-family:Arial,sans-serif;background-size:cover;background-position:center;background-attachment:fixed}
-body:before{content:"";position:fixed;inset:0;background:#080d18a8;z-index:-1}
+:root{
+ --accent:#3988ff;
+ --accent-2:#55a0ff;
+ --accent-soft:rgba(57,136,255,.22);
+ --bg:#101522;
+ --overlay:#080d18a8;
+ --panel:rgba(17,24,37,.95);
+ --surface:#111927;
+ --surface-2:#1b2638;
+ --text:#ffffff;
+ --muted:#aab6c9;
+ --border:rgba(255,255,255,.11);
+ --shadow:0 16px 42px rgba(0,0,0,.32)
+}
+body.theme-neon{
+ --accent:#9b5cff;
+ --accent-2:#d07bff;
+ --accent-soft:rgba(155,92,255,.24);
+ --panel:rgba(22,16,38,.95);
+ --surface:#161028;
+ --surface-2:#251b40;
+ --muted:#c2b6dc;
+ --border:rgba(208,123,255,.18)
+}
+body.theme-emerald{
+ --accent:#18a974;
+ --accent-2:#44dfa6;
+ --accent-soft:rgba(24,169,116,.24);
+ --panel:rgba(14,29,26,.95);
+ --surface:#0f201d;
+ --surface-2:#193530;
+ --muted:#a8cbc2;
+ --border:rgba(68,223,166,.16)
+}
+body.theme-light{
+ --accent:#2563eb;
+ --accent-2:#3b82f6;
+ --accent-soft:rgba(37,99,235,.16);
+ --bg:#eef3fb;
+ --overlay:rgba(238,243,251,.78);
+ --panel:rgba(255,255,255,.94);
+ --surface:#f3f6fc;
+ --surface-2:#e5ecf8;
+ --text:#101827;
+ --muted:#56657d;
+ --border:rgba(16,24,39,.12);
+ --shadow:0 14px 34px rgba(15,23,42,.1)
+}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font-family:Arial,sans-serif;background-size:cover;background-position:center;background-attachment:fixed;transition:background-color .25s ease,color .25s ease}
+body:before{content:"";position:fixed;inset:0;background:var(--overlay);z-index:-1;transition:background .25s ease}
 button,input,textarea,select{font:inherit}
-button{border:0;border-radius:10px;padding:11px 16px;background:var(--blue);color:white;cursor:pointer;font-weight:bold}
-button:hover{filter:brightness(1.12)}
-button:disabled{opacity:.5;cursor:not-allowed}
-input,textarea,select{width:100%;padding:12px;border:1px solid #39465b;border-radius:9px;background:#111927;color:white;outline:none}
+button{border:0;border-radius:11px;padding:11px 16px;background:var(--accent);color:white;cursor:pointer;font-weight:bold;transition:transform .14s ease,filter .15s ease,background-color .2s ease}
+button:hover{filter:brightness(1.1);transform:translateY(-1px)}
+button:active{transform:translateY(0)}
+button:disabled{opacity:.5;cursor:not-allowed;transform:none}
+input,textarea,select{width:100%;padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--text);outline:none;transition:border-color .18s ease,box-shadow .18s ease}
+input:focus,textarea:focus,select:focus{border-color:var(--accent-2);box-shadow:0 0 0 3px var(--accent-soft)}
 textarea{resize:vertical;min-height:90px}
-header{position:sticky;top:0;z-index:10;background:#101722ed;backdrop-filter:blur(15px);border-bottom:1px solid #ffffff18}
-.nav{padding:14px clamp(16px,2.2vw,40px);display:flex;align-items:center;justify-content:space-between;gap:12px}
-.logo{font-size:23px;font-weight:900;letter-spacing:-1px}
-.logo span{color:#55a0ff}
+header{position:sticky;top:0;z-index:10;background:var(--panel);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+.nav{padding:14px clamp(16px,2.2vw,40px);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.logo{font-size:23px;font-weight:900;letter-spacing:-1px;cursor:pointer;user-select:none}
+.logo span{color:var(--accent-2)}
 .navright{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.theme-bar{display:flex;gap:5px;align-items:center;background:var(--surface);padding:4px;border-radius:12px;border:1px solid var(--border)}
+.theme-btn{padding:6px 10px;font-size:12px;border-radius:8px;background:transparent;color:var(--muted)}
+.theme-btn.active{background:var(--accent);color:#fff}
 .wrap{width:100%;padding:24px clamp(16px,2.2vw,40px)}
-.hero{text-align:center;padding:30px 10px}
-.hero h1{font-size:38px;margin:0 0 10px}
-.hero p{color:#c4cede;margin:0}
-.panel,.feature-card{background:var(--panel);border:1px solid #ffffff18;border-radius:16px;padding:18px;margin-bottom:16px;box-shadow:0 12px 40px #0003;min-width:0}
+.hero{text-align:center;padding:28px 12px 18px}
+.hero h1{font-size:clamp(28px,4vw,40px);margin:0 0 10px}
+.hero p{color:var(--muted);margin:0}
+.stats-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0 6px}
+.stat-box{background:var(--panel);border:1px solid var(--border);border-radius:15px;padding:14px 16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:4px}
+.stat-val{font-size:24px;font-weight:900;color:var(--accent-2)}
+.stat-lbl{font-size:12px;color:var(--muted)}
+.panel,.feature-card{background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:18px;margin-bottom:16px;box-shadow:var(--shadow);min-width:0;transition:border-color .2s ease,transform .18s ease}
+.panel:hover,.feature-card:hover{border-color:var(--accent-soft)}
 .hidden{display:none!important}
 .muted{color:var(--muted)}
 .small{font-size:13px}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .row>*{flex:1}
-.secondary{background:#29364b}
+.secondary{background:var(--surface-2);color:var(--text)}
 .danger{background:#bd414b}
 .green{background:#168354}
-.feature-nav{display:flex;gap:9px;flex-wrap:wrap;margin:8px 0 22px}
-.feature-nav button,.tabs button{background:#29364b}
-.feature-nav button.active,.tabs button.active{background:var(--blue)}
+.feature-nav{display:flex;gap:9px;flex-wrap:wrap;margin:10px 0 22px}
+.feature-nav button,.tabs button{background:var(--surface-2);color:var(--text)}
+.feature-nav button.active,.tabs button.active{background:var(--accent);color:#fff}
 .feature-section{margin:22px 0 34px}
 .feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
-.feature-cover{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;background:#202a3a}
+.feature-cover{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;background:var(--surface-2)}
 .feed-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:20px}
-.feed-section{margin:28px 0 38px}
-.feed-toolbar{display:flex;flex-direction:column;gap:13px;margin-bottom:18px}
+.feed-section{margin:24px 0 38px}
+.feed-toolbar{display:flex;flex-direction:column;gap:12px;margin-bottom:18px}
 .feed-switches{display:flex;gap:9px;flex-wrap:wrap}
-.feed-switches button{flex:1 1 170px;background:#29364b}
-.feed-switches button.active{background:var(--blue)}
-.feed-caption{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 14px}
+.feed-switches button{flex:1 1 170px;background:var(--surface-2);color:var(--text)}
+.feed-switches button.active{background:var(--accent);color:#fff}
+.quick-tags{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.quick-tag{padding:6px 11px;font-size:12px;border-radius:99px;background:var(--surface);color:var(--muted);border:1px solid var(--border)}
+.quick-tag:hover,.quick-tag.active{background:var(--accent-soft);color:var(--accent-2);border-color:var(--accent-2)}
+.feed-caption{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 14px;flex-wrap:wrap}
 .feed-caption h2{margin:0;font-size:24px}
 .search-wrap{position:relative}
 .search-wrap input{padding:14px 15px 14px 43px}
-.search-icon{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:#9eabc0}
+.search-icon{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--muted)}
 .post{padding:0;overflow:hidden;min-width:0}
-.cover{width:100%;height:190px;object-fit:cover;display:block;background:#202a3a}
+.post.pinned-post{border-color:#ffc94a88;box-shadow:0 0 26px rgba(255,201,74,.16)}
+.pin-badge{display:inline-block;padding:3px 9px;border-radius:99px;background:rgba(255,201,74,.18);color:#eab308;font-size:12px;font-weight:bold;margin-right:6px}
+.post-of-day{border:1px solid rgba(255,201,74,.45);background:linear-gradient(135deg,var(--panel),rgba(255,201,74,.08));display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.cover{width:100%;height:auto;max-height:520px;object-fit:contain;display:block;background:var(--surface)}
 .postbody{padding:18px}
 .post h2{margin:8px 0;font-size:23px}
-.post p{color:#d1d9e6;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+.post p{color:var(--text);opacity:.92;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
 .postmeta{font-size:13px;color:var(--muted);margin:10px 0}
-.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
-.actions button{background:#29364b}
-.actions button.active{background:#174f9c}
-.actions .download{background:#19865a}
-.comments{border-top:1px solid #ffffff18;margin-top:18px;padding-top:16px}
-.comment{background:#111927;border-radius:10px;padding:12px;margin:10px 0}
+.postmeta a{color:var(--accent-2);text-decoration:none}
+.postmeta a:hover{text-decoration:underline}
+.reactions-bar{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.reaction-btn{padding:6px 11px;font-size:13px;border-radius:99px;background:var(--surface-2);color:var(--text);border:1px solid var(--border)}
+.reaction-btn.active{background:var(--accent-soft);border-color:var(--accent-2);color:var(--accent-2)}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+.actions button{background:var(--surface-2);color:var(--text)}
+.actions button.active{background:var(--accent);color:#fff}
+.actions .download{background:#19865a;color:#fff}
+.poll-box{margin-top:14px;padding:13px;border-radius:13px;background:var(--surface);border:1px solid var(--border)}
+.poll-q{font-weight:bold;margin-bottom:10px}
+.poll-opt{position:relative;width:100%;text-align:left;padding:10px 12px;margin:7px 0;border-radius:10px;background:var(--surface-2);color:var(--text);border:1px solid var(--border);overflow:hidden;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.poll-opt.voted{border-color:var(--accent-2)}
+.poll-bar{position:absolute;left:0;top:0;bottom:0;background:var(--accent-soft);pointer-events:none;transition:width .25s ease}
+.poll-opt span{position:relative;z-index:1}
+.poll-meta{font-size:12px;color:var(--muted);margin-top:6px}
+.poll-builder{margin-top:12px;padding:12px;border-radius:12px;background:var(--surface);border:1px solid var(--border)}
+.poll-builder input{margin-top:8px}
+.explore-filters{display:flex;gap:8px;flex-wrap:wrap}
+.explore-filters button{padding:8px 13px;font-size:13px;background:var(--surface-2);color:var(--text)}
+.explore-filters button.active{background:var(--accent);color:#fff}
+.comments{border-top:1px solid var(--border);margin-top:18px;padding-top:16px}
+.comment{background:var(--surface);border:1px solid var(--border);border-radius:11px;padding:12px;margin:10px 0}
 .comment p{margin:9px 0}
 .comment button{padding:7px 10px;font-size:12px}
 .commentform{display:flex;gap:8px;margin-top:12px}
 .commentform input{flex:1;min-width:0}
 .modal{position:fixed;inset:0;background:#000b;z-index:30;display:flex;align-items:center;justify-content:center;padding:15px;overflow:auto}
-.modalbox{width:100%;max-width:470px;background:#182232;border:1px solid #ffffff20;border-radius:16px;padding:22px;max-height:90vh;overflow:auto}
-.modalbox input{margin:7px 0}
+.modalbox{width:100%;max-width:470px;background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:22px;max-height:90vh;overflow:auto}
+.modalbox input,.modalbox textarea{margin:7px 0}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:17px}
 .empty,.feature-empty{text-align:center;padding:30px 10px;color:var(--muted)}
-.pill{display:inline-block;padding:4px 8px;border-radius:99px;background:#263a58;color:#cfe2ff;font-size:12px}
+.pill{display:inline-block;padding:4px 9px;border-radius:99px;background:var(--accent-soft);color:var(--accent-2);font-size:12px;font-weight:bold}
 .verified{color:#4da2ff;font-weight:bold}
-.tag{color:#78b5ff;font-weight:bold}
-.profile-cover{width:100%;height:190px;object-fit:cover;border-radius:12px;background:#202a3a}
-.avatar{width:92px;height:92px;border-radius:50%;object-fit:cover;border:3px solid #3988ff;background:#26364b}
+.tag{color:var(--accent-2);font-weight:bold}
+.profile-cover{width:100%;height:190px;object-fit:cover;border-radius:14px;background:var(--surface-2)}
+.avatar{width:92px;height:92px;flex:0 0 92px;border-radius:50%;object-fit:cover;border:3px solid var(--accent);background:var(--surface-2)}
 .avatar.frame-gold{border:4px solid #ffc94a;box-shadow:0 0 16px #ffc94a88}
 .avatar.frame-purple{border:4px solid #b77bff;box-shadow:0 0 16px #b77bff88}
 .avatar.frame-green{border:4px solid #36d69a;box-shadow:0 0 16px #36d69a88}
@@ -83,40 +163,55 @@ header{position:sticky;top:0;z-index:10;background:#101722ed;backdrop-filter:blu
 .story-strip{display:flex;gap:13px;overflow-x:auto;padding:12px 2px 18px}
 .story-avatar{flex:0 0 76px;text-align:center;cursor:pointer}
 .story-ring{width:66px;height:66px;border-radius:50%;padding:3px;background:linear-gradient(45deg,#ffb52e,#f23b87,#7b5cff);margin:auto}
-.story-ring img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid #111927}
+.story-ring img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid var(--surface)}
 .story-avatar small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:5px}
 .story-viewer{position:fixed;inset:0;background:#000f;z-index:80;display:flex;align-items:center;justify-content:center;padding:15px}
-.story-content{width:min(440px,100%);height:min(780px,90vh);background:#101522;border-radius:16px;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center}
-.story-content img,.story-content video{max-width:100%;max-height:100%;object-fit:contain}
-.story-top{position:absolute;top:12px;left:12px;right:12px;z-index:2;display:flex;justify-content:space-between;align-items:center;text-shadow:0 2px 5px #000}
-.report-row,.ban-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border:1px solid #ffffff18;border-radius:10px;margin:9px 0;flex-wrap:wrap}
-.report-row p,.ban-item p{margin:5px 0;color:#c4cede}
-.achievement{display:flex;gap:10px;align-items:center;padding:11px;background:#111927;border-radius:10px;margin:6px 0}
+.story-content{width:min(440px,94vw);height:min(780px,90vh);background:#101522;color:#fff;border-radius:18px;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;transition:width .2s ease,height .2s ease}
+.story-content.wide{width:min(1280px,96vw);height:auto;max-height:92vh;aspect-ratio:16/9}
+.story-content.square{width:min(680px,94vw);height:min(680px,86vh)}
+#storyMedia{width:100%;height:100%;display:flex;align-items:center;justify-content:center}
+.story-content img,.story-content video{width:100%;height:100%;object-fit:contain}
+.story-top{position:absolute;top:12px;left:12px;right:12px;z-index:4;display:flex;justify-content:space-between;align-items:center;gap:10px;text-shadow:0 2px 5px #000}
+.story-nav-btn{padding:6px 10px;font-size:13px;background:rgba(16,21,34,.75);color:#fff;border:1px solid #ffffff24}
+.story-player{position:absolute;left:12px;right:12px;bottom:12px;z-index:4;display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:12px;background:rgba(16,21,34,.82);backdrop-filter:blur(8px);border:1px solid #ffffff18;color:#fff}
+.story-player button{padding:6px 10px;font-size:13px;background:#29364b;color:#fff;flex:0 0 auto}
+.story-seek{flex:1;accent-color:#3988ff;cursor:pointer;margin:0;padding:0;height:6px;border:0;background:transparent}
+.story-time{font-size:12px;color:#d1d9e6;min-width:78px;text-align:right;flex:0 0 auto}
+.report-row,.ban-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border:1px solid var(--border);border-radius:12px;margin:9px 0;flex-wrap:wrap}
+.report-row p,.ban-item p{margin:5px 0;color:var(--muted)}
+.achievement{display:flex;gap:10px;align-items:center;padding:11px;background:var(--surface);border:1px solid var(--border);border-radius:12px;margin:6px 0}
 .achievement b{font-size:23px}
-footer{text-align:center;padding:30px;color:#aab4c5;font-size:13px}
-#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:100;background:#202d42;padding:12px 20px;border-radius:12px;display:none;max-width:90%;text-align:center}
+footer{text-align:center;padding:30px;color:var(--muted);font-size:13px}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:100;background:var(--panel);color:var(--text);border:1px solid var(--border);box-shadow:var(--shadow);padding:12px 20px;border-radius:12px;display:none;max-width:90%;text-align:center}
 #banScreen{position:fixed;inset:0;z-index:99999;display:none;background:linear-gradient(#0008,#0009),url("3.png") center/cover no-repeat;color:#fff;padding:42px clamp(20px,5vw,70px)}
 #banScreen.visible{display:block}
 #banScreen h1{font-size:clamp(25px,4vw,44px)}
 #banReason{font-size:20px;max-width:850px;line-height:1.55}
 .progress{height:5px;background:#ffffff40;border-radius:5px;overflow:hidden;margin-top:10px}
-.progress div{height:100%;width:0;background:#fff;transition:width .2s}
+.progress div{height:100%;width:0;background:var(--accent-2);transition:width .2s}
 @media(max-width:600px){
  .hero h1{font-size:29px}
- .cover{height:175px}
+ .cover{max-height:380px}
  .nav{align-items:flex-start}
  .logo{font-size:20px}
  .feed-grid{grid-template-columns:1fr}
  .moderation-form{grid-template-columns:1fr}
  .profile-cover{height:135px}
+ .story-content.wide{aspect-ratio:auto;height:auto;max-height:70vh}
 }
 </style>
 </head>
 <body>
 <header>
  <div class="nav">
-  <div class="logo">Kopeyka<span>Blog</span></div>
+  <div class="logo" onclick="logoClick()">Kopeyka<span>Blog</span></div>
   <div class="navright">
+   <div class="theme-bar" title="Выбор темы">
+    <button type="button" class="theme-btn active" data-theme="default" onclick="setTheme('default',this)">Синий</button>
+    <button type="button" class="theme-btn" data-theme="neon" onclick="setTheme('neon',this)">Неон</button>
+    <button type="button" class="theme-btn" data-theme="emerald" onclick="setTheme('emerald',this)">Изумруд</button>
+    <button type="button" class="theme-btn" data-theme="light" onclick="setTheme('light',this)">Светлый</button>
+   </div>
    <span id="userLabel" class="small muted">Гость</span>
    <button id="profileNavBtn" class="secondary hidden" onclick="openMyProfile()">👤 Профиль</button>
    <button id="notificationsNavBtn" class="secondary hidden" onclick="showSection('notifications')">🔔 <span id="notificationBadge">0</span></button>
@@ -130,6 +225,12 @@ footer{text-align:center;padding:30px;color:#aab4c5;font-size:13px}
  <section class="hero">
   <h1>Привет, добро пожаловать!</h1>
   <p>Новости, публикации и презентации KopeykaBlog</p>
+  <div class="stats-strip">
+   <div class="stat-box"><span class="stat-val" id="statPosts">0</span><span class="stat-lbl">Публикаций</span></div>
+   <div class="stat-box"><span class="stat-val" id="statLikes">0</span><span class="stat-lbl">Лайков</span></div>
+   <div class="stat-box"><span class="stat-val" id="statPolls">0</span><span class="stat-lbl">Голосов в опросах</span></div>
+   <div class="stat-box"><span class="stat-val" id="statStories">0</span><span class="stat-lbl">Активных историй</span></div>
+  </div>
  </section>
 
  <section id="storiesPanel" class="feature-card">
@@ -143,6 +244,7 @@ footer{text-align:center;padding:30px;color:#aab4c5;font-size:13px}
  <nav class="feature-nav">
   <button class="active" id="sectionFeedBtn" onclick="showSection('feed')">🏠 Лента</button>
   <button id="sectionExploreBtn" onclick="showSection('explore')">🔥 Интересное</button>
+  <button id="sectionBookmarksBtn" onclick="showSection('bookmarks')">🔖 Сохранённое</button>
   <button id="sectionSearchBtn" onclick="showSection('search')">🔎 Поиск</button>
   <button id="sectionNotificationsBtn" class="hidden" onclick="showSection('notifications')">🔔 Уведомления</button>
   <button id="sectionProfileBtn" class="hidden" onclick="openMyProfile()">👤 Профиль</button>
@@ -160,6 +262,11 @@ footer{text-align:center;padding:30px;color:#aab4c5;font-size:13px}
   </div>
  </section>
 
+ <section id="bookmarksSection" class="feature-section hidden">
+  <h2>🔖 Сохранённые публикации</h2>
+  <div id="bookmarksFeed" class="feed-grid"></div>
+ </section>
+
  <section id="notificationsSection" class="feature-section hidden">
   <div class="feed-caption"><h2>🔔 Уведомления</h2><button class="secondary" onclick="markNotificationsRead()">Прочитать все</button></div>
   <div id="notificationsList" class="feature-card">Войди, чтобы увидеть уведомления.</div>
@@ -174,7 +281,15 @@ footer{text-align:center;padding:30px;color:#aab4c5;font-size:13px}
  </section>
 
  <section id="exploreSection" class="feature-section hidden">
-  <h2>🔥 Интересное</h2><div id="exploreGrid" class="feature-grid"></div>
+  <div class="feed-caption">
+   <h2>🔥 Интересное</h2>
+   <div class="explore-filters">
+    <button class="active" onclick="setExplorePeriod('all',this)">За всё время</button>
+    <button onclick="setExplorePeriod('week',this)">За неделю</button>
+    <button onclick="setExplorePeriod('day',this)">За сегодня</button>
+   </div>
+  </div>
+  <div id="exploreGrid" class="feature-grid"></div>
  </section>
 
  <section id="achievementsSection" class="feature-section hidden">
@@ -213,6 +328,16 @@ footer{text-align:center;padding:30px;color:#aab4c5;font-size:13px}
   <input id="adminMedia" type="file" accept="image/*,video/*" style="margin-top:8px">
   <textarea id="postDescription" placeholder="Описание или текст публикации" style="margin-top:8px"></textarea>
   <input id="presentationUrl" class="hidden" placeholder="Прямая ссылка на презентацию">
+  <div class="poll-builder">
+   <button type="button" class="secondary" onclick="togglePollBuilder('adminPollFields')">📊 Добавить опрос</button>
+   <div id="adminPollFields" class="hidden">
+    <input id="adminPollQ" placeholder="Вопрос опроса">
+    <input id="adminPollOpt1" placeholder="Вариант 1">
+    <input id="adminPollOpt2" placeholder="Вариант 2">
+    <input id="adminPollOpt3" placeholder="Вариант 3 (необязательно)">
+    <input id="adminPollOpt4" placeholder="Вариант 4 (необязательно)">
+   </div>
+  </div>
   <button onclick="publish()" style="margin-top:10px">Опубликовать</button>
   <div id="adminUploadProgress" class="progress hidden"><div></div></div>
  </section>
@@ -223,17 +348,34 @@ footer{text-align:center;padding:30px;color:#aab4c5;font-size:13px}
   <input id="userPostCover" placeholder="Ссылка на обложку (необязательно)" style="margin-top:8px">
   <input id="userPostMedia" type="file" accept="image/*,video/*" style="margin-top:8px">
   <textarea id="userPostDescription" placeholder="Текст публикации. Используй #хештеги" style="margin-top:8px"></textarea>
+  <div class="poll-builder">
+   <button type="button" class="secondary" onclick="togglePollBuilder('userPollFields')">📊 Добавить опрос</button>
+   <div id="userPollFields" class="hidden">
+    <input id="userPollQ" placeholder="Вопрос опроса">
+    <input id="userPollOpt1" placeholder="Вариант 1">
+    <input id="userPollOpt2" placeholder="Вариант 2">
+    <input id="userPollOpt3" placeholder="Вариант 3 (необязательно)">
+    <input id="userPollOpt4" placeholder="Вариант 4 (необязательно)">
+   </div>
+  </div>
   <button class="green" onclick="publishUserPost()" style="margin-top:8px">Опубликовать</button>
   <div id="userUploadProgress" class="progress hidden"><div></div></div>
  </section>
 
  <section id="feedSection" class="feed-section">
+  <div id="postOfTheDay" class="feature-card post-of-day hidden"></div>
   <div class="feed-toolbar">
    <div class="feed-switches">
     <button class="active" id="tabMain" onclick="setFeed('main')">⭐ Главные новости</button>
     <button id="tabNews" onclick="setFeed('news')">📰 Новости</button>
     <button id="tabUsers" onclick="setFeed('users')">👥 От пользователей</button>
    </div>
+   <div class="quick-tags">
+    <button type="button" id="filterPollsBtn" class="quick-tag" onclick="toggleFeedFlag('polls')">📊 Только с опросами</button>
+    <button type="button" id="filterMediaBtn" class="quick-tag" onclick="toggleFeedFlag('media')">🖼️ Только с медиа</button>
+    <button type="button" class="quick-tag" onclick="jumpRandomPost()">🎲 Случайный пост</button>
+   </div>
+   <div id="quickTags" class="quick-tags"></div>
    <div class="search-wrap"><span class="search-icon">⌕</span><input id="feedSearch" type="search" placeholder="Поиск по публикациям..." oninput="searchFeed(this.value)"></div>
   </div>
   <div class="feed-caption"><h2 id="currentFeedTitle">⭐ Главные новости</h2><span id="feedCount" class="muted small"></span></div>
@@ -254,6 +396,15 @@ footer{text-align:center;padding:30px;color:#aab4c5;font-size:13px}
  </div>
 </div>
 
+<div id="editPostModal" class="modal hidden">
+ <div class="modalbox">
+  <div class="row"><h2>✏️ Редактировать пост</h2><button class="secondary" onclick="closeEditPost()" style="flex:0 0 auto">✕</button></div>
+  <input id="editPostTitle" placeholder="Название публикации">
+  <textarea id="editPostDescription" placeholder="Текст публикации"></textarea>
+  <button onclick="saveEditedPost()" style="width:100%;margin-top:8px">Сохранить изменения</button>
+ </div>
+</div>
+
 <div id="storyUploadModal" class="modal hidden">
  <div class="modalbox">
   <div class="row"><h2>Новая история</h2><button class="secondary" onclick="closeStoryUpload()" style="flex:0 0 auto">✕</button></div>
@@ -266,7 +417,14 @@ footer{text-align:center;padding:30px;color:#aab4c5;font-size:13px}
 
 <div id="storyViewer" class="story-viewer hidden" onclick="closeStoryViewer()">
  <div class="story-content" onclick="event.stopPropagation()">
-  <div class="story-top"><span id="storyAuthor"></span><button class="secondary" onclick="closeStoryViewer()">✕</button></div>
+  <div class="story-top">
+   <span id="storyAuthor"></span>
+   <div style="display:flex;gap:6px;align-items:center">
+    <button id="storyPrevBtn" class="story-nav-btn" type="button" onclick="prevStory()">◀</button>
+    <button id="storyNextBtn" class="story-nav-btn" type="button" onclick="nextStory()">▶</button>
+    <button class="secondary" type="button" onclick="closeStoryViewer()">✕</button>
+   </div>
+  </div>
   <div id="storyMedia"></div>
  </div>
 </div>
@@ -281,7 +439,7 @@ import {
  signInWithEmailAndPassword,signOut,deleteUser
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 import {
- getDatabase,ref,get,set,push,onValue,runTransaction,update
+ getDatabase,ref,get,set,push,onValue,runTransaction
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
 
 const firebaseConfig={
@@ -299,9 +457,11 @@ const CLOUD_NAME="sjckvexp";
 const CLOUD_PRESET="kopeykablog_upload";
 const CLOUD_FOLDER="kopeykablog";
 const STORY_DURATION=24*60*60*1000;
+const EDIT_GRACE_MS=2*60*1000;
 const MAX_IMAGE=10*1024*1024;
 const MAX_VIDEO=50*1024*1024;
 const PAGE_SIZE=10;
+const REACTIONS=["🔥","😂","🤯","👍"];
 
 const app=initializeApp(firebaseConfig);
 const auth=getAuth(app);
@@ -309,12 +469,13 @@ const db=getDatabase(app);
 const $=id=>document.getElementById(id);
 
 let currentUser=null,currentNick=null,isAdmin=false,authMode="login",postType="post";
-let allPosts={},allPostLikes={},allReports={},userProfiles={},followingUsers={},notificationsData={};
-let currentProfileUid=null,openedComments=new Set(),commentSubscriptions={};
-let selectedFeed="main",feedSearchQuery="",visiblePostLimit=PAGE_SIZE;
+let allPosts={},allPostLikes={},allPostReactions={},allPostPolls={},allPostViews={},allReports={},userProfiles={},followingUsers={},notificationsData={};
+let userBookmarks={};
+let currentProfileUid=null,openedComments=new Set(),commentSubscriptions={},viewedInSession=new Set();
+let selectedFeed="main",feedSearchQuery="",visiblePostLimit=PAGE_SIZE,explorePeriod="all";
 let storiesData={},lastGlobalSearchQuery="",visibleSearchPostLimit=PAGE_SIZE;
 let visibleProfileLimit=PAGE_SIZE,visibleExploreLimit=PAGE_SIZE,visibleMediaLimit=PAGE_SIZE,visibleAchievementLimit=PAGE_SIZE;
-let accessBlocked=false;
+let accessBlocked=false,logoClicks=0,onlyPolls=false,onlyMedia=false,editingPostId=null;
 
 function toast(message){
  const el=$("toast");el.textContent=message;el.style.display="block";
@@ -330,6 +491,194 @@ function setSeasonBackground(){
  const m=new Date().getMonth();document.body.style.backgroundImage=`url("${m===11||m===0||m===1?"2.png":"1.png"}")`;
 }
 setSeasonBackground();
+
+window.setTheme=(theme,btn)=>{
+ document.body.classList.remove("theme-neon","theme-emerald","theme-light");
+ if(theme==="neon")document.body.classList.add("theme-neon");
+ else if(theme==="emerald")document.body.classList.add("theme-emerald");
+ else if(theme==="light")document.body.classList.add("theme-light");
+ document.querySelectorAll(".theme-btn").forEach(b=>b.classList.toggle("active",b.dataset.theme===theme||b===btn));
+ try{localStorage.setItem("kopeyka_theme",theme)}catch{}
+};
+try{
+ const savedTheme=localStorage.getItem("kopeyka_theme")||"default";
+ setTheme(savedTheme);
+}catch{}
+
+function loadGuestBookmarks(){
+ try{userBookmarks=JSON.parse(localStorage.getItem("kopeyka_bookmarks")||"{}")}catch{userBookmarks={}}
+}
+function saveGuestBookmarks(){
+ try{localStorage.setItem("kopeyka_bookmarks",JSON.stringify(userBookmarks))}catch{}
+}
+loadGuestBookmarks();
+
+window.logoClick=()=>{
+ logoClicks++;
+ if(logoClicks===5)toast("Комбо x5! KopeykaBlog прокачан!");
+ else if(logoClicks===15)toast("15 кликов по логотипу! Настоящий фанат блога!");
+ else if(logoClicks===30){toast("30 кликов! Сброс счётчика.");logoClicks=0}
+};
+
+window.toggleFeedFlag=flag=>{
+ if(flag==="polls"){onlyPolls=!onlyPolls;$("filterPollsBtn").classList.toggle("active",onlyPolls);}
+ if(flag==="media"){onlyMedia=!onlyMedia;$("filterMediaBtn").classList.toggle("active",onlyMedia);}
+ visiblePostLimit=PAGE_SIZE;
+ renderFeed();
+};
+
+window.jumpRandomPost=()=>{
+ const entries=Object.entries(allPosts).filter(([,p])=>(p.feed||"news")===selectedFeed);
+ if(!entries.length){toast("В этой ленте пока нет постов.");return}
+ const [id]=entries[Math.floor(Math.random()*entries.length)];
+ openPostFromFeature(id);
+ toast("Открыт случайный пост!");
+};
+
+window.copyPostLink=id=>{
+ const url=`${location.origin}${location.pathname}#post-${encodeURIComponent(id)}`;
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+  navigator.clipboard.writeText(url).then(()=>toast("Ссылка на пост скопирована!")).catch(()=>toast(url));
+ }else{
+  toast(url);
+ }
+};
+
+function recordPostView(id){
+ if(!id||viewedInSession.has(id))return;
+ viewedInSession.add(id);
+ runTransaction(ref(db,`postViews/${id}`),v=>(Number(v)||0)+1).catch(()=>{});
+}
+
+function renderPostOfTheDay(){
+ const box=$("postOfTheDay");if(!box)return;
+ const now=Date.now();
+ const entries=Object.entries(allPosts);
+ if(!entries.length){box.classList.add("hidden");return}
+ const dayAgo=now-24*60*60*1000;
+ let pool=entries.filter(([,p])=>(p.createdAt||0)>=dayAgo);
+ if(!pool.length)pool=entries;
+ pool.sort((a,b)=>{
+  const la=Object.keys(allPostLikes[a[0]]||{}).length;
+  const lb=Object.keys(allPostLikes[b[0]]||{}).length;
+  if(lb!==la)return lb-la;
+  return (allPostViews[b[0]]||0)-(allPostViews[a[0]]||0);
+ });
+ const [id,p]=pool[0];
+ const likes=Object.keys(allPostLikes[id]||{}).length;
+ const views=allPostViews[id]||0;
+ box.classList.remove("hidden");
+ box.innerHTML=`
+  <div>
+   <span class="pin-badge">🏆 Пост дня</span>
+   <strong style="font-size:16px">${escapeHTML(p.title||"Без названия")}</strong>
+   <div class="muted small" style="margin-top:4px">Автор: ${escapeHTML(p.author||"Пользователь")} · ♥ ${likes} · 👁️ ${views}</div>
+  </div>
+  <button class="secondary" onclick="openPostFromFeature('${id}')">Перейти к посту</button>
+ `;
+}
+
+window.toggleBookmark=async id=>{
+ const next=!userBookmarks[id];
+ if(currentUser){
+  try{
+   await set(ref(db,`bookmarks/${currentUser.uid}/${id}`),next?true:null);
+   toast(next?"Добавлено в закладки!":"Удалено из закладок.");
+  }catch(e){toast("Не удалось обновить закладки.")}
+ }else{
+  if(next)userBookmarks[id]=true;else delete userBookmarks[id];
+  saveGuestBookmarks();
+  renderFeed();
+  renderBookmarksFeed();
+  toast(next?"Добавлено в закладки!":"Удалено из закладок.");
+ }
+};
+
+function renderBookmarksFeed(){
+ const entries=Object.entries(allPosts)
+  .filter(([id])=>userBookmarks[id])
+  .sort((a,b)=>(b[1].createdAt||0)-(a[1].createdAt||0));
+ renderFeedSection("bookmarksFeed",entries,entries.length,"bookmarks");
+}
+
+window.openEditPost=id=>{
+ const p=allPosts[id];
+ if(!p||!currentUser||p.authorUid!==currentUser.uid)return;
+ editingPostId=id;
+ $("editPostTitle").value=p.title||"";
+ $("editPostDescription").value=p.description||"";
+ $("editPostModal").classList.remove("hidden");
+};
+window.closeEditPost=()=>{
+ editingPostId=null;
+ $("editPostModal").classList.add("hidden");
+};
+window.saveEditedPost=async()=>{
+ if(!editingPostId||!await canUseAccount())return;
+ const p=allPosts[editingPostId];
+ if(!p||p.authorUid!==currentUser.uid){closeEditPost();return}
+ const title=$("editPostTitle").value.trim();
+ const description=$("editPostDescription").value.trim();
+ if(!title&&!description){toast("Пост не может быть пустым.");return}
+ const now=Date.now();
+ const isLateEdit=(now-(p.createdAt||now))>EDIT_GRACE_MS;
+ try{
+  const tasks=[
+   set(ref(db,`posts/${editingPostId}/title`),title||"Без названия"),
+   set(ref(db,`posts/${editingPostId}/description`),description),
+   set(ref(db,`posts/${editingPostId}/hashtags`),hashtags(title+" "+description))
+  ];
+  if(isLateEdit){
+   tasks.push(set(ref(db,`posts/${editingPostId}/edited`),true));
+   tasks.push(set(ref(db,`posts/${editingPostId}/editedAt`),now));
+  }
+  await Promise.all(tasks);
+  closeEditPost();
+  toast("Публикация обновлена!");
+ }catch(e){console.error(e);toast("Не удалось сохранить изменения.")}
+};
+
+function updateStats(){
+ const postsCount=Object.keys(allPosts).length;
+ let likesCount=0;
+ Object.values(allPostLikes).forEach(map=>{likesCount+=Object.keys(map||{}).length});
+ let pollVotesCount=0;
+ Object.values(allPostPolls).forEach(map=>{pollVotesCount+=Object.keys(map||{}).length});
+ const now=Date.now();
+ let storiesCount=0;
+ Object.values(storiesData).forEach(list=>{
+  storiesCount+=Object.values(list||{}).filter(s=>s.expiresAt>now).length;
+ });
+ $("statPosts").textContent=postsCount;
+ $("statLikes").textContent=likesCount;
+ $("statPolls").textContent=pollVotesCount;
+ $("statStories").textContent=storiesCount;
+}
+
+function renderQuickTags(){
+ const bar=$("quickTags");if(!bar)return;
+ const counts={};
+ Object.values(allPosts).forEach(p=>{
+  hashtags((p.title||"")+" "+(p.description||"")).forEach(t=>{
+   counts[t]=(counts[t]||0)+1;
+  });
+ });
+ const topTags=Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0,8).map(([t])=>t);
+ if(!topTags.length){bar.innerHTML="";return}
+ bar.innerHTML=`<span class="muted small">Теги:</span>`+topTags.map(t=>{
+  const active=feedSearchQuery===t;
+  return `<button type="button" class="quick-tag ${active?"active":""}" onclick="toggleQuickTag('${t}')">${escapeHTML(t)}</button>`;
+ }).join("");
+}
+window.toggleQuickTag=tag=>{
+ if(feedSearchQuery===tag){
+  $("feedSearch").value="";
+  searchFeed("");
+ }else{
+  $("feedSearch").value=tag;
+  searchFeed(tag);
+ }
+};
 
 function hashtags(text){
  return [...new Set((String(text||"").match(/#[\p{L}\p{N}_]+/gu)||[]).map(x=>x.toLowerCase()))];
@@ -369,4 +718,692 @@ async function canUseAccount(){
  try{
   const snap=await get(ref(db,"moderation/users/"+currentUser.uid));
   if(snap.val()?.status==="banned"){
-   showBanPage(snap.val().reason||"Нарушение прав
+   showBanPage(snap.val().reason||"Нарушение правил сайта.");
+   await signOut(auth);return false;
+  }
+  return true;
+ }catch(e){console.error(e);toast("Не удалось проверить статус аккаунта.");return false}
+}
+function showBanPage(reason){
+ accessBlocked=true;$("banReason").textContent=reason||"Причина не указана.";$("banScreen").classList.add("visible");
+}
+
+window.openAuth=()=> $("authModal").classList.remove("hidden");
+window.closeAuth=()=> $("authModal").classList.add("hidden");
+window.switchAuth=e=>{
+ e.preventDefault();authMode=authMode==="login"?"register":"login";
+ $("authTitle").textContent=authMode==="login"?"Вход":"Регистрация";
+ $("authSubmit").textContent=authMode==="login"?"Войти":"Зарегистрироваться";
+ $("authSwitch").innerHTML=authMode==="login"?'Нет аккаунта? <a href="#" id="switchLink">Зарегистрироваться</a>':'Уже есть аккаунт? <a href="#" id="switchLink">Войти</a>';
+ $("switchLink").onclick=window.switchAuth;
+};
+const makeEmail=nick=>nick.toLowerCase()+"@kopeykablog.local";
+
+window.submitAuth=async()=>{
+ const nick=$("authNick").value.trim(),password=$("authPassword").value;
+ if(!/^[a-zA-Z0-9_]{3,20}$/.test(nick)){toast("Ник: 3–20 символов, латиница, цифры и _.");return}
+ if(password.length<8){toast("Пароль должен содержать минимум 8 символов.");return}
+ const key=nick.toLowerCase();$("authSubmit").disabled=true;
+ try{
+  if(authMode==="register"){
+   const existing=await get(ref(db,"nicknames/"+key));
+   if(existing.exists()){toast("Этот ник уже занят.");return}
+   const credential=await createUserWithEmailAndPassword(auth,makeEmail(key),password);
+   const uid=credential.user.uid;
+   const reservation=await runTransaction(ref(db,"nicknames/"+key),v=>v===null?uid:undefined);
+   if(!reservation.committed){await deleteUser(credential.user);toast("Этот ник уже заняли.");return}
+   const now=Date.now();
+   await Promise.all([
+    set(ref(db,`profiles/${uid}/nick`),key),
+    set(ref(db,`profiles/${uid}/status`),"good"),
+    set(ref(db,`profiles/${uid}/bio`),""),
+    set(ref(db,`profiles/${uid}/avatar`),""),
+    set(ref(db,`profiles/${uid}/createdAt`),now),
+    set(ref(db,`moderation/users/${uid}`),{status:"good",nick:key,createdAt:now})
+   ]);
+   const adminRef=ref(db,"system/adminUid"),old=await get(adminRef);
+   let became=old.val()===uid;
+   if(!old.exists()){const claim=await runTransaction(adminRef,v=>v===null?uid:v);became=claim.snapshot.val()===uid}
+   toast(became?"Ты первый пользователь — теперь ты администратор!":"Аккаунт создан!");
+  }else{
+   await signInWithEmailAndPassword(auth,makeEmail(key),password);toast("Добро пожаловать!");
+  }
+  closeAuth();
+ }catch(e){
+  console.error(e);
+  const messages={"auth/email-already-in-use":"Аккаунт уже существует. Попробуй войти.","auth/invalid-credential":"Неверный ник или пароль.","auth/too-many-requests":"Слишком много попыток. Попробуй позже.","auth/operation-not-allowed":"Включи Email/Password в Firebase Authentication."};
+  toast(messages[e.code]||e.message||"Ошибка авторизации.");
+ }finally{$("authSubmit").disabled=false}
+};
+window.logout=async()=>{await signOut(auth);toast("Ты вышел из аккаунта.")};
+
+onValue(ref(db,"profiles"),s=>{userProfiles=s.val()||{};renderAllFeatures()});
+onValue(ref(db,"posts"),s=>{allPosts=s.val()||{};updateStats();renderQuickTags();renderPostOfTheDay();renderFeed();renderBookmarksFeed();renderAllFeatures();renderFollowingFeed()});
+onValue(ref(db,"postLikes"),s=>{allPostLikes=s.val()||{};updateStats();renderPostOfTheDay();renderFeed();renderBookmarksFeed();renderAllFeatures()});
+onValue(ref(db,"postReactions"),s=>{allPostReactions=s.val()||{};renderFeed()});
+onValue(ref(db,"postPolls"),s=>{allPostPolls=s.val()||{};updateStats();renderFeed()});
+onValue(ref(db,"postViews"),s=>{allPostViews=s.val()||{};renderPostOfTheDay();Object.entries(allPostViews).forEach(([id,v])=>{const el=$("views-"+id);if(el)el.textContent=v||0})});
+onValue(ref(db,"reports"),s=>{allReports=s.val()||{};if(isAdmin)renderModeration()});
+onValue(ref(db,"stories"),s=>{storiesData=s.val()||{};updateStats();renderStories()});
+
+onAuthStateChanged(auth,async user=>{
+ if(accessBlocked)return;
+ currentUser=user;currentNick=null;isAdmin=false;followingUsers={};
+ if(user){
+  try{
+   const [p,a]=await Promise.all([get(ref(db,"profiles/"+user.uid)),get(ref(db,"system/adminUid"))]);
+   currentNick=p.val()?.nick||"Пользователь";isAdmin=a.val()===user.uid;
+  }catch(e){console.error(e)}
+ }
+ $("userLabel").textContent=user?(isAdmin?"★ ":"")+currentNick:"Гость";
+ $("loginBtn").classList.toggle("hidden",!!user);
+ $("logoutBtn").classList.toggle("hidden",!user);
+ $("adminPanel").classList.toggle("hidden",!isAdmin);
+ $("userPublishPanel").classList.toggle("hidden",!user||isAdmin);
+ $("sectionModerationBtn").classList.toggle("hidden",!isAdmin);
+ $("profileNavBtn").classList.toggle("hidden",!user);
+ $("notificationsNavBtn").classList.toggle("hidden",!user);
+ $("sectionNotificationsBtn").classList.toggle("hidden",!user);
+ $("sectionProfileBtn").classList.toggle("hidden",!user);
+ $("sectionFollowingBtn").classList.toggle("hidden",!user);
+ $("addStoryBtn").classList.toggle("hidden",!user);
+ if(user){
+  onValue(ref(db,"follows/"+user.uid),s=>{followingUsers=s.val()||{};renderFollowingFeed();});
+  onValue(ref(db,"notifications/"+user.uid),s=>{notificationsData=s.val()||{};renderNotifications()});
+  onValue(ref(db,"bookmarks/"+user.uid),s=>{userBookmarks=s.val()||{};renderFeed();renderBookmarksFeed()});
+ }else{
+  loadGuestBookmarks();
+  $("storiesList").innerHTML='<span class="muted small">Войди, чтобы добавлять истории.</span>';
+ }
+ renderFeed();renderBookmarksFeed();renderAllFeatures();renderStories();
+});
+
+window.openStoryUpload=()=>{
+ if(!currentUser){toast("Сначала войди.");return}
+ $("storyUploadModal").classList.remove("hidden");
+};
+window.closeStoryUpload=()=>$("storyUploadModal").classList.add("hidden");
+window.uploadStory=async()=>{
+ if(!await canUseAccount())return;
+ const file=$("storyFile").files[0];if(!file){toast("Выбери фото или видео.");return}
+ try{
+  const media=await uploadCloudinary(file,"storyProgress");
+  const now=Date.now();
+  await push(ref(db,"stories/"+currentUser.uid),{
+   uid:currentUser.uid,url:media.url,resourceType:media.resourceType,
+   publicId:media.publicId,createdAt:now,expiresAt:now+STORY_DURATION,author:currentNick
+  });
+  $("storyFile").value="";closeStoryUpload();toast("История опубликована на 24 часа.");
+ }catch(e){console.error(e);toast(e.message||"Не удалось загрузить историю.")}
+};
+function renderStories(){
+ const target=$("storiesList");if(!target)return;
+ const now=Date.now(),items=[];
+ for(const [uid,list] of Object.entries(storiesData||{})){
+  const valid=Object.entries(list||{}).filter(([,s])=>s.expiresAt>now).sort((a,b)=>a[1].createdAt-b[1].createdAt);
+  if(valid.length)items.push({uid,story:valid[valid.length-1][1],count:valid.length});
+ }
+ target.innerHTML=items.length?items.map(x=>{
+  const profile=userProfiles[x.uid]||{};
+  const avatar=validUrl(profile.avatar)?profile.avatar:"https://www.gravatar.com/avatar/?d=identicon";
+  return `<div class="story-avatar" onclick="openStories('${x.uid}')"><div class="story-ring"><img src="${escapeHTML(avatar)}" alt=""></div><small>${escapeHTML(profile.nick||x.story.author||"Пользователь")}</small></div>`;
+ }).join(""):'<span class="muted small">Пока нет активных историй.</span>';
+}
+
+let viewingStories=[],viewingStoryIndex=0,viewingUid=null,storyTimer=null;
+function applyStoryRatio(w,h){
+ const box=document.querySelector(".story-content");
+ if(!box||!w||!h)return;
+ box.classList.remove("wide","square");
+ const ratio=w/h;
+ if(ratio>=1.35)box.classList.add("wide");
+ else if(ratio>=0.85)box.classList.add("square");
+}
+function formatStoryTime(sec=0){
+ if(!isFinite(sec)||sec<0)sec=0;
+ const m=Math.floor(sec/60);
+ const s=Math.floor(sec%60);
+ return `${m}:${s<10?"0":""}${s}`;
+}
+window.openStories=uid=>{
+ const now=Date.now();
+ viewingUid=uid;
+ viewingStories=Object.entries(storiesData[uid]||{}).filter(([,s])=>s.expiresAt>now).sort((a,b)=>a[1].createdAt-b[1].createdAt);
+ viewingStoryIndex=0;if(!viewingStories.length)return;showCurrentStory(uid);
+};
+window.prevStory=()=>{
+ if(viewingStoryIndex>0){viewingStoryIndex--;showCurrentStory(viewingUid);}
+};
+window.nextStory=()=>{
+ if(viewingStoryIndex+1<viewingStories.length){viewingStoryIndex++;showCurrentStory(viewingUid);}
+ else closeStoryViewer();
+};
+function showCurrentStory(uid){
+ clearTimeout(storyTimer);
+ const item=viewingStories[viewingStoryIndex];
+ if(!item){closeStoryViewer();return}
+ const s=item[1];
+ const box=document.querySelector(".story-content");
+ box.classList.remove("wide","square");
+ $("storyAuthor").textContent=`${s.author||userProfiles[uid]?.nick||"История"} (${viewingStoryIndex+1}/${viewingStories.length})`;
+ $("storyPrevBtn").disabled=viewingStoryIndex===0;
+ $("storyNextBtn").textContent=viewingStoryIndex+1<viewingStories.length?"▶":"✕";
+
+ if(s.resourceType==="video"){
+  $("storyMedia").innerHTML=`
+   <video id="storyVideo" src="${escapeHTML(s.url)}" autoplay playsinline></video>
+   <div class="story-player" onclick="event.stopPropagation()">
+    <button id="storyPlayBtn" type="button">⏸</button>
+    <input id="storySeek" class="story-seek" type="range" min="0" max="100" value="0" step="0.1">
+    <span id="storyTime" class="story-time">0:00 / 0:00</span>
+    <button id="storyMuteBtn" type="button">🔊</button>
+    <button id="storyFullscreenBtn" type="button">⛶</button>
+   </div>`;
+  const video=$("storyVideo"),playBtn=$("storyPlayBtn"),seek=$("storySeek"),time=$("storyTime"),muteBtn=$("storyMuteBtn"),fsBtn=$("storyFullscreenBtn");
+  video.addEventListener("loadedmetadata",()=>{applyStoryRatio(video.videoWidth,video.videoHeight);time.textContent=`0:00 / ${formatStoryTime(video.duration)}`});
+  video.addEventListener("timeupdate",()=>{if(!video.duration)return;seek.value=(video.currentTime/video.duration)*100;time.textContent=`${formatStoryTime(video.currentTime)} / ${formatStoryTime(video.duration)}`});
+  video.addEventListener("play",()=>{playBtn.textContent="⏸"});
+  video.addEventListener("pause",()=>{playBtn.textContent="▶"});
+  video.addEventListener("ended",()=>{nextStory()});
+  playBtn.onclick=()=>{if(video.paused)video.play().catch(()=>{});else video.pause()};
+  seek.oninput=()=>{if(!video.duration)return;video.currentTime=(seek.value/100)*video.duration};
+  muteBtn.onclick=()=>{video.muted=!video.muted;muteBtn.textContent=video.muted?"🔇":"🔊"};
+  fsBtn.onclick=()=>{if(box.requestFullscreen)box.requestFullscreen().catch(()=>{})};
+ }else{
+  $("storyMedia").innerHTML=`<img id="storyImg" src="${escapeHTML(s.url)}" alt="История">`;
+  const img=$("storyImg");
+  img.onload=()=>applyStoryRatio(img.naturalWidth,img.naturalHeight);
+  storyTimer=setTimeout(()=>nextStory(),6000);
+ }
+ $("storyViewer").classList.remove("hidden");
+}
+window.closeStoryViewer=()=>{
+ clearTimeout(storyTimer);
+ const v=$("storyVideo");if(v){try{v.pause()}catch{}}
+ $("storyViewer").classList.add("hidden");$("storyMedia").innerHTML="";
+};
+$("storyViewer").addEventListener("click",e=>{if(e.target.id==="storyViewer")closeStoryViewer()});
+$("storyMedia").addEventListener("click",e=>{
+ if(e.target.closest(".story-player"))return;
+ const v=$("storyVideo");if(v){if(v.paused)v.play().catch(()=>{});else v.pause()}
+});
+$("storyViewer").addEventListener("dblclick",e=>{if(e.target.closest(".story-player"))return;nextStory()});
+
+window.togglePollBuilder=id=>$(id).classList.toggle("hidden");
+function readPoll(prefix){
+ const q=$(prefix+"PollQ").value.trim();
+ const opts=[1,2,3,4].map(i=>$(prefix+"PollOpt"+i).value.trim()).filter(Boolean);
+ if(!q&&!opts.length)return null;
+ if(!q||opts.length<2)throw new Error("Для опроса укажи вопрос и минимум 2 варианта ответа.");
+ return {question:q.slice(0,140),options:opts.slice(0,4).map(x=>x.slice(0,80))};
+}
+function clearPoll(prefix){
+ $(prefix+"PollQ").value="";
+ [1,2,3,4].forEach(i=>$(prefix+"PollOpt"+i).value="");
+ $(prefix+"PollFields").classList.add("hidden");
+}
+
+window.setType=(type,button)=>{
+ postType=type;document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));button.classList.add("active");
+ $("presentationUrl").classList.toggle("hidden",type!=="presentation");
+};
+async function publishPost({admin=false}={}){
+ if(!await canUseAccount())return;
+ let title=$(admin?"postTitle":"userPostTitle").value.trim();
+ let cover=$(admin?"postCover":"userPostCover").value.trim();
+ let description=$(admin?"postDescription":"userPostDescription").value.trim();
+ const file=$(admin?"adminMedia":"userPostMedia").files[0];
+ const url=admin?$("presentationUrl").value.trim():"";
+ if(cover&&!validUrl(cover)){toast("Неверная ссылка на обложку.");return}
+ if(admin&&postType==="presentation"&&!validUrl(url)){toast("Укажи ссылку на презентацию.");return}
+ try{
+  const poll=readPoll(admin?"admin":"user");
+  if(!title&&!description&&!file&&!cover&&!poll){toast("Заполни название и текст.");return}
+  if(!title)title=poll?.question||"Публикация";
+  let media=null;
+  if(file){media=await uploadCloudinary(file,admin?"adminUploadProgress":"userUploadProgress");if(!cover&&media.resourceType==="image")cover=media.url}
+  await push(ref(db,"posts"),{
+   title,cover,description,type:admin?postType:"post",feed:admin?$("adminFeed").value:"users",
+   url:admin&&postType==="presentation"?url:"",mediaUrl:media?.url||"",
+   mediaType:media?.resourceType||"",author:currentNick,authorUid:currentUser.uid,
+   createdAt:Date.now(),hashtags:hashtags(title+" "+description),poll:poll||null,pinned:false
+  });
+  for(const id of [admin?"postTitle":"userPostTitle",admin?"postCover":"userPostCover",admin?"postDescription":"userPostDescription",admin?"presentationUrl":null]){
+   if(id&&$(id))$(id).value="";
+  }
+  $(admin?"adminMedia":"userPostMedia").value="";
+  clearPoll(admin?"admin":"user");
+  toast("Публикация добавлена!");
+ }catch(e){console.error(e);toast(e.message||"Не удалось опубликовать.")}
+}
+window.publish=async()=>{if(!isAdmin){toast("Нет прав администратора.");return}await publishPost({admin:true})};
+window.publishUserPost=()=>publishPost({admin:false});
+
+const feedNames={main:"⭐ Главные новости",news:"📰 Новости",users:"👥 От пользователей"};
+window.setFeed=feed=>{
+ if(!feedNames[feed])return;selectedFeed=feed;visiblePostLimit=PAGE_SIZE;
+ document.querySelectorAll(".feed-switches button").forEach(b=>b.classList.toggle("active",b.id==="tab"+feed[0].toUpperCase()+feed.slice(1)));
+ $("currentFeedTitle").textContent=feedNames[feed];renderFeed();
+};
+window.searchFeed=value=>{feedSearchQuery=String(value||"").trim().toLowerCase();visiblePostLimit=PAGE_SIZE;renderQuickTags();renderFeed()};
+function renderFeed(){
+ const entries=Object.entries(allPosts)
+ .sort((a,b)=>(b[1].pinned?1:0)-(a[1].pinned?1:0)||(b[1].createdAt||0)-(a[1].createdAt||0))
+ .filter(([id,p])=>(p.feed||"news")===selectedFeed)
+ .filter(([id,p])=>!onlyPolls||(p.poll&&Array.isArray(p.poll.options)&&p.poll.options.length>=2))
+ .filter(([id,p])=>!onlyMedia||validUrl(p.mediaUrl||"")||validUrl(p.cover||""))
+ .filter(([id,p])=>!feedSearchQuery||[p.title,p.description,p.author].join(" ").toLowerCase().includes(feedSearchQuery)||hashtags(p.title+" "+p.description).includes(feedSearchQuery));
+ $("feedCount").textContent=entries.length?entries.length+" публикаций":"";
+ renderFeedSection("feed",entries.slice(0,visiblePostLimit),entries.length,"feed");
+}
+function mediaHTML(p){
+ if(p.mediaUrl&&validUrl(p.mediaUrl)){
+  if(p.mediaType==="video")return `<video src="${escapeHTML(p.mediaUrl)}" controls playsinline style="width:100%;max-height:430px;background:#000"></video>`;
+  return `<img class="cover" src="${escapeHTML(p.mediaUrl)}" loading="lazy" alt="">`;
+ }
+ return validUrl(p.cover||"")?`<img class="cover" src="${escapeHTML(p.cover)}" loading="lazy" alt="">`:"";
+}
+function pollHTML(id,p){
+ if(!p.poll||!Array.isArray(p.poll.options)||p.poll.options.length<2)return "";
+ const votes=allPostPolls[id]||{};
+ const total=Object.keys(votes).length;
+ const myVote=currentUser?votes[currentUser.uid]:undefined;
+ return `<div class="poll-box">
+  <div class="poll-q">📊 ${escapeHTML(p.poll.question)}</div>
+  ${p.poll.options.map((opt,idx)=>{
+   const count=Object.values(votes).filter(v=>v===idx).length;
+   const pct=total?Math.round((count/total)*100):0;
+   return `<button type="button" class="poll-opt ${myVote===idx?"voted":""}" onclick="votePoll('${id}',${idx})">
+    <div class="poll-bar" style="width:${pct}%"></div>
+    <span>${escapeHTML(opt)}</span>
+    <span>${pct}% (${count})</span>
+   </button>`;
+  }).join("")}
+  <div class="poll-meta">Всего голосов: ${total}</div>
+ </div>`;
+}
+function reactionsHTML(id){
+ const r=allPostReactions[id]||{};
+ return `<div class="reactions-bar">
+  ${REACTIONS.map(em=>{
+   const users=r[em]||{};
+   const count=Object.keys(users).length;
+   const active=!!(currentUser&&users[currentUser.uid]);
+   return `<button type="button" class="reaction-btn ${active?"active":""}" onclick="reactPost('${id}','${em}')">${em}${count?" "+count:""}</button>`;
+  }).join("")}
+ </div>`;
+}
+function renderFeedSection(targetId,entries,total=entries.length,key="feed"){
+ const target=$(targetId);if(!target)return;
+ if(!entries.length){target.innerHTML='<div class="panel empty" style="grid-column:1/-1">Публикаций пока нет.</div>';return}
+ target.innerHTML=entries.map(([id,p])=>{
+  recordPostView(id);
+  const likes=allPostLikes[id]||{},liked=!!(currentUser&&likes[currentUser.uid]);
+  const bookmarked=!!userBookmarks[id];
+  const isOwner=!!(currentUser&&p.authorUid===currentUser.uid);
+  const views=allPostViews[id]||0;
+  const date=p.createdAt?new Date(p.createdAt).toLocaleString("ru-RU"):"";
+  return `<article id="post-${escapeHTML(id)}" class="panel post ${p.pinned?"pinned-post":""}">
+   ${mediaHTML(p)}
+   <div class="postbody">
+    <div class="small muted">${p.pinned?'<span class="pin-badge">📌 Закреплено</span>':""}${p.type==="presentation"?"ПРЕЗЕНТАЦИЯ":"ПУБЛИКАЦИЯ"} · ${escapeHTML(date)}${p.edited?' · <span>(изменено)</span>':""} · 👁️ <span id="views-${escapeHTML(id)}">${views}</span></div>
+    <h2>${escapeHTML(p.title||"Без названия")}</h2>
+    <div class="postmeta">Автор: <a href="#" onclick="openUserProfile('${escapeHTML(p.authorUid||"")}');return false">${escapeHTML(p.author||"Пользователь")}</a> ${userProfiles[p.authorUid]?.verified?'<span class="verified">✔</span>':""}</div>
+    <p>${renderHashtags(p.description||"")}</p>
+    ${pollHTML(id,p)}
+    ${p.type==="presentation"&&validUrl(p.url||"")?`<a href="${escapeHTML(p.url)}" target="_blank" rel="noopener"><button class="download">Скачать презентацию</button></a>`:""}
+    ${reactionsHTML(id)}
+    <div class="actions">
+     <button class="${liked?"active":""}" onclick="likePost('${id}')">♥ ${Object.keys(likes).length}</button>
+     <button onclick="toggleComments('${id}')">Комментарии</button>
+     <button class="${bookmarked?"active":""}" onclick="toggleBookmark('${id}')">🔖 ${bookmarked?"В закладках":"В закладки"}</button>
+     <button class="secondary" onclick="copyPostLink('${id}')">🔗 Ссылка</button>
+     ${isOwner?`<button class="secondary" onclick="openEditPost('${id}')">✏️ Редактировать</button>`:""}
+     ${isAdmin?`<button class="secondary" onclick="togglePin('${id}')">${p.pinned?"Открепить":"📌 Закрепить"}</button>`:""}
+     ${currentUser&&!isAdmin?`<button onclick="reportPost('${id}')">⚑ Пожаловаться</button>`:""}
+     ${isAdmin?`<button class="danger" onclick="deletePost('${id}')">Удалить</button>`:""}
+    </div>
+    <div id="comments-${id}" class="comments ${openedComments.has(id)?"":"hidden"}">
+     <div id="commentlist-${id}">Загрузка комментариев...</div>
+     <div class="commentform"><input id="commentinput-${id}" placeholder="${currentUser?"Написать комментарий...":"Войди, чтобы комментировать"}" ${currentUser?"":"disabled"}><button onclick="addComment('${id}')" ${currentUser?"":"disabled"}>Отправить</button></div>
+    </div>
+   </div>
+  </article>`;
+ }).join("");
+ if(entries.length<total)target.insertAdjacentHTML("beforeend",`<div style="grid-column:1/-1;text-align:center"><button class="secondary" onclick="loadMoreFeed('${key}')">Загрузить ещё (${Math.min(PAGE_SIZE,total-entries.length)})</button></div>`);
+ for(const id of openedComments){$("comments-"+id)?.classList.remove("hidden")}
+}
+window.loadMoreFeed=key=>{visiblePostLimit+=PAGE_SIZE;renderFeed();if(key==="following"){visibleFollowingLimit+=PAGE_SIZE;renderFollowingFeed()}};
+async function logModeration(action,details){
+ if(!currentUser)return;
+ try{await push(ref(db,"moderation/log"),{action,details,adminUid:currentUser.uid,adminNick:currentNick,createdAt:Date.now()})}catch(e){console.warn(e)}
+}
+async function addNotification(uid,type,text,postId=""){
+ if(!uid||!currentUser||uid===currentUser.uid)return;
+ try{await push(ref(db,"notifications/"+uid),{type,text,fromUid:currentUser.uid,fromNick:currentNick,postId,createdAt:Date.now(),read:false})}catch(e){console.warn(e)}
+}
+
+window.likePost=async id=>{
+ if(!await canUseAccount())return;
+ const r=ref(db,`postLikes/${id}/${currentUser.uid}`);
+ try{
+  const s=await get(r);await set(r,s.exists()?null:true);
+  if(!s.exists()){const p=allPosts[id];await addNotification(p?.authorUid,"like",`${currentNick} поставил лайк твоей публикации «${p?.title||""}».`,id)}
+ }catch(e){toast("Не удалось поставить лайк.")}
+};
+window.reactPost=async(id,emoji)=>{
+ if(!await canUseAccount())return;
+ const r=ref(db,`postReactions/${id}/${emoji}/${currentUser.uid}`);
+ try{
+  const s=await get(r);await set(r,s.exists()?null:true);
+ }catch(e){toast("Не удалось поставить реакцию.")}
+};
+window.votePoll=async(id,idx)=>{
+ if(!await canUseAccount())return;
+ try{
+  await set(ref(db,`postPolls/${id}/${currentUser.uid}`),idx);
+ }catch(e){toast("Не удалось проголосовать.")}
+};
+window.togglePin=async id=>{
+ if(!isAdmin||!await canUseAccount())return;
+ try{
+  const next=!allPosts[id]?.pinned;
+  await set(ref(db,`posts/${id}/pinned`),next);
+  await logModeration(next?"pin":"unpin",id);
+  toast(next?"Публикация закреплена!":"Публикация откреплена.");
+ }catch(e){toast("Не удалось изменить закрепление.")}
+};
+window.toggleComments=id=>{
+ const box=$("comments-"+id);if(!box)return;box.classList.toggle("hidden");
+ if(!openedComments.has(id)){
+  openedComments.add(id);
+  commentSubscriptions[id]=onValue(ref(db,"comments/"+id),s=>renderComments(id,s.val()||{}));
+ }else openedComments.delete(id);
+};
+function renderComments(postId,comments){
+ const target=$("commentlist-"+postId);if(!target)return;
+ const list=Object.entries(comments).sort((a,b)=>(a[1].createdAt||0)-(b[1].createdAt||0));
+ if(!list.length){target.innerHTML='<div class="muted small">Комментариев пока нет.</div>';return}
+ target.innerHTML=list.map(([id,c])=>`
+  <div class="comment">
+   <strong>${escapeHTML(c.author||"Пользователь")}</strong><span class="muted small"> · ${c.createdAt?new Date(c.createdAt).toLocaleString("ru-RU"):""}</span>
+   <p>${renderHashtags(c.text||"")}</p>
+   <button class="secondary" onclick="likeComment('${postId}','${id}')">♥ ${Object.keys(c.likes||{}).length}</button>
+   <button class="secondary" onclick="replyComment('${postId}','${id}')">Ответить</button>
+   <div id="reply-${id}" class="commentform hidden"><input id="replyinput-${id}" placeholder="Твой ответ..."><button onclick="sendReply('${postId}','${id}')">Отправить</button></div>
+   ${list.filter(([,x])=>x.parentId===id).map(([cid,x])=>`<div class="comment"><b>${escapeHTML(x.author||"Пользователь")}</b><p>${escapeHTML(x.text||"")}</p></div>`).join("")}
+  </div>`).join("");
+}
+window.addComment=async id=>{
+ if(!await canUseAccount())return;
+ const input=$("commentinput-"+id),value=input.value.trim();if(!value)return;
+ try{
+  await push(ref(db,"comments/"+id),{text:value,author:currentNick,uid:currentUser.uid,createdAt:Date.now()});
+  input.value="";await addNotification(allPosts[id]?.authorUid,"comment",`${currentNick} прокомментировал твою публикацию.`,id);
+ }catch(e){toast("Не удалось отправить комментарий.")}
+};
+window.replyComment=(postId,id)=>{
+ if(!currentUser){toast("Войди в аккаунт.");return}$("reply-"+id)?.classList.toggle("hidden");
+};
+window.sendReply=async(postId,parentId)=>{
+ if(!await canUseAccount())return;
+ const input=$("replyinput-"+parentId),value=input.value.trim();if(!value)return;
+ try{
+  await push(ref(db,"comments/"+postId),{text:value,parentId,author:currentNick,uid:currentUser.uid,createdAt:Date.now()});
+  const p=await get(ref(db,`comments/${postId}/${parentId}`));await addNotification(p.val()?.uid,"reply",`${currentNick} ответил на твой комментарий.`,postId);
+ }catch(e){toast("Не удалось отправить ответ.")}
+};
+window.likeComment=async(postId,id)=>{
+ if(!await canUseAccount())return;
+ const r=ref(db,`comments/${postId}/${id}/likes/${currentUser.uid}`);
+ try{const s=await get(r);await set(r,s.exists()?null:true)}catch(e){toast("Не удалось поставить лайк.")}
+};
+
+window.openMyProfile=()=>{
+ if(!currentUser){toast("Сначала войди.");return}openUserProfile(currentUser.uid);
+};
+window.openUserProfile=async uid=>{
+ if(!uid)return;
+ if(currentProfileUid!==uid)visibleProfileLimit=PAGE_SIZE;
+ currentProfileUid=uid;showSection("profile");
+ const target=$("profileView");target.innerHTML="Загрузка профиля...";
+ try{
+  const [snap,followSnap]=await Promise.all([get(ref(db,"profiles/"+uid)),get(ref(db,"follows/"+uid))]);
+  const p=snap.val()||{},posts=Object.entries(allPosts).filter(([,x])=>x.authorUid===uid).sort((a,b)=>(b[1].createdAt||0)-(a[1].createdAt||0));
+  const followers=Object.values(await get(ref(db,"follows")).then(s=>s.val()||{})).filter(x=>x&&x[uid]).length;
+  const following=Object.keys(followSnap.val()||{}).length,self=currentUser?.uid===uid,subscribed=!!followingUsers[uid];
+  const avatar=validUrl(p.avatar)?p.avatar:"https://www.gravatar.com/avatar/?d=identicon";
+  target.innerHTML=`
+   ${validUrl(p.cover)?`<img class="profile-cover" src="${escapeHTML(p.cover)}" alt="">`:'<div class="profile-cover"></div>'}
+   <div class="row" style="align-items:center;margin-top:14px">
+    <img class="avatar frame-${escapeHTML(p.frame||"none")}" src="${escapeHTML(avatar)}" alt="Аватар">
+    <div style="flex:1">
+     <h2 style="margin:0">${escapeHTML(p.nick||"Пользователь")} ${p.verified?'<span class="verified">✔</span>':""}</h2>
+     <p class="muted small">${escapeHTML(p.statusText||"")}</p>
+     <span class="pill">${escapeHTML(p.badge||"Пользователь")}</span>
+    </div>
+   </div>
+   <p>${escapeHTML(p.bio||"Описание пока не добавлено.")}</p>
+   <div class="muted small">${posts.length} публикаций · ${followers} подписчиков · ${following} подписок</div>
+   ${self?`
+    <div class="feature-card" style="margin-top:16px">
+     <h3>Редактировать профиль</h3>
+     <label class="small muted">Аватар</label><input id="editAvatarFile" type="file" accept="image/*">
+     <label class="small muted">Обложка профиля</label><input id="editCoverFile" type="file" accept="image/*">
+     <input id="editAvatarUrl" placeholder="Или ссылка на аватар" value="${escapeHTML(p.avatar||"")}" style="margin-top:8px">
+     <input id="editCoverUrl" placeholder="Или ссылка на обложку" value="${escapeHTML(p.cover||"")}" style="margin-top:8px">
+     <textarea id="editBio" placeholder="О себе">${escapeHTML(p.bio||"")}</textarea>
+     <input id="editStatus" maxlength="60" placeholder="Статус профиля" value="${escapeHTML(p.statusText||"")}">
+     <button onclick="saveProfile()">Сохранить профиль</button>
+    </div>`:currentUser?`<button onclick="toggleFollow('${uid}')" class="${subscribed?"secondary":""}">${subscribed?"Отписаться":"＋ Подписаться"}</button>`:""}
+   ${isAdmin?`
+    <div class="feature-card">
+     <h3>🛡️ Администрирование профиля</h3>
+     <label class="small muted">Верификация</label>
+     <select id="adminVerified"><option value="false" ${p.verified?"":"selected"}>Не подтверждён</option><option value="true" ${p.verified?"selected":""}>✔ Подтверждён</option></select>
+     <label class="small muted">Рамка аватара</label>
+     <select id="adminFrame">
+      <option value="none">Обычная</option><option value="gold" ${p.frame==="gold"?"selected":""}>Золотая</option>
+      <option value="purple" ${p.frame==="purple"?"selected":""}>Фиолетовая</option>
+      <option value="green" ${p.frame==="green"?"selected":""}>Зелёная</option>
+      <option value="fire" ${p.frame==="fire"?"selected":""}>Огненная</option>
+     </select>
+     <label class="small muted">Значок профиля</label>
+     <select id="adminBadge">
+      ${["Пользователь","Автор","Популярный автор","Разработчик","Модератор","VIP"].map(x=>`<option ${p.badge===x?"selected":""}>${x}</option>`).join("")}
+     </select>
+     <button onclick="adminSaveProfile('${uid}')">Сохранить оформление</button>
+    </div>`:""}
+   <h3>Публикации</h3>
+   <div class="feed-grid">${posts.slice(0,visibleProfileLimit).map(([id,x])=>`
+    <article class="feature-card">${mediaHTML(x)}<h3>${escapeHTML(x.title||"Без названия")}</h3>
+     <p>${renderHashtags((x.description||"").slice(0,180))}</p><button class="secondary" onclick="openPostFromFeature('${id}')">Открыть</button>
+    </article>`).join("")||'<div class="feature-empty">Публикаций пока нет.</div>'}</div>
+   ${posts.length>visibleProfileLimit?`<button class="secondary" onclick="loadMoreProfile('${uid}')">Загрузить ещё</button>`:""}
+  `;
+ }catch(e){console.error(e);target.innerHTML='<div class="feature-empty">Не удалось загрузить профиль. Проверь Firebase Rules.</div>'}
+};
+window.loadMoreProfile=uid=>{visibleProfileLimit+=PAGE_SIZE;openUserProfile(uid)};
+window.saveProfile=async()=>{
+ if(!await canUseAccount())return;
+ try{
+  let avatar=$("editAvatarUrl").value.trim(),cover=$("editCoverUrl").value.trim();
+  const af=$("editAvatarFile").files[0],cf=$("editCoverFile").files[0];
+  if(af)avatar=(await uploadCloudinary(af)).url;
+  if(cf)cover=(await uploadCloudinary(cf)).url;
+  if(avatar&&!validUrl(avatar)||cover&&!validUrl(cover)){toast("Проверь ссылки.");return}
+  const values={avatar,cover,bio:$("editBio").value.slice(0,500),statusText:$("editStatus").value.slice(0,60)};
+  await Promise.all(Object.entries(values).map(([k,v])=>set(ref(db,`profiles/${currentUser.uid}/${k}`),v)));
+  toast("Профиль сохранён.");openUserProfile(currentUser.uid);
+ }catch(e){console.error(e);toast("Не удалось сохранить профиль.")}
+};
+window.adminSaveProfile=async uid=>{
+ if(!isAdmin||!await canUseAccount())return;
+ try{
+  await Promise.all([
+   set(ref(db,`profiles/${uid}/verified`),$("adminVerified").value==="true"),
+   set(ref(db,`profiles/${uid}/frame`),$("adminFrame").value),
+   set(ref(db,`profiles/${uid}/badge`),$("adminBadge").value)
+  ]);
+  await logModeration("profile-style",`Изменено оформление профиля ${uid}`);
+  toast("Оформление профиля обновлено.");openUserProfile(uid);
+ }catch(e){console.error(e);toast("Не удалось изменить профиль. Проверь правила Firebase.")}
+};
+window.toggleFollow=async uid=>{
+ if(!await canUseAccount())return;if(uid===currentUser.uid)return;
+ const path=`follows/${currentUser.uid}/${uid}`;
+ try{
+  const s=await get(ref(db,path));
+  if(s.exists()){await set(ref(db,path),null);toast("Ты отписался.")}
+  else{await set(ref(db,path),{createdAt:Date.now()});await addNotification(uid,"follow",`${currentNick} подписался на тебя.`);toast("Подписка оформлена!")}
+  openUserProfile(uid);renderFollowingFeed();
+ }catch(e){toast("Не удалось изменить подписку.")}
+};
+function renderFollowingFeed(){
+ const entries=Object.entries(allPosts).filter(([,p])=>followingUsers[p.authorUid]).sort((a,b)=>(b[1].createdAt||0)-(a[1].createdAt||0));
+ renderFeedSection("followingFeed",entries.slice(0,PAGE_SIZE),entries.length,"following");
+};
+
+window.runGlobalSearch=value=>{
+ const q=String(value||"").trim().toLowerCase(),target=$("globalSearchResults");
+ if(q!==lastGlobalSearchQuery){lastGlobalSearchQuery=q;visibleSearchPostLimit=PAGE_SIZE}
+ if(!q){target.innerHTML='<div class="feature-empty">Начни вводить запрос.</div>';return}
+ const tag=q.startsWith("#")?q:"#"+q;
+ const users=Object.entries(userProfiles).filter(([,u])=>(u.nick||"").toLowerCase().includes(q)).slice(0,10);
+ const matches=Object.entries(allPosts).filter(([,p])=>{
+  const text=[p.title,p.description,p.author].join(" ").toLowerCase();
+  return text.includes(q)||hashtags(text).includes(tag);
+ }).sort((a,b)=>(b[1].createdAt||0)-(a[1].createdAt||0));
+ const posts=matches.slice(0,visibleSearchPostLimit);
+ const uh=users.map(([uid,u])=>`<article class="feature-card"><h3>👤 ${escapeHTML(u.nick||"Пользователь")} ${u.verified?'<span class="verified">✔</span>':""}</h3><p>${escapeHTML(u.bio||"")}</p><button class="secondary" onclick="openUserProfile('${uid}')">Открыть профиль</button></article>`).join("");
+ const ph=posts.map(([id,p])=>`<article class="feature-card">${mediaHTML(p)}<h3>${escapeHTML(p.title||"Без названия")}</h3><p>${renderHashtags((p.description||"").slice(0,160))}</p><button class="secondary" onclick="openPostFromFeature('${id}')">Открыть пост</button></article>`).join("");
+ target.innerHTML=uh+ph||'<div class="feature-empty">Ничего не найдено.</div>';
+ if(matches.length>visibleSearchPostLimit)target.insertAdjacentHTML("beforeend",`<div style="grid-column:1/-1;text-align:center"><button class="secondary" onclick="loadMoreSearchPosts()">Загрузить ещё</button></div>`);
+};
+window.loadMoreSearchPosts=()=>{visibleSearchPostLimit+=PAGE_SIZE;runGlobalSearch(lastGlobalSearchQuery)};
+
+function renderNotifications(){
+ const rows=Object.entries(notificationsData||{}).sort((a,b)=>(b[1].createdAt||0)-(a[1].createdAt||0));
+ const unread=rows.filter(([,n])=>!n.read).length;$("notificationBadge").textContent=unread>99?"99+":unread;
+ $("notificationsList").innerHTML=rows.length?rows.map(([id,n])=>`
+  <div class="report-row"><div><b>${escapeHTML(n.fromNick||"Пользователь")}</b><p>${escapeHTML(n.text||"Новое уведомление")}</p><span class="muted small">${n.createdAt?new Date(n.createdAt).toLocaleString("ru-RU"):""}</span></div>
+  ${n.postId?`<button class="secondary" onclick="openPostFromFeature('${n.postId}')">Открыть</button>`:""}</div>`).join(""):'<div class="feature-empty">Пока нет уведомлений.</div>';
+}
+window.markNotificationsRead=async()=>{
+ if(!await canUseAccount())return;
+ const tasks=Object.entries(notificationsData).filter(([,n])=>!n.read).map(([id])=>set(ref(db,`notifications/${currentUser.uid}/${id}/read`),true));
+ await Promise.all(tasks);toast("Уведомления прочитаны.");
+};
+
+window.showSection=section=>{
+ if(section==="moderation"&&!isAdmin){toast("Раздел доступен только администратору.");return}
+ if(["notifications","following"].includes(section)&&!currentUser){toast("Сначала войди.");return}
+ const ids={feed:"feedSection",explore:"exploreSection",bookmarks:"bookmarksSection",search:"searchSection",notifications:"notificationsSection",profile:"profileSection",following:"followingSection",achievements:"achievementsSection",media:"mediaSection",moderation:"moderationSection"};
+ Object.entries(ids).forEach(([key,id])=>$(id).classList.toggle("hidden",key!==section));
+ document.querySelectorAll(".feature-nav button").forEach(b=>b.classList.remove("active"));
+ const btn=$("section"+section[0].toUpperCase()+section.slice(1)+"Btn");if(btn)btn.classList.add("active");
+ if(section==="moderation"&&isAdmin){loadActiveBans();loadModerationLog()}
+ if(section==="bookmarks")renderBookmarksFeed();
+};
+window.openPostFromFeature=id=>{
+ const p=allPosts[id];if(!p)return;
+ showSection("feed");setFeed(["main","news","users"].includes(p.feed)?p.feed:"news");
+ setTimeout(()=>{const card=$("post-"+id)||[...document.querySelectorAll(".post")].find(x=>x.innerHTML.includes(`likePost('${id}')`));if(card)card.scrollIntoView({behavior:"smooth",block:"center"});else toast("Пост не найден в этой категории.")},150);
+};
+
+window.reportPost=async id=>{
+ if(!await canUseAccount())return;
+ const reason=prompt("Почему ты жалуешься?");if(!reason?.trim())return;
+ try{await push(ref(db,"reports"),{postId:id,reason:reason.trim().slice(0,500),from:currentUser.uid,author:currentNick,createdAt:Date.now(),status:"open"});toast("Жалоба отправлена.")}
+ catch(e){toast("Не удалось отправить жалобу.")}
+};
+async function loadActiveBans(){
+ if(!isAdmin)return;
+ try{
+  const s=await get(ref(db,"moderation/users")),rows=[];
+  Object.entries(s.val()||{}).forEach(([uid,b])=>{if(b?.status==="banned")rows.push(`<div class="ban-item"><div><b>${escapeHTML(b.nick||uid)}</b><p>${escapeHTML(b.reason||"Причина не указана")}</p></div><button class="green" onclick="unbanUser('${uid}')">Разблокировать</button></div>`)});
+  $("activeBans").innerHTML=rows.join("")||'<span class="muted">Активных блокировок нет.</span>';
+ }catch(e){$("activeBans").textContent="Не удалось загрузить блокировки."}
+}
+window.banByNick=async()=>{
+ if(!isAdmin||!await canUseAccount())return;
+ const nick=$("banNickInput").value.trim().toLowerCase(),reason=$("banNickReason").value.trim();
+ if(!nick||!reason){toast("Укажи ник и причину.");return}
+ try{
+  const ns=await get(ref(db,"nicknames/"+nick));if(!ns.exists()){toast("Пользователь не найден.");return}
+  const uid=ns.val();if(uid===currentUser.uid){toast("Нельзя заблокировать себя.");return}
+  const ps=await get(ref(db,"profiles/"+uid)),p=ps.val()||{};
+  await set(ref(db,"moderation/users/"+uid),{status:"banned",nick:p.nick||nick,reason,bannedAt:Date.now(),bannedBy:currentUser.uid});
+  const tasks=[];
+  for(const [id,x] of Object.entries(allPosts)){if(x.authorUid===uid){tasks.push(set(ref(db,"posts/"+id),null),set(ref(db,"comments/"+id),null),set(ref(db,"postLikes/"+id),null))}}
+  tasks.push(set(ref(db,"profiles/"+uid),null));
+  await Promise.all(tasks);await logModeration("ban",`Заблокирован ${nick}: ${reason}`);
+  toast("Пользователь заблокирован.");loadActiveBans();
+ }catch(e){console.error(e);toast("Не удалось выполнить блокировку. Проверь Firebase Rules.")}
+};
+window.unbanUser=async uid=>{
+ if(!isAdmin||!await canUseAccount()||!confirm("Снять блокировку?"))return;
+ try{const s=await get(ref(db,"moderation/users/"+uid)),old=s.val()||{};await set(ref(db,"moderation/users/"+uid),{status:"good",nick:old.nick||"",unbannedAt:Date.now(),unbannedBy:currentUser.uid});await logModeration("unban",`Разблокирован ${old.nick||uid}`);loadActiveBans();toast("Блокировка снята.")}
+ catch(e){toast("Не удалось снять блокировку.")}
+};
+async function loadModerationLog(){
+ if(!isAdmin)return;
+ try{
+  const s=await get(ref(db,"moderation/log")),rows=Object.entries(s.val()||{}).sort((a,b)=>(b[1].createdAt||0)-(a[1].createdAt||0)).slice(0,100);
+  $("moderationLog").innerHTML=rows.map(([id,x])=>`<div class="report-row"><div><b>${escapeHTML(x.adminNick||"Администратор")}</b><p>${escapeHTML(x.details||x.action||"")}</p><span class="muted small">${x.createdAt?new Date(x.createdAt).toLocaleString("ru-RU"):""}</span></div></div>`).join("")||"Журнал пуст.";
+ }catch(e){$("moderationLog").textContent="Не удалось загрузить журнал."}
+}
+function renderModeration(){
+ if(!isAdmin)return;
+ const items=Object.entries(allReports).filter(([,r])=>r.status!=="resolved");
+ $("moderationList").innerHTML=items.map(([rid,r])=>{
+  const p=allPosts[r.postId]||{};
+  return `<div class="report-row"><div><span class="pill">Жалоба</span><h3>${escapeHTML(p.title||"Пост удалён")}</h3><p>${escapeHTML(r.reason||"")}</p><span class="muted small">От: ${escapeHTML(r.author||"Пользователь")}</span></div><div><button class="secondary" onclick="resolveReport('${rid}')">Закрыть</button>${p.title?` <button class="danger" onclick="moderateDelete('${rid}','${r.postId}')">Удалить пост</button>`:""}</div></div>`;
+ }).join("")||'<div class="feature-empty">Новых жалоб нет.</div>';
+}
+window.resolveReport=async rid=>{
+ if(!isAdmin||!await canUseAccount())return;
+ try{await set(ref(db,"reports/"+rid+"/status"),"resolved");await logModeration("resolve-report",rid);toast("Жалоба закрыта.")}catch(e){toast("Ошибка.")}
+};
+window.moderateDelete=async(rid,id)=>{
+ if(!isAdmin||!await canUseAccount()||!confirm("Удалить публикацию?"))return;
+ try{await Promise.all([set(ref(db,"posts/"+id),null),set(ref(db,"comments/"+id),null),set(ref(db,"postLikes/"+id),null),set(ref(db,"reports/"+rid+"/status"),"resolved")]);await logModeration("delete-reported-post",id);toast("Публикация удалена.")}catch(e){toast("Не удалось удалить.")}
+};
+window.deletePost=async id=>{
+ if(!isAdmin||!await canUseAccount()||!confirm("Удалить публикацию?"))return;
+ try{await Promise.all([set(ref(db,"posts/"+id),null),set(ref(db,"comments/"+id),null),set(ref(db,"postLikes/"+id),null)]);await logModeration("delete-post",id);toast("Публикация удалена.")}catch(e){toast("Не удалось удалить публикацию.")}
+};
+
+window.setExplorePeriod=(period,btn)=>{
+ explorePeriod=period;
+ document.querySelectorAll(".explore-filters button").forEach(b=>b.classList.remove("active"));
+ btn.classList.add("active");
+ renderAllFeatures();
+};
+function renderAllFeatures(){
+ renderModeration();
+ const posts=Object.entries(allPosts);
+ const now=Date.now();
+ const cutoff=explorePeriod==="day"?now-24*60*60*1000:explorePeriod==="week"?now-7*24*60*60*1000:0;
+ const popular=posts
+  .filter(([,p])=>!cutoff||(p.createdAt||0)>=cutoff)
+  .map(([id,p])=>({id,p,likes:Object.keys(allPostLikes[id]||{}).length}))
+  .sort((a,b)=>b.likes-a.likes||(b.p.createdAt||0)-(a.p.createdAt||0));
+ $("exploreGrid").innerHTML=popular.slice(0,visibleExploreLimit).map(x=>`<article class="feature-card">${mediaHTML(x.p)}<span class="pill">♥ ${x.likes}</span><h3>${escapeHTML(x.p.title||"Без названия")}</h3><p>${renderHashtags((x.p.description||"").slice(0,170))}</p><button class="secondary" onclick="openPostFromFeature('${x.id}')">Открыть публикацию</button></article>`).join("")||'<div class="feature-empty">За этот период публикаций пока нет.</div>';
+
+ const authors={};
+ posts.forEach(([id,p])=>{const uid=p.authorUid||p.author||"unknown";if(!authors[uid])authors[uid]={nick:p.author||"Пользователь",posts:0,likes:0};authors[uid].posts++;authors[uid].likes+=Object.keys(allPostLikes[id]||{}).length});
+ const ranks=Object.values(authors).sort((a,b)=>b.likes-a.likes||b.posts-a.posts);
+ $("achievementsGrid").innerHTML=ranks.slice(0,visibleAchievementLimit).map(a=>{
+  const awards=[];if(a.posts>=1)awards.push(["📝","Первый пост"]);if(a.posts>=5)awards.push(["✍️","Автор"]);if(a.posts>=10)awards.push(["📚","Много публикаций"]);if(a.likes>=10)awards.push(["❤️","Любимец читателей"]);if(a.likes>=50)awards.push(["🌟","Популярный автор"]);
+  return `<article class="feature-card"><h3>${escapeHTML(a.nick)}</h3><p>${a.posts} публикаций · ${a.likes} лайков</p>${awards.map(x=>`<div class="achievement"><b>${x[0]}</b>${x[1]}</div>`).join("")}</article>`;
+ }).join("")||'<div class="feature-empty">Достижения появятся после публикаций.</div>';
+
+ const assets=[];
+ posts.forEach(([id,p])=>{if(validUrl(p.mediaUrl))assets.push({url:p.mediaUrl,title:p.title,kind:p.mediaType});else if(validUrl(p.cover))assets.push({url:p.cover,title:p.title,kind:"image"})});
+ $("mediaCount").textContent=assets.length+" материалов";
+ $("mediaGrid").innerHTML=assets.slice(0,visibleMediaLimit).map(x=>`<article class="feature-card">${x.kind==="video"?`<video src="${escapeHTML(x.url)}" controls style="width:100%;border-radius:10px"></video>`:`<img class="feature-cover" src="${escapeHTML(x.url)}" loading="lazy">`}<h3>${escapeHTML(x.title||"Материал")}</h3><a href="${escapeHTML(x.url)}" target="_blank" rel="noopener">Открыть ↗</a></article>`).join("")||'<div class="feature-empty">Медиатека пока пуста.</div>';
+}
+</script>
+</body>
+</html>
