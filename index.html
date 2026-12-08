@@ -624,7 +624,16 @@ footer{text-align:center;padding:14px 16px 24px;color:var(--muted);font-size:13p
    </div>
 
    <div id="modCatPostsPanel">
-    <h4>📝 Модерация постов (опубликовать или заблокировать пост с указанием причины)</h4>
+    <h4>📝 Модерация постов (опубликовать, заблокировать с причиной или удалить)</h4>
+    <div class="row" style="margin-bottom:8px">
+     <input id="modPostFilter" type="search" placeholder="Поиск поста по названию, тексту или автору..." oninput="renderModerationPostsQueue()">
+     <select id="modPostFeedFilter" onchange="renderModerationPostsQueue()" style="max-width:210px">
+      <option value="all">Все ленты</option>
+      <option value="main">⭐ Главные новости</option>
+      <option value="news">📰 Новости</option>
+      <option value="users">👥 От пользователей</option>
+     </select>
+    </div>
     <div id="moderationPostsQueue">Загрузка постов...</div>
     <h4 style="margin-top:14px">🚩 Жалобы на посты</h4>
     <div id="moderationList">Загрузка...</div>
@@ -774,6 +783,7 @@ footer{text-align:center;padding:14px 16px 24px;color:var(--muted);font-size:13p
     <button type="button" id="filterMediaBtn" class="quick-tag" onclick="toggleFeedFlag('media')">🖼️ Только с медиа</button>
     <button type="button" id="sortLikesBtn" class="quick-tag" onclick="toggleSortLikes()">♥ По лайкам</button>
     <button type="button" class="quick-tag" onclick="jumpRandomPost()">🎲 Случайный пост</button>
+    <button type="button" id="restoreHiddenPostsBtn" class="quick-tag hidden" onclick="restoreHiddenPosts()">↺ Вернуть скрытые (<span id="hiddenPostsCount">0</span>)</button>
    </div>
    <div id="quickTags" class="quick-tags"></div>
    <div class="search-wrap"><span class="search-icon">⌕</span><input id="feedSearch" type="search" placeholder="Поиск по публикациям..." oninput="searchFeed(this.value)"></div>
@@ -798,6 +808,16 @@ footer{text-align:center;padding:14px 16px 24px;color:var(--muted);font-size:13p
   <select id="supportTicketSelect" onchange="onSupportTicketSelectChange()" style="padding:7px 10px;font-size:12px">
    <option value="__new__">＋ Новая заявка (KP-xxxxxx)</option>
   </select>
+  <select id="supportTicketStatusSelect" onchange="updateSupportTicketStatus(this.value)" style="max-width:125px;padding:7px 8px;font-size:12px" title="Статус заявки">
+   <option value="open">Открыта</option>
+   <option value="progress">В работе</option>
+   <option value="closed">Закрыта</option>
+  </select>
+ </div>
+ <div class="quick-tags" style="gap:5px">
+  <button type="button" class="quick-tag" onclick="useSupportTemplate('Хочу запросить галочку верификации ✔ для моего аккаунта.')">✔ Галочка</button>
+  <button type="button" class="quick-tag" onclick="useSupportTemplate('Вопрос по модерации поста или истории.')">🛡️ Модерация</button>
+  <button type="button" class="quick-tag" onclick="useSupportTemplate('Нашёл ошибку или баг на сайте, подскажите как исправить.')">🐞 Баг</button>
  </div>
  <div id="supportThread" class="support-thread"></div>
  <div class="row">
@@ -971,6 +991,16 @@ const canvasState={
 };
 
 function hasModRights(){return isAdmin||isModerator}
+
+function isAdminActor(authorName, authorUid){
+ const cleanNick=String(authorName||"").replace(/^@/,"").trim().toLowerCase();
+ const profNick=String((authorUid&&userProfiles[authorUid]?.nick)||"").trim().toLowerCase();
+ const activeNick=String(currentNick||resolveActiveNick()||"").replace(/^@/,"").trim().toLowerCase();
+ if(cleanNick==="admin"||profNick==="admin")return true;
+ if(currentUser&&authorUid&&currentUser.uid===authorUid&&(isAdmin||activeNick==="admin"))return true;
+ return false;
+}
+
 
 function toast(message){
  const el=$("toast");el.textContent=message;el.style.display="block";
@@ -2355,6 +2385,31 @@ window.handleStoryFileDropped=async(file)=>{
   });
  }
 
+ if(isAdminActor(actorNick,actorUid)){
+  const pubId="story_"+now+"_"+Math.random().toString(36).slice(2,6);
+  const pubStory={
+   uid:actorUid,
+   author:actorNick,
+   url:mediaUrl,
+   resourceType,
+   publicId,
+   caption,
+   createdAt:now,
+   expiresAt:now+STORY_DURATION,
+   moderatedBy:actorNick,
+   bypassModeration:true
+  };
+  if(!storiesData[actorUid])storiesData[actorUid]={};
+  storiesData[actorUid][pubId]=pubStory;
+  updateStats();
+  renderStories();
+  if(!$("moderationSection")?.classList.contains("hidden"))renderModerationStories();
+  try{await push(ref(db,"stories/"+actorUid),pubStory)}catch{}
+  closeStoryUpload();
+  toast("История от @admin опубликована сразу без модерации!");
+  return;
+ }
+
  const storyId="pend_story_"+now+"_"+Math.random().toString(36).slice(2,6);
  const pendingObj={
   id:storyId,
@@ -2598,7 +2653,8 @@ async function publishPost({admin=false}={}){
    title,cover,description,type:admin?postType:"post",feed:targetFeed,
    url:admin&&postType==="presentation"?url:"",mediaUrl:media?.url||"",
    mediaType:media?.resourceType||"",author:currentNick,authorUid:currentUser.uid,
-   createdAt:Date.now(),hashtags:hashtags(title+" "+description),poll:poll||null,pinned:false,profilePinned:false
+   createdAt:Date.now(),hashtags:hashtags(title+" "+description),poll:poll||null,pinned:false,profilePinned:false,
+   moderationStatus:"published",moderationReason:"",bypassModeration:admin||isAdminActor(currentNick,currentUser.uid)
   };
   const localId="local_"+Date.now()+"_"+Math.random().toString(36).slice(2,7);
   allPosts[localId]=postPayload;
@@ -2646,6 +2702,7 @@ function renderFeed(){
   }
   return (b[1].pinned?1:0)-(a[1].pinned?1:0)||(b[1].createdAt||0)-(a[1].createdAt||0);
  })
+ .filter(([id,p])=>!hiddenPostIds[id])
  .filter(([id,p])=>(p.feed||"news")===selectedFeed)
  .filter(([id,p])=>!onlyPolls||(p.poll&&Array.isArray(p.poll.options)&&p.poll.options.length>=2))
  .filter(([id,p])=>!onlyMedia||validUrl(p.mediaUrl||"")||validUrl(p.cover||""))
@@ -2729,6 +2786,7 @@ function renderFeedSection(targetId,entries,total=entries.length,key="feed"){
      <button class="secondary" onclick="openRepost('${id}')">🔁 Репост</button>
      <button class="secondary" onclick="copyPostLink('${id}')">🔗 Ссылка</button>
      ${isOwner?`<button class="secondary" onclick="openEditPost('${id}')">✏️ Редактировать</button>`:""}
+     <button class="secondary" onclick="hidePostForMe('${id}')">🙈 Скрыть</button>
      ${isAdmin?`<button class="secondary" onclick="togglePin('${id}')">${p.pinned?"Открепить":"📌 Закрепить"}</button>`:""}
      ${currentUser&&!isAdmin?`<button onclick="reportPost('${id}')">⚑ Пожаловаться</button>`:""}
      ${canDeletePost(id)?`<button class="danger" onclick="deletePost('${id}')">Удалить</button>`:""}
@@ -3313,6 +3371,10 @@ window.blockStoryInModeration=async(uid,sid,source)=>{
  const listMap=source==="active"?(storiesData[uid]||{}):(pendingStoriesData[uid]||{});
  const s=listMap[sid];
  if(!s){toast("История не найдена.");return}
+ if(isAdminActor(s.author||userProfiles[uid]?.nick,s.uid||uid)){
+  toast("Для @admin всё разрешено — истории администратора не блокируются.");
+  return;
+ }
  const reason=prompt("Укажи причину блокировки этой истории (блокируется только эта 1 история):");
  if(!reason||!reason.trim()){toast("Укажи причину блокировки истории.");return}
  const cleanReason=reason.trim();
@@ -3391,9 +3453,9 @@ window.renderModerationStories=()=>{
   const rsn=(item.story.blockReason||"").toLowerCase();
   return nick.includes(q)||cap.includes(q)||rsn.includes(q)||item.uid.toLowerCase().includes(q);
  };
- const pending=getPendingStoriesList().filter(matches);
+ const pending=getPendingStoriesList().filter(item=>!isAdminActor(item.story?.author,item.uid)).filter(matches);
  const active=getActiveStoriesList().filter(matches);
- const blocked=getBlockedStoriesList().filter(matches);
+ const blocked=getBlockedStoriesList().filter(item=>!isAdminActor(item.story?.author,item.uid)).filter(matches);
 
  let html="<h4>⏳ Ожидают модерации ("+pending.length+")</h4>";
  if(!pending.length){
@@ -3464,9 +3526,19 @@ window.renderModerationStories=()=>{
 
 window.renderModerationPostsQueue=()=>{
  const box=$("moderationPostsQueue");if(!box)return;
- const entries=Object.entries(allPosts||{}).sort((a,b)=>(b[1].createdAt||0)-(a[1].createdAt||0));
+ const q=($("modPostFilter")?.value||"").trim().toLowerCase();
+ const feedFilter=$("modPostFeedFilter")?.value||"all";
+ const entries=Object.entries(allPosts||{})
+  .filter(([,p])=>!isAdminActor(p?.author,p?.authorUid))
+  .filter(([,p])=>feedFilter==="all"||(p?.feed||"news")===feedFilter)
+  .filter(([pid,p])=>{
+   if(!q)return true;
+   const hay=((p?.title||"")+" "+(p?.description||"")+" "+(p?.author||"")+" "+pid).toLowerCase();
+   return hay.includes(q);
+  })
+  .sort((a,b)=>(b[1].createdAt||0)-(a[1].createdAt||0));
  if(!entries.length){
-  box.innerHTML='<div class="feature-empty">Постов пока нет.</div>';
+  box.innerHTML='<div class="feature-empty">Постов на модерации от пользователей пока нет. Посты от @admin проходят без модерации.</div>';
   return;
  }
  box.innerHTML=entries.slice(0,25).map(([pid,p])=>{
@@ -3486,6 +3558,7 @@ window.renderModerationPostsQueue=()=>{
     <button type="button" class="secondary" onclick="openPostFromFeature('${escapeHTML(pid)}')">Открыть</button>
     <button type="button" class="green" onclick="approvePostInModeration('${escapeHTML(pid)}')">Опубликовать</button>
     <button type="button" class="danger" onclick="blockPostInModeration('${escapeHTML(pid)}')">Отклонить / Заблокировать пост</button>
+    <button type="button" class="danger" onclick="deletePost('${escapeHTML(pid)}')">Удалить пост</button>
    </div>
   </div>`;
  }).join("");
@@ -3508,6 +3581,10 @@ window.approvePostInModeration=async(pid)=>{
 window.blockPostInModeration=async(pid)=>{
  const p=allPosts[pid];
  if(!p){toast("Пост не найден.");return}
+ if(isAdminActor(p.author,p.authorUid)){
+  toast("Для @admin всё разрешено — посты администратора не отклоняются и не блокируются.");
+  return;
+ }
  const reason=prompt("Укажи причину, почему пост отклоняется/блокируется:");
  if(!reason||!reason.trim()){toast("Укажи причину отклонения.");return}
  const cleanReason=reason.trim();
@@ -4380,6 +4457,45 @@ function formatTimestampRu(ts){
  if(!ts)return "";
  try{return new Date(Number(ts)).toLocaleString("ru-RU")}catch{return ""}
 }
+
+let hiddenPostIds=loadLocalStore("kopeyka_hidden_posts_v1",{});
+function syncHiddenPostsUI(){
+ const cnt=Object.keys(hiddenPostIds||{}).length;
+ const btn=$("restoreHiddenPostsBtn");
+ const badge=$("hiddenPostsCount");
+ if(badge)badge.textContent=String(cnt);
+ if(btn)btn.classList.toggle("hidden",cnt===0);
+}
+window.hidePostForMe=id=>{
+ if(!id)return;
+ hiddenPostIds[id]=true;
+ saveLocalStore("kopeyka_hidden_posts_v1",hiddenPostIds);
+ syncHiddenPostsUI();
+ renderFeed();
+ toast("Пост скрыт из твоей ленты.");
+};
+window.restoreHiddenPosts=()=>{
+ hiddenPostIds={};
+ saveLocalStore("kopeyka_hidden_posts_v1",hiddenPostIds);
+ syncHiddenPostsUI();
+ renderFeed();
+ toast("Скрытые посты возвращены в ленту.");
+};
+window.useSupportTemplate=text=>{
+ const inp=$("supportInput");
+ if(!inp)return;
+ inp.value=text;
+ inp.focus();
+};
+window.updateSupportTicketStatus=status=>{
+ if(!activeSupportTicketId||!supportTickets[activeSupportTicketId])return;
+ supportTickets[activeSupportTicketId].status=status||"open";
+ saveSupportTickets();
+ renderSupportTicketSelect();
+ toast("Статус заявки обновлён.");
+};
+syncHiddenPostsUI();
+
 let focusSeconds=25*60,focusInterval=null;
 function renderFocusTimer(){
  const d=$("focusTimerDisplay");
