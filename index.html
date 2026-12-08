@@ -262,6 +262,94 @@ footer{text-align:center;padding:14px 16px 24px;color:var(--muted);font-size:13p
 .mod-status-approved{background:rgba(24,169,116,.22);color:#36d69a}
 .mod-status-rejected{background:rgba(189,65,75,.25);color:#ff7b86}
 
+
+@keyframes fadeSlideUp{
+ 0%{opacity:0;transform:translateY(18px) scale(.98)}
+ 100%{opacity:1;transform:translateY(0) scale(1)}
+}
+@keyframes modalZoomIn{
+ 0%{opacity:0;transform:scale(.92) translateY(12px)}
+ 100%{opacity:1;transform:scale(1) translateY(0)}
+}
+@keyframes storyPop{
+ 0%{opacity:0;transform:scale(.85)}
+ 70%{transform:scale(1.04)}
+ 100%{opacity:1;transform:scale(1)}
+}
+@keyframes ringPulse{
+ 0%,100%{box-shadow:0 0 0 0 rgba(242,59,135,.45)}
+ 50%{box-shadow:0 0 16px 3px rgba(123,92,255,.55)}
+}
+@keyframes toastSlide{
+ 0%{opacity:0;transform:translate(-50%,20px) scale(.95)}
+ 100%{opacity:1;transform:translate(-50%,0) scale(1)}
+}
+@keyframes glowPulse{
+ 0%,100%{box-shadow:0 12px 28px rgba(57,136,255,.28)}
+ 50%{box-shadow:0 14px 36px rgba(85,160,255,.55)}
+}
+@keyframes itemRemove{
+ 0%{opacity:1;transform:scale(1);max-height:400px}
+ 100%{opacity:0;transform:scale(.92) translateX(24px);max-height:0;margin:0;padding-top:0;padding-bottom:0;overflow:hidden}
+}
+.post,.feature-card,.stat-box{
+ animation:fadeSlideUp .42s cubic-bezier(.22,1,.36,1) both;
+ transition:transform .22s cubic-bezier(.22,1,.36,1),border-color .22s ease,box-shadow .25s ease
+}
+.post:hover,.feature-card:hover,.stat-box:hover{
+ transform:translateY(-3px);
+ box-shadow:0 20px 44px rgba(0,0,0,.38),0 0 0 1px var(--accent-soft)
+}
+.comment,.report-row,.ban-item,.chat-msg{
+ animation:fadeSlideUp .32s cubic-bezier(.22,1,.36,1) both;
+ transition:transform .18s ease,background-color .2s ease,border-color .2s ease
+}
+.comment:hover,.report-row:hover,.chat-msg:hover{
+ transform:translateX(3px);
+ border-color:var(--accent-soft)
+}
+.story-avatar{
+ animation:storyPop .38s cubic-bezier(.22,1,.36,1) both;
+ transition:transform .2s cubic-bezier(.22,1,.36,1)
+}
+.story-avatar:hover{transform:translateY(-4px) scale(1.05)}
+.story-ring{animation:ringPulse 3.2s infinite ease-in-out}
+.modalbox,.rules-gui-card{animation:modalZoomIn .28s cubic-bezier(.22,1,.36,1) both}
+#toast{animation:toastSlide .28s cubic-bezier(.22,1,.36,1) both}
+#supportFab{animation:glowPulse 3s infinite ease-in-out}
+.removing-item{animation:itemRemove .28s cubic-bezier(.4,0,.2,1) forwards!important;pointer-events:none}
+.scroll-top-btn{
+ background:linear-gradient(135deg,var(--accent),var(--accent-2));
+ color:#fff;
+ box-shadow:0 8px 20px rgba(57,136,255,.3)
+}
+
+
+/* === UPGRADES: SKELETONS, PREVIEW, CHAT, LEVELS === */
+@keyframes shimmer{0%{background-position:-400px 0}100%{background-position:400px 0}}
+.skeleton-card{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:16px;margin-bottom:12px;break-inside:avoid;-webkit-column-break-inside:avoid;display:inline-block;width:100%}
+.skeleton-line{height:14px;border-radius:8px;margin-bottom:10px;background:linear-gradient(90deg,var(--surface) 25%,var(--surface-2) 50%,var(--surface) 75%);background-size:800px 100%;animation:shimmer 1.4s infinite linear}
+.skeleton-line.media{height:160px;border-radius:12px;margin-bottom:14px}
+.skeleton-line.title{height:22px;width:72%}
+.skeleton-line.short{width:45%}
+body.no-anim .skeleton-line{animation:none!important}
+.char-counter{font-size:12px;color:var(--muted);text-align:right;margin-top:4px}
+.char-counter.warn{color:#f5b935}
+.mention-suggest-box{position:relative;margin-top:4px;background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:6px;display:flex;gap:6px;flex-wrap:wrap;z-index:15}
+.mention-suggest-item{padding:4px 9px;font-size:12px;border-radius:99px;background:var(--surface-2);color:var(--accent-2);border:1px solid var(--border);cursor:pointer}
+.mention-suggest-item:hover{background:var(--accent-soft)}
+.preview-box{margin-top:12px;padding:14px;border-radius:14px;background:var(--surface);border:1px dashed var(--accent-2)}
+.chat-pinned-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:12px;background:rgba(255,201,74,.14);border:1px solid rgba(255,201,74,.38);margin-bottom:10px;font-size:13px}
+.chat-typing-bar{min-height:18px;font-size:12px;color:var(--accent-2);margin:6px 0 2px;font-style:italic}
+.chat-reply-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;border-radius:10px;background:var(--surface-2);border-left:3px solid var(--accent-2);margin-top:8px;font-size:12px}
+.chat-reply-quote{padding:6px 10px;border-radius:8px;background:var(--surface-2);border-left:3px solid var(--accent-2);font-size:12px;margin:4px 0 6px;color:var(--muted)}
+.chat-reactions-row{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+.chat-react-btn{padding:3px 8px;font-size:12px;border-radius:99px;background:var(--surface-2);color:var(--text);border:1px solid var(--border)}
+.chat-react-btn.active{background:var(--accent-soft);border-color:var(--accent-2);color:var(--accent-2)}
+.level-progress-wrap{margin-top:12px;padding:12px;border-radius:12px;background:var(--surface);border:1px solid var(--border)}
+.level-progress-bar{height:10px;border-radius:99px;background:var(--surface-2);overflow:hidden;margin-top:6px}
+.level-progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .3s ease}
+
 </style>
 </head>
 <body>
@@ -334,10 +422,13 @@ footer{text-align:center;padding:14px 16px 24px;color:var(--muted);font-size:13p
     <button type="button" data-room="support_desk" onclick="switchChatRoom('support_desk',this)">🛟 Поддержка и заявки</button>
    </div>
    <div id="chatOnlineBar" class="muted small" style="margin-bottom:10px">Онлайн в сети: загрузка...</div>
+   <div id="chatPinnedBar" class="chat-pinned-bar hidden"></div>
    <div id="chatMessagesBox" class="chat-box"><div class="feature-empty">Загрузка сообщений...</div></div>
+   <div id="chatTypingBar" class="chat-typing-bar"></div>
+   <div id="chatReplyBar" class="chat-reply-bar hidden"></div>
    <div class="emoji-picker" id="chatEmojiBar"></div>
    <div class="row" style="margin-top:10px">
-    <input id="chatMessageInput" placeholder="Напиши сообщение в комнату (@ник, #тег)..." onkeydown="if(event.key==='Enter'){event.preventDefault();sendChatMessage()}">
+    <input id="chatMessageInput" placeholder="Напиши сообщение в комнату (@ник, #тег)..." oninput="notifyChatTyping()" onkeydown="if(event.key==='Enter'){event.preventDefault();sendChatMessage()}">
     <button type="button" class="green" onclick="sendChatMessage()" style="flex:0 0 auto">Отправить</button>
    </div>
   </div>
@@ -412,7 +503,9 @@ footer{text-align:center;padding:14px 16px 24px;color:var(--muted);font-size:13p
     <button type="button" data-mfilter="image" onclick="setMediaFilter('image',this)">🖼️ Картинки</button>
     <button type="button" data-mfilter="video" onclick="setMediaFilter('video',this)">🎬 Видео</button>
     <button type="button" data-mfilter="fav" onclick="setMediaFilter('fav',this)">♥ Избранное</button>
+    <button type="button" data-mfilter="poll" onclick="setMediaFilter('poll',this)">📊 Только опросы с медиа</button>
     <button type="button" class="secondary" onclick="openRandomMedia()">🎲 Случайный кадр</button>
+    <button type="button" class="danger" onclick="clearMediaFavsAndVault()">🗑️ Очистить избранное/загруженные</button>
    </div>
   </div>
 
@@ -464,6 +557,8 @@ footer{text-align:center;padding:14px 16px 24px;color:var(--muted);font-size:13p
    </div>
    <div class="row" style="margin-top:14px">
     <button class="secondary" onclick="exportMyData()">📥 Экспортировать мои данные (JSON)</button>
+    <button class="secondary" onclick="$('importDataInput').click()">📤 Импортировать бэкап (JSON)</button>
+    <input id="importDataInput" type="file" accept=".json,application/json" class="hidden" onchange="importMyData(this.files[0])">
     <button class="secondary" onclick="resetUiSettings()">↺ Сбросить настройки</button>
    </div>
    <p class="muted small" style="margin-top:10px">Горячие клавиши: <b>/</b> — быстрый поиск, <b>Esc</b> — закрыть окна и поддержку.</p>
@@ -682,7 +777,9 @@ footer{text-align:center;padding:14px 16px 24px;color:var(--muted);font-size:13p
    <button type="button" onclick="wrapFormat('postDescription','- ','')">Список</button>
   </div>
   <div class="emoji-picker" data-target="postDescription"></div>
-  <textarea id="postDescription" placeholder="Описание или текст публикации (**жирный**, ||спойлер||, @ник, #теги)" style="margin-top:8px" oninput="saveDraft('admin')"></textarea>
+  <textarea id="postDescription" placeholder="Описание или текст публикации (**жирный**, ||спойлер||, @ник, #теги)" style="margin-top:8px" oninput="saveDraft('admin');updateCharCounter('admin');handleTagMentionSuggest(this,'adminSuggestBox')"></textarea>
+  <div id="adminCharCounter" class="char-counter">Заголовок: 0 | Текст: 0</div>
+  <div id="adminSuggestBox" class="mention-suggest-box hidden"></div>
   <div id="adminCanvasBox" class="canvas-wrap hidden">
    <div class="row">
     <strong>🎨 Редактор картинки</strong>
@@ -714,7 +811,11 @@ footer{text-align:center;padding:14px 16px 24px;color:var(--muted);font-size:13p
     <input id="adminPollOpt4" placeholder="Вариант 4 (необязательно)">
    </div>
   </div>
-  <button onclick="publish()" style="margin-top:10px">Опубликовать</button>
+  <div class="row" style="margin-top:10px">
+   <button type="button" class="secondary" onclick="togglePostPreview('admin')">👁️ Предпросмотр</button>
+   <button onclick="publish()">Опубликовать</button>
+  </div>
+  <div id="adminPreviewBox" class="preview-box hidden"></div>
   <div id="adminUploadProgress" class="progress hidden"><div></div></div>
  </section>
 
@@ -735,7 +836,9 @@ footer{text-align:center;padding:14px 16px 24px;color:var(--muted);font-size:13p
    <button type="button" onclick="wrapFormat('userPostDescription','- ','')">Список</button>
   </div>
   <div class="emoji-picker" data-target="userPostDescription"></div>
-  <textarea id="userPostDescription" placeholder="Текст публикации. Используй форматирование, @ник и #хештеги" style="margin-top:8px" oninput="saveDraft('user')"></textarea>
+  <textarea id="userPostDescription" placeholder="Текст публикации. Используй форматирование, @ник и #хештеги" style="margin-top:8px" oninput="saveDraft('user');updateCharCounter('user');handleTagMentionSuggest(this,'userSuggestBox')"></textarea>
+  <div id="userCharCounter" class="char-counter">Заголовок: 0 | Текст: 0</div>
+  <div id="userSuggestBox" class="mention-suggest-box hidden"></div>
   <div id="userCanvasBox" class="canvas-wrap hidden">
    <div class="row">
     <strong>🎨 Редактор картинки</strong>
@@ -766,7 +869,11 @@ footer{text-align:center;padding:14px 16px 24px;color:var(--muted);font-size:13p
     <input id="userPollOpt4" placeholder="Вариант 4 (необязательно)">
    </div>
   </div>
-  <button class="green" onclick="publishUserPost()" style="margin-top:8px">Опубликовать</button>
+  <div class="row" style="margin-top:8px">
+   <button type="button" class="secondary" onclick="togglePostPreview('user')">👁️ Предпросмотр</button>
+   <button class="green" onclick="publishUserPost()">Опубликовать</button>
+  </div>
+  <div id="userPreviewBox" class="preview-box hidden"></div>
   <div id="userUploadProgress" class="progress hidden"><div></div></div>
  </section>
 
@@ -781,7 +888,12 @@ footer{text-align:center;padding:14px 16px 24px;color:var(--muted);font-size:13p
    <div class="quick-tags">
     <button type="button" id="filterPollsBtn" class="quick-tag" onclick="toggleFeedFlag('polls')">📊 Только с опросами</button>
     <button type="button" id="filterMediaBtn" class="quick-tag" onclick="toggleFeedFlag('media')">🖼️ Только с медиа</button>
-    <button type="button" id="sortLikesBtn" class="quick-tag" onclick="toggleSortLikes()">♥ По лайкам</button>
+    <select id="feedSortSelect" class="quick-tag" onchange="setFeedSort(this.value)" style="width:auto;padding:6px 11px;cursor:pointer">
+     <option value="newest">🕒 Сначала новые</option>
+     <option value="oldest">🕰️ Сначала старые</option>
+     <option value="likes">♥ По лайкам</option>
+     <option value="popular">💬 Больше комментариев/просмотров</option>
+    </select>
     <button type="button" class="quick-tag" onclick="jumpRandomPost()">🎲 Случайный пост</button>
     <button type="button" id="restoreHiddenPostsBtn" class="quick-tag hidden" onclick="restoreHiddenPosts()">↺ Вернуть скрытые (<span id="hiddenPostsCount">0</span>)</button>
    </div>
@@ -789,7 +901,7 @@ footer{text-align:center;padding:14px 16px 24px;color:var(--muted);font-size:13p
    <div class="search-wrap"><span class="search-icon">⌕</span><input id="feedSearch" type="search" placeholder="Поиск по публикациям..." oninput="searchFeed(this.value)"></div>
   </div>
   <div class="feed-caption"><h2 id="currentFeedTitle">⭐ Главные новости</h2><span id="feedCount" class="muted small"></span></div>
-  <div id="feed" class="feed-grid"><div class="panel empty">Загрузка публикаций...</div></div>
+  <div id="feed" class="feed-grid"><div class="skeleton-card"><div class="skeleton-line media"></div><div class="skeleton-line title"></div><div class="skeleton-line"></div><div class="skeleton-line short"></div></div><div class="skeleton-card"><div class="skeleton-line media"></div><div class="skeleton-line title"></div><div class="skeleton-line"></div><div class="skeleton-line short"></div></div><div class="skeleton-card"><div class="skeleton-line media"></div><div class="skeleton-line title"></div><div class="skeleton-line"></div><div class="skeleton-line short"></div></div><div class="skeleton-card"><div class="skeleton-line media"></div><div class="skeleton-line title"></div><div class="skeleton-line"></div><div class="skeleton-line short"></div></div><div class="skeleton-card"><div class="skeleton-line media"></div><div class="skeleton-line title"></div><div class="skeleton-line"></div><div class="skeleton-line short"></div></div></div>
  </section>
 </main>
 
@@ -965,7 +1077,7 @@ const STORY_DURATION=24*60*60*1000;
 const EDIT_GRACE_MS=2*60*1000;
 const MAX_IMAGE=10*1024*1024;
 const MAX_VIDEO=50*1024*1024;
-const PAGE_SIZE=10;
+const PAGE_SIZE=5;
 const REACTIONS=["🔥","😂","🤯","👍"];
 const EMOJI_LIST=["😀","😂","🔥","❤️","🚀","🎉","👍","👀","🤯","✨","🎮","💡","📌","🏆"];
 
@@ -983,7 +1095,8 @@ let currentProfileUid=null,openedComments=new Set(),commentSubscriptions={},view
 let selectedFeed="main",feedSearchQuery="",visiblePostLimit=PAGE_SIZE,explorePeriod="all",activeChatRoom="general";
 let storiesData={},lastGlobalSearchQuery="",visibleSearchPostLimit=PAGE_SIZE;
 let visibleProfileLimit=PAGE_SIZE,visibleExploreLimit=PAGE_SIZE,visibleMediaLimit=PAGE_SIZE,visibleAchievementLimit=PAGE_SIZE,visibleFollowingLimit=PAGE_SIZE;
-let accessBlocked=false,logoClicks=0,onlyPolls=false,onlyMedia=false,sortByLikes=false,editingPostId=null,repostingPostId=null;
+let visibleStoriesLimit=5,visibleCommentsLimit={},visibleModPostsLimit=5,visibleModCommentsLimit=5,visibleModStoriesLimit=5;
+let accessBlocked=false,logoClicks=0,onlyPolls=false,onlyMedia=false,feedSortMode="newest",editingPostId=null,repostingPostId=null;
 let supportMessages=[];
 const canvasState={
  admin:{img:null,rotation:0,drawing:false,lastX:0,lastY:0},
@@ -1217,15 +1330,48 @@ window.exportMyData=()=>{
  const payload={
   exportedAt:new Date().toISOString(),
   nick:currentNick||"Гость",
-  bookmarks:Object.keys(userBookmarks),
+  theme:localStorage.getItem("kopeyka_theme")||"default",
+  uiSettings:JSON.parse(localStorage.getItem("kopeyka_ui_settings")||"null"),
+  customAccent:localStorage.getItem("kopeyka_custom_accent")||"",
+  customBg:localStorage.getItem("kopeyka_custom_bg")||"",
+  bookmarks:userBookmarks,
+  bookmarkNotes:bookmarkNotes,
+  todos:todoItems,
+  hiddenPosts:hiddenPostIds,
+  clickerCoins:clickerCoins,
+  quizPoints:quizPoints,
+  mediaFavs:mediaFavs,
   myPosts:currentUser?Object.entries(allPosts).filter(([,p])=>p.authorUid===currentUser.uid).map(([id,p])=>({id,...p})):[]
  };
  const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});
  const url=URL.createObjectURL(blob);
  const a=document.createElement("a");
- a.href=url;a.download="kopeykablog_export.json";a.click();
+ a.href=url;a.download="kopeykablog_backup.json";a.click();
  URL.revokeObjectURL(url);
- toast("Данные экспортированы в JSON!");
+ toast("Полный бэкап экспортирован в JSON!");
+};
+window.importMyData=file=>{
+ if(!file)return;
+ const reader=new FileReader();
+ reader.onload=ev=>{
+  try{
+   const data=JSON.parse(ev.target.result);
+   if(data.theme){setTheme(data.theme)}
+   if(data.uiSettings){localStorage.setItem("kopeyka_ui_settings",JSON.stringify(data.uiSettings));loadUiSettings()}
+   if(data.customAccent){applyCustomAccent(data.customAccent)}
+   if(data.customBg){applyCustomBgUrl(data.customBg)}
+   if(data.bookmarks&&typeof data.bookmarks==="object"){userBookmarks=data.bookmarks;saveGuestBookmarks()}
+   if(data.bookmarkNotes&&typeof data.bookmarkNotes==="object"){bookmarkNotes=data.bookmarkNotes;localStorage.setItem("kopeyka_bm_notes",JSON.stringify(bookmarkNotes));renderBookmarkNotes()}
+   if(Array.isArray(data.todos)){todoItems=data.todos;localStorage.setItem("kopeyka_todos",JSON.stringify(todoItems));renderTodos()}
+   if(data.hiddenPosts&&typeof data.hiddenPosts==="object"){hiddenPostIds=data.hiddenPosts;saveLocalStore("kopeyka_hidden_posts_v1",hiddenPostIds);syncHiddenPostsUI()}
+   if(typeof data.clickerCoins==="number"){clickerCoins=data.clickerCoins;syncClickerUI()}
+   if(typeof data.quizPoints==="number"){quizPoints=data.quizPoints;localStorage.setItem("kopeyka_quiz_pts",String(quizPoints));renderQuiz()}
+   if(data.mediaFavs&&typeof data.mediaFavs==="object"){mediaFavs=data.mediaFavs;saveMediaState();renderMediaLibrary()}
+   renderFeed();renderBookmarksFeed();
+   toast("Бэкап успешно импортирован!");
+  }catch(e){console.error(e);toast("Ошибка чтения файла бэкапа.")}
+ };
+ reader.readAsText(file);
 };
 
 document.addEventListener("keydown",e=>{
@@ -1313,9 +1459,8 @@ window.toggleFeedFlag=flag=>{
  visiblePostLimit=PAGE_SIZE;
  renderFeed();
 };
-window.toggleSortLikes=()=>{
- sortByLikes=!sortByLikes;
- $("sortLikesBtn").classList.toggle("active",sortByLikes);
+window.setFeedSort=mode=>{
+ feedSortMode=mode||"newest";
  visiblePostLimit=PAGE_SIZE;
  renderFeed();
 };
@@ -1968,15 +2113,31 @@ function renderChatMessages(){
   const time=m.createdAt?new Date(m.createdAt).toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"}):"";
   const ticketId=m.ticketId||(String(m.text||"").match(/KP-[A-Z0-9]{6}/i)?.[0]?.toUpperCase()||"");
   const clickableTicket=ticketId?`style="cursor:pointer" title="Выбрать заявку ${escapeHTML(ticketId)} в поддержке" onclick="selectSupportTicketById('${escapeHTML(ticketId)}')"`: "";
+  const rMap=chatReactionsData[activeChatRoom]?.[id]||{};
+  const myUid=currentUser?currentUser.uid:getGuestSessionId();
+  const reactsHtml=["👍","😂","🔥"].map(em=>{
+   const cnt=Object.keys(rMap[em]||{}).length;
+   const act=!!(rMap[em]?.[myUid]);
+   return `<button type="button" class="chat-react-btn ${act?"active":""}" onclick="event.stopPropagation();reactChatMessage('${activeChatRoom}','${id}','${em}')">${em}${cnt?" "+cnt:""}</button>`;
+  }).join("");
+  const replyHtml=m.replyTo?`<div class="chat-reply-quote">↩️ <b>@${escapeHTML(m.replyTo.author||"Пользователь")}:</b> ${escapeHTML(m.replyTo.text||"")}</div>`:"";
   return `<div class="chat-msg" ${clickableTicket}>
    <div style="flex:1;min-width:0">
     <strong>${escapeHTML(m.author||"Пользователь")}</strong>${ver}
     ${ticketId?`<span class="pill" style="margin-left:6px;background:rgba(57,136,255,.24);color:var(--accent-2)">🎫 ${escapeHTML(ticketId)}</span>`:""}
     ${m.supportNick?`<span class="pill" style="margin-left:6px">Обращение от @${escapeHTML(m.supportNick)}</span>`:""}
     <span class="muted small"> · ${escapeHTML(time)}</span>
+    ${replyHtml}
     <p>${renderRichText(m.text||"")}</p>
+    <div class="chat-reactions-row">
+     ${reactsHtml}
+     <button type="button" class="chat-react-btn" onclick="event.stopPropagation();replyToChatMessage('${id}','${escapeHTML(m.author||"Пользователь")}','${escapeHTML((m.text||"").slice(0,80).replace(/'/g,""))}')">↩️ Ответить</button>
+    </div>
    </div>
-   ${hasModRights()?`<button type="button" class="danger" style="padding:5px 9px;font-size:12px" onclick="deleteChatMessage('${activeChatRoom}','${id}')">✕</button>`:""}
+   <div style="display:flex;gap:5px;flex:0 0 auto">
+    ${hasModRights()?`<button type="button" class="secondary" style="padding:5px 9px;font-size:12px" title="Закрепить" onclick="event.stopPropagation();pinChatMessage('${activeChatRoom}','${id}')">📌</button>`:""}
+    ${hasModRights()?`<button type="button" class="danger" style="padding:5px 9px;font-size:12px" onclick="event.stopPropagation();deleteChatMessage('${activeChatRoom}','${id}')">✕</button>`:""}
+   </div>
   </div>`;
  }).join("");
  box.scrollTop=box.scrollHeight;
@@ -1998,6 +2159,7 @@ window.sendChatMessage=async()=>{
  const input=$("chatMessageInput");
  const text=(input?.value||"").trim();
  if(!text)return;
+ if(!checkSpamAndWords(text,"chat"))return;
  if(currentUser&&isUserMuted(currentUser.uid)){toast("Ты временно замучен в чатах и комментариях.");return}
  const room=activeChatRoom||"general";
  const senderNick=currentUser?resolveActiveNick():"Гость";
@@ -2007,8 +2169,10 @@ window.sendChatMessage=async()=>{
   author:senderNick,
   uid:senderUid,
   isGuest:!currentUser,
+  replyTo:chatReplyTarget||null,
   createdAt:Date.now()
  };
+ cancelChatReply();
 
  let savedKey="msg_"+Date.now()+"_"+Math.random().toString(36).slice(2,6);
  let remoteOk=false;
@@ -2070,6 +2234,9 @@ let activeSupportTicketId="";
 
 function saveSupportTickets(){
  saveLocalStore("kopeyka_support_tickets_v1",supportTickets);
+ if(activeSupportTicketId&&supportTickets[activeSupportTicketId]){
+  set(ref(db,"supportTickets/"+activeSupportTicketId),supportTickets[activeSupportTicketId]).catch(()=>{});
+ }
 }
 
 function generateTicketCode(){
@@ -2200,6 +2367,7 @@ window.sendSupportMessage=async()=>{
  const input=$("supportInput");
  const text=(input?.value||"").trim();
  if(!text)return;
+ if(!checkSpamAndWords(text,"chat"))return;
  const senderNick=resolveActiveNick();
  const isNewTicket=!activeSupportTicketId||!supportTickets[activeSupportTicketId];
  const ticketId=isNewTicket?generateTicketCode():activeSupportTicketId;
@@ -2450,15 +2618,23 @@ function renderStories(){
   const valid=Object.entries(list||{}).filter(([,s])=>s.expiresAt>now).sort((a,b)=>a[1].createdAt-b[1].createdAt);
   if(valid.length)items.push({uid,story:valid[valid.length-1][1],count:valid.length});
  }
- target.innerHTML=items.length?items.map(x=>{
+ const slice=items.slice(0,visibleStoriesLimit);
+ target.innerHTML=slice.length?slice.map(x=>{
   const profile=userProfiles[x.uid]||{};
   const avatar=validUrl(profile.avatar)?profile.avatar:"https://www.gravatar.com/avatar/?d=identicon";
   const ver=profile.verified?'<span class="verified">✔</span>':"";
   return `<div class="story-avatar" onclick="openStories('${x.uid}')"><div class="story-ring"><img src="${escapeHTML(avatar)}" alt=""></div><small>${escapeHTML(profile.nick||x.story.author||"Пользователь")}${ver}</small></div>`;
  }).join(""):'<span class="muted small">Пока нет активных историй.</span>';
+ if(items.length>visibleStoriesLimit){
+  target.insertAdjacentHTML("beforeend",`<div style="display:flex;align-items:center;gap:6px;flex:0 0 auto;padding-left:6px"><button type="button" class="secondary" style="padding:8px 12px;font-size:12px" onclick="loadMoreStories()">Загрузить ещё (${Math.min(5,items.length-visibleStoriesLimit)})</button></div>`);
+ }else if(items.length>5){
+  target.insertAdjacentHTML("beforeend",`<div style="display:flex;align-items:center;gap:6px;flex:0 0 auto;padding-left:6px"><button type="button" class="secondary scroll-top-btn" style="padding:8px 12px;font-size:12px" onclick="scrollToTopFeed()">↑ Наверх</button></div>`);
+ }
 }
 
-let viewingStories=[],viewingStoryIndex=0,viewingUid=null,storyTimer=null,storyProgressInterval=null;
+let viewingStories=[],viewingStoryIndex=0,viewingUid=null,storyTimer=null,storyProgressInterval=null,storyReactionsData={},storyViewsData={};
+onValue(ref(db,"storyReactions"),s=>{storyReactionsData=s.val()||{}},()=>{});
+onValue(ref(db,"storyViews"),s=>{storyViewsData=s.val()||{}},()=>{});
 function applyStoryRatio(w,h){
  const box=document.querySelector(".story-content");
  if(!box||!w||!h)return;
@@ -2489,6 +2665,8 @@ window.deleteCurrentStory=async()=>{
  const item=viewingStories[viewingStoryIndex];
  if(!item||!viewingUid)return;
  const [storyId,s]=item;
+ const viewerKey=currentUser?.uid||getGuestSessionId();
+ set(ref(db,`storyViews/${uid}/${storyId}/${viewerKey}`),true).catch(()=>{});
  if(!canDeleteStory(viewingUid,s)){toast("Удалять можно только свои истории или с правами модератора.");return}
  if(!confirm("Удалить эту историю?"))return;
  try{
@@ -2528,7 +2706,14 @@ function renderStoryCaptionAndReacts(s){
  const text=(s?.caption||"").trim();
  capEl.textContent=text;
  capEl.style.display=text?"block":"none";
- reactBox.innerHTML=["🔥","❤️","😂","🤯"].map(em=>`<button type="button" onclick="event.stopPropagation();reactToStory('${em}')">${em}</button>`).join("");
+ const curItem=viewingStories[viewingStoryIndex];
+ const curSid=curItem?curItem[0]:"";
+ const rMap=storyReactionsData[viewingUid]?.[curSid]||{};
+ const vCount=Object.keys(storyViewsData[viewingUid]?.[curSid]||{}).length;
+ reactBox.innerHTML=`<span class="small muted" style="margin-right:6px">👁️ ${vCount}</span>`+["🔥","❤️","😂","🤯"].map(em=>{
+  const cnt=Object.keys(rMap[em]||{}).length;
+  return `<button type="button" onclick="event.stopPropagation();reactToStory('${em}')">${em}${cnt?" "+cnt:""}</button>`;
+ }).join("");
  bar.classList.remove("hidden");
 }
 window.openStories=uid=>{
@@ -2550,6 +2735,8 @@ function showCurrentStory(uid){
  const item=viewingStories[viewingStoryIndex];
  if(!item){closeStoryViewer();return}
  const [storyId,s]=item;
+ const viewerKey=currentUser?.uid||getGuestSessionId();
+ set(ref(db,`storyViews/${uid}/${storyId}/${viewerKey}`),true).catch(()=>{});
  const box=document.querySelector(".story-content");
  box.classList.remove("wide","square");
  $("storyAuthor").textContent=`${s.author||userProfiles[uid]?.nick||"История"} (${viewingStoryIndex+1}/${viewingStories.length})`;
@@ -2646,6 +2833,7 @@ async function publishPost({admin=false}={}){
  try{
   const poll=readPoll(mode);
   if(!title&&!description&&!file&&!cover&&!poll){toast("Заполни название и текст.");return}
+  if(!checkSpamAndWords(title+" "+description,"post"))return;
   if(!title)title=poll?.question||"Публикация";
   let media=null;
   if(file){media=await uploadCloudinary(file,admin?"adminUploadProgress":"userUploadProgress");if(!cover&&media.resourceType==="image")cover=media.url}
@@ -2695,12 +2883,20 @@ window.searchFeed=value=>{feedSearchQuery=String(value||"").trim().toLowerCase()
 function renderFeed(){
  const entries=Object.entries(allPosts)
  .sort((a,b)=>{
-  if(sortByLikes){
+  const pinDiff=(b[1].pinned?1:0)-(a[1].pinned?1:0);
+  if(pinDiff!==0)return pinDiff;
+  if(feedSortMode==="likes"){
    const la=Object.keys(allPostLikes[a[0]]||{}).length;
    const lb=Object.keys(allPostLikes[b[0]]||{}).length;
    if(lb!==la)return lb-la;
+  }else if(feedSortMode==="popular"){
+   const pa=Object.keys(allCommentsByPost[a[0]]||{}).length*3+(allPostViews[a[0]]||0);
+   const pb=Object.keys(allCommentsByPost[b[0]]||{}).length*3+(allPostViews[b[0]]||0);
+   if(pb!==pa)return pb-pa;
+  }else if(feedSortMode==="oldest"){
+   return (a[1].createdAt||0)-(b[1].createdAt||0);
   }
-  return (b[1].pinned?1:0)-(a[1].pinned?1:0)||(b[1].createdAt||0)-(a[1].createdAt||0);
+  return (b[1].createdAt||0)-(a[1].createdAt||0);
  })
  .filter(([id,p])=>!hiddenPostIds[id])
  .filter(([id,p])=>(p.feed||"news")===selectedFeed)
@@ -2813,6 +3009,11 @@ window.scrollToTopFeed=()=>{
  window.scrollTo({top:0,behavior:"smooth"});
 };
 window.loadMoreFeed=key=>{visiblePostLimit+=PAGE_SIZE;renderFeed();if(key==="following"){visibleFollowingLimit+=PAGE_SIZE;renderFollowingFeed()}};
+window.loadMoreStories=()=>{visibleStoriesLimit+=5;renderStories()};
+window.loadMoreComments=postId=>{visibleCommentsLimit[postId]=(visibleCommentsLimit[postId]||5)+5;renderComments(postId,allCommentsByPost[postId]||{})};
+window.loadMoreModPosts=()=>{visibleModPostsLimit+=5;renderModerationPostsQueue()};
+window.loadMoreModComments=()=>{visibleModCommentsLimit+=5;renderModerationComments()};
+window.loadMoreModStories=()=>{visibleModStoriesLimit+=5;renderModerationStories()};
 async function logModeration(action,details){
  if(!currentUser)return;
  try{await push(ref(db,"moderation/log"),{action,details,adminUid:currentUser.uid,adminNick:currentNick,createdAt:Date.now()})}catch(e){console.warn(e)}
@@ -2869,7 +3070,9 @@ function renderComments(postId,comments){
  const target=$("commentlist-"+postId);if(!target)return;
  const list=Object.entries(comments).sort((a,b)=>(a[1].createdAt||0)-(b[1].createdAt||0));
  if(!list.length){target.innerHTML='<div class="muted small">Комментариев пока нет.</div>';return}
- target.innerHTML=list.map(([id,c])=>`
+ const limit=visibleCommentsLimit[postId]||5;
+ const slice=list.slice(0,limit);
+ target.innerHTML=slice.map(([id,c])=>`
   <div class="comment">
    <strong>${escapeHTML(c.author||"Пользователь")}</strong>${userProfiles[c.uid]?.verified?'<span class="verified">✔</span>':""}<span class="muted small"> · ${c.createdAt?new Date(c.createdAt).toLocaleString("ru-RU"):""}</span>
    <p>${renderRichText(c.text||"")}</p>
@@ -2879,6 +3082,11 @@ function renderComments(postId,comments){
    <div id="reply-${id}" class="commentform hidden"><input id="replyinput-${id}" placeholder="Твой ответ..."><button onclick="sendReply('${postId}','${id}')">Отправить</button></div>
    ${list.filter(([,x])=>x.parentId===id).map(([cid,x])=>`<div class="comment"><b>${escapeHTML(x.author||"Пользователь")}</b><p>${renderRichText(x.text||"")}</p></div>`).join("")}
   </div>`).join("");
+ if(list.length>limit){
+  target.insertAdjacentHTML("beforeend",`<div class="row" style="margin-top:8px;justify-content:center"><button type="button" class="secondary" onclick="loadMoreComments('${postId}')">Загрузить ещё комментарии (${Math.min(5,list.length-limit)})</button><button type="button" class="secondary scroll-top-btn" onclick="scrollToTopFeed()">↑ Подняться вверх</button></div>`);
+ }else if(list.length>5){
+  target.insertAdjacentHTML("beforeend",`<div class="row" style="margin-top:8px;justify-content:center"><button type="button" class="secondary scroll-top-btn" onclick="scrollToTopFeed()">↑ Подняться вверх</button></div>`);
+ }
 }
 window.addComment=async id=>{
  if(!await canUseAccount())return;
@@ -2949,6 +3157,15 @@ window.openUserProfile=async uid=>{
    </div>
    <p>${escapeHTML(p.bio||"Описание пока не добавлено.")}</p>
    <div class="muted small">${posts.length} публикаций · ${followers} подписчиков · ${following} подписок</div>
+   ${(()=>{
+    const xp=(posts.length*25)+(totalAuthorLikes*10)+(self?(clickerCoins+quizPoints):0);
+    const lvl=1+Math.floor(xp/100);
+    const pct=xp%100;
+    return `<div class="level-progress-wrap">
+     <div class="row" style="justify-content:space-between"><strong>🏅 Уровень ${lvl}</strong><span class="muted small">${xp} XP (до ${lvl+1} ур.: ${100-pct} XP)</span></div>
+     <div class="level-progress-bar"><div class="level-progress-fill" style="width:${pct}%"></div></div>
+    </div>`;
+   })()}
    <div class="feature-card" style="margin-top:14px">
     <strong>📈 Активность за неделю</strong>
     <div class="muted small" style="margin-top:6px">Постов за 7 дней: <b>${weekPosts}</b> · Всего лайков: <b>${totalAuthorLikes}</b> · Место в топе: <b>${rankPos>=0?"#"+(rankPos+1):"—"}</b></div>
@@ -3529,6 +3746,7 @@ window.renderModerationPostsQueue=()=>{
  const q=($("modPostFilter")?.value||"").trim().toLowerCase();
  const feedFilter=$("modPostFeedFilter")?.value||"all";
  const entries=Object.entries(allPosts||{})
+  .filter(([pid])=>(postModerationMap[pid]?.status||"published")!=="rejected")
   .filter(([,p])=>!isAdminActor(p?.author,p?.authorUid))
   .filter(([,p])=>feedFilter==="all"||(p?.feed||"news")===feedFilter)
   .filter(([pid,p])=>{
@@ -3541,7 +3759,8 @@ window.renderModerationPostsQueue=()=>{
   box.innerHTML='<div class="feature-empty">Постов на модерации от пользователей пока нет. Посты от @admin проходят без модерации.</div>';
   return;
  }
- box.innerHTML=entries.slice(0,25).map(([pid,p])=>{
+ const slice=entries.slice(0,visibleModPostsLimit);
+ box.innerHTML=slice.map(([pid,p])=>{
   const modInfo=postModerationMap[pid]||{};
   const status=modInfo.status||"published";
   const badgeClass=status==="rejected"?"mod-status-rejected":(status==="approved"?"mod-status-approved":"mod-status-pending");
@@ -3562,6 +3781,11 @@ window.renderModerationPostsQueue=()=>{
    </div>
   </div>`;
  }).join("");
+ if(entries.length>visibleModPostsLimit){
+  box.insertAdjacentHTML("beforeend",`<div class="feed-footer-bar"><button type="button" class="secondary" onclick="loadMoreModPosts()">Загрузить ещё (${Math.min(5,entries.length-visibleModPostsLimit)})</button><button type="button" class="secondary scroll-top-btn" onclick="scrollToTopFeed()">↑ Подняться вверх</button></div>`);
+ }else if(entries.length>5){
+  box.insertAdjacentHTML("beforeend",`<div class="feed-footer-bar"><button type="button" class="secondary scroll-top-btn" onclick="scrollToTopFeed()">↑ Подняться вверх</button></div>`);
+ }
 };
 
 window.approvePostInModeration=async(pid)=>{
@@ -3595,8 +3819,10 @@ window.blockPostInModeration=async(pid)=>{
  }
  logModeration("reject-post",`Отклонён пост ${pid} от @${p.author||"user"}. Причина: ${cleanReason}`).catch(()=>{});
  set(ref(db,"postModeration/"+pid),postModerationMap[pid]).catch(()=>{});
+ delete allPosts[pid];
+ refreshAllPostViews();
  renderModerationPostsQueue();
- toast(`Пост отклонён. Причина: ${cleanReason}`);
+ toast(`Пост отклонён и удалён из списка. Причина: ${cleanReason}`);
 };
 
 window.renderModerationComments=()=>{
@@ -3617,7 +3843,8 @@ window.renderModerationComments=()=>{
   box.innerHTML='<div class="feature-empty">Комментариев пока нет.</div>';
   return;
  }
- box.innerHTML=rows.map(({postId,cid,comment,postTitle})=>`
+ const slice=rows.slice(0,visibleModCommentsLimit);
+ box.innerHTML=slice.map(({postId,cid,comment,postTitle})=>`
   <div class="report-row">
    <div style="flex:1;min-width:220px">
     <strong>@${escapeHTML(comment.author||"Пользователь")}</strong>
@@ -3631,6 +3858,11 @@ window.renderModerationComments=()=>{
    </div>
   </div>
  `).join("");
+ if(rows.length>visibleModCommentsLimit){
+  box.insertAdjacentHTML("beforeend",`<div class="feed-footer-bar"><button type="button" class="secondary" onclick="loadMoreModComments()">Загрузить ещё (${Math.min(5,rows.length-visibleModCommentsLimit)})</button><button type="button" class="secondary scroll-top-btn" onclick="scrollToTopFeed()">↑ Подняться вверх</button></div>`);
+ }else if(rows.length>5){
+  box.insertAdjacentHTML("beforeend",`<div class="feed-footer-bar"><button type="button" class="secondary scroll-top-btn" onclick="scrollToTopFeed()">↑ Подняться вверх</button></div>`);
+ }
 };
 
 window.deleteCommentInModeration=async(postId,cid)=>{
@@ -4285,6 +4517,10 @@ window.openCurrentLightboxPost=()=>{
  closeMediaLightbox();
  if(item&&item.postId)openPostFromFeature(item.postId);
 };
+window.clearMediaFavsAndVault=()=>{
+ if(!confirm("Очистить избранное и локально загруженные материалы в медиатеке?"))return;
+ mediaFavs={};mediaVault=[];saveMediaState();renderMediaLibrary();toast("Избранное и загруженные материалы очищены.");
+};
 window.openRandomMedia=()=>{
  if(!currentMediaList.length){toast("В медиатеке пока нет материалов.");return}
  const rnd=Math.floor(Math.random()*currentMediaList.length);
@@ -4301,6 +4537,7 @@ function renderMediaLibrary(){
   if(mediaFilter==="image"&&item.kind!=="image")return false;
   if(mediaFilter==="video"&&item.kind!=="video")return false;
   if(mediaFilter==="fav"&&!mediaFavs[item.id])return false;
+  if(mediaFilter==="poll"&&!(item.postId&&allPosts[item.postId]?.poll?.options?.length>=2))return false;
   if(q){
    const hay=((item.title||"")+" "+(item.author||"")).toLowerCase();
    if(!hay.includes(q))return false;
@@ -4378,7 +4615,8 @@ window.deleteComment=async(postId,id)=>{
  if(!snap.exists())return;
  const c=snap.val();
  if(!hasModRights()&&c.uid!==currentUser.uid){toast("Нельзя удалить чужой комментарий.");return}
- if(!confirm("Удалить комментарий?"))return;
+ const delReason=prompt("Причина удаления комментария (необязательно — будет отправлена автору):")||"";
+ if(delReason===null)return;
  if(allCommentsByPost[postId]&&allCommentsByPost[postId][id]){
   delete allCommentsByPost[postId][id];
   saveLocalStore(LOCAL_COMMENTS_KEY,allCommentsByPost);
@@ -4388,7 +4626,8 @@ window.deleteComment=async(postId,id)=>{
  try{
   await set(ref(db,`comments/${postId}/${id}`),null);
   if(hasModRights()&&c.uid!==currentUser.uid){
-   await logModeration("delete-comment",`Удалён комментарий ${id} пользователя ${c.author||c.uid} к посту ${postId}`).catch(()=>{});
+   await logModeration("delete-comment",`Удалён комментарий ${id} пользователя ${c.author||c.uid} к посту ${postId}${delReason?" ("+delReason+")":""}`).catch(()=>{});
+   if(c.uid)await addNotification(c.uid,"comment-deleted",`Ваш комментарий удалён${delReason?". Причина: "+delReason:"."}`,postId);
   }
  }catch(e){console.warn("Firebase comment delete warning:",e)}
  toast("Комментарий удалён.");
@@ -4584,6 +4823,175 @@ function handleHashPost(){
 }
 window.addEventListener("hashchange",handleHashPost);
 handleHashPost();
+
+// === 1. CHAR COUNTER, TAG/MENTION SUGGEST, PREVIEW ===
+window.updateCharCounter=mode=>{
+ const tEl=$(mode==="admin"?"postTitle":"userPostTitle");
+ const dEl=$(mode==="admin"?"postDescription":"userPostDescription");
+ const box=$(mode==="admin"?"adminCharCounter":"userCharCounter");
+ if(!box)return;
+ const tLen=(tEl?.value||"").length;
+ const dLen=(dEl?.value||"").length;
+ box.textContent=`Заголовок: ${tLen} | Текст: ${dLen}`;
+ box.classList.toggle("warn",dLen>1800||tLen>120);
+};
+
+window.handleTagMentionSuggest=(el,boxId)=>{
+ const box=$(boxId);if(!box||!el)return;
+ const val=el.value.slice(0,el.selectionStart??el.value.length);
+ const m=val.match(/(^|\s)([@#])([a-zA-Zа-яА-ЯёЁ0-9_]{0,20})$/);
+ if(!m){box.classList.add("hidden");return}
+ const prefix=m[2],q=m[3].toLowerCase();
+ let items=[];
+ if(prefix==="@"){
+  items=Object.values(userProfiles||{}).map(p=>p?.nick).filter(Boolean).filter(n=>n.toLowerCase().includes(q)).slice(0,6).map(n=>"@"+n);
+ }else{
+  const counts={};
+  Object.values(allPosts||{}).forEach(p=>hashtags((p.title||"")+" "+(p.description||"")).forEach(t=>counts[t]=(counts[t]||0)+1));
+  items=Object.entries(counts).sort((a,b)=>b[1]-a[1]).map(([t])=>t).filter(t=>t.includes(q)).slice(0,6);
+ }
+ if(!items.length){box.classList.add("hidden");return}
+ box.innerHTML=items.map(tok=>`<button type="button" class="mention-suggest-item" onclick="insertSuggestToken('${el.id}','${boxId}','${escapeHTML(tok)}')">${escapeHTML(tok)}</button>`).join("");
+ box.classList.remove("hidden");
+};
+
+window.insertSuggestToken=(textareaId,boxId,token)=>{
+ const el=$(textareaId);if(!el)return;
+ const pos=el.selectionStart??el.value.length;
+ const before=el.value.slice(0,pos).replace(/([@#][a-zA-Zа-яА-ЯёЁ0-9_]*)$/,"");
+ const after=el.value.slice(pos);
+ el.value=before+token+" "+after;
+ el.focus();
+ $(boxId)?.classList.add("hidden");
+};
+
+window.togglePostPreview=mode=>{
+ const box=$(mode==="admin"?"adminPreviewBox":"userPreviewBox");
+ if(!box)return;
+ if(!box.classList.contains("hidden")){box.classList.add("hidden");return}
+ const title=$(mode==="admin"?"postTitle":"userPostTitle")?.value.trim()||"Без названия";
+ const cover=$(mode==="admin"?"postCover":"userPostCover")?.value.trim()||"";
+ const desc=$(mode==="admin"?"postDescription":"userPostDescription")?.value.trim()||"";
+ box.innerHTML=`<div class="small muted" style="margin-bottom:6px">👁️ Предпросмотр публикации</div>
+  ${validUrl(cover)?`<img class="cover" src="${escapeHTML(cover)}" style="max-height:240px;border-radius:10px;margin-bottom:8px" alt="">`:""}
+  <h3 style="margin:4px 0 6px">${escapeHTML(title)}</h3>
+  <p style="margin:0">${renderRichText(desc||"Текст пока пустой...")}</p>`;
+ box.classList.remove("hidden");
+};
+
+// === 2. ANTISPAM & STOP WORDS ===
+const STOP_WORDS=["казино","ставк","1xbet","порно","нарко","взлом","спам"];
+let lastChatSentAt=0,lastPostSentAt=0;
+function checkSpamAndWords(text,type="chat"){
+ const now=Date.now();
+ if(type==="chat"&&now-lastChatSentAt<3000){
+  toast("Слишком быстро! Подожди 3 секунды перед следующим сообщением.");
+  return false;
+ }
+ if(type==="post"&&now-lastPostSentAt<10000){
+  toast("Антиспам: подожди 10 секунд перед следующей публикацией.");
+  return false;
+ }
+ const low=String(text||"").toLowerCase();
+ const found=STOP_WORDS.find(w=>low.includes(w));
+ if(found){
+  toast(`Внимание: обнаружено нежелательное слово («${found}»). Сообщение не отправлено.`);
+  return false;
+ }
+ if(type==="chat")lastChatSentAt=now;
+ if(type==="post")lastPostSentAt=now;
+ return true;
+}
+
+// === 3. CHAT UPGRADES: TYPING, REPLY, PIN, REACTIONS ===
+let chatTypingData={},chatPinsData=loadLocalStore("kopeyka_chat_pins_v1",{}),chatReactionsData=loadLocalStore("kopeyka_chat_reacts_v1",{}),chatReplyTarget=null,lastTypingPing=0;
+onValue(ref(chatDb,"chatTyping"),s=>{chatTypingData=s.val()||{};renderChatTyping()},()=>{});
+onValue(ref(chatDb,"chatPins"),s=>{chatPinsData=Object.assign({},chatPinsData,s.val()||{});saveLocalStore("kopeyka_chat_pins_v1",chatPinsData);renderChatPinnedBar()},()=>{});
+onValue(ref(chatDb,"chatReactions"),s=>{chatReactionsData=Object.assign({},chatReactionsData,s.val()||{});saveLocalStore("kopeyka_chat_reacts_v1",chatReactionsData);renderChatMessages()},()=>{});
+
+window.notifyChatTyping=()=>{
+ const now=Date.now();
+ if(now-lastTypingPing<1500)return;
+ lastTypingPing=now;
+ const uid=currentUser?currentUser.uid:getGuestSessionId();
+ const nick=currentUser?resolveActiveNick():"Гость";
+ set(ref(chatDb,`chatTyping/${activeChatRoom}/${uid}`),{nick,ts:now}).catch(()=>{});
+};
+
+function renderChatTyping(){
+ const bar=$("chatTypingBar");if(!bar)return;
+ const now=Date.now();
+ const myUid=currentUser?currentUser.uid:getGuestSessionId();
+ const roomTyping=chatTypingData[activeChatRoom]||{};
+ const active=Object.entries(roomTyping).filter(([uid,v])=>uid!==myUid&&v&&(now-(v.ts||0))<3500).map(([,v])=>v.nick||"Кто-то");
+ bar.textContent=active.length?`✍️ ${active.slice(0,3).join(", ")} печатает...`:"";
+}
+setInterval(renderChatTyping,1500);
+
+window.replyToChatMessage=(msgId,author,text)=>{
+ chatReplyTarget={id:msgId,author:author||"Пользователь",text:String(text||"").slice(0,100)};
+ const bar=$("chatReplyBar");
+ if(bar){
+  bar.innerHTML=`<span>↩️ Ответ для <b>@${escapeHTML(chatReplyTarget.author)}</b>: ${escapeHTML(chatReplyTarget.text)}</span><button type="button" class="secondary" style="padding:3px 8px;font-size:11px" onclick="cancelChatReply()">✕</button>`;
+  bar.classList.remove("hidden");
+ }
+ $("chatMessageInput")?.focus();
+};
+window.cancelChatReply=()=>{
+ chatReplyTarget=null;
+ $("chatReplyBar")?.classList.add("hidden");
+};
+
+window.pinChatMessage=async(room,msgId)=>{
+ if(!hasModRights())return;
+ const m=chatRoomsMessages[room]?.[msgId];
+ if(!m)return;
+ const pinObj={id:msgId,author:m.author||"Модератор",text:m.text||"",pinnedBy:resolveActiveNick(),pinnedAt:Date.now()};
+ chatPinsData[room]=pinObj;
+ saveLocalStore("kopeyka_chat_pins_v1",chatPinsData);
+ renderChatPinnedBar();
+ set(ref(chatDb,`chatPins/${room}`),pinObj).catch(()=>{});
+ toast("Сообщение закреплено в комнате!");
+};
+window.unpinChatMessage=async room=>{
+ if(!hasModRights())return;
+ delete chatPinsData[room];
+ saveLocalStore("kopeyka_chat_pins_v1",chatPinsData);
+ renderChatPinnedBar();
+ set(ref(chatDb,`chatPins/${room}`),null).catch(()=>{});
+ toast("Закреп снят.");
+};
+function renderChatPinnedBar(){
+ const bar=$("chatPinnedBar");if(!bar)return;
+ const pin=chatPinsData[activeChatRoom];
+ if(!pin||!pin.text){bar.classList.add("hidden");return}
+ bar.innerHTML=`<div>📌 <b>Закреплено (${escapeHTML(pin.author||"Модератор")}):</b> ${renderRichText(pin.text)}</div>${hasModRights()?`<button type="button" class="secondary" style="padding:4px 8px;font-size:11px;flex:0 0 auto" onclick="unpinChatMessage('${activeChatRoom}')">Открепить</button>`:""}`;
+ bar.classList.remove("hidden");
+}
+
+window.reactChatMessage=async(room,msgId,emoji)=>{
+ const uid=currentUser?currentUser.uid:getGuestSessionId();
+ if(!chatReactionsData[room])chatReactionsData[room]={};
+ if(!chatReactionsData[room][msgId])chatReactionsData[room][msgId]={};
+ if(!chatReactionsData[room][msgId][emoji])chatReactionsData[room][msgId][emoji]={};
+ const exists=!!chatReactionsData[room][msgId][emoji][uid];
+ if(exists)delete chatReactionsData[room][msgId][emoji][uid];
+ else chatReactionsData[room][msgId][emoji][uid]=true;
+ saveLocalStore("kopeyka_chat_reacts_v1",chatReactionsData);
+ renderChatMessages();
+ set(ref(chatDb,`chatReactions/${room}/${msgId}/${emoji}/${uid}`),exists?null:true).catch(()=>{});
+};
+
+// === 4. SUPPORT TICKETS RTDB SYNC ===
+onValue(ref(db,"supportTickets"),s=>{
+ const remote=s.val()||{};
+ if(remote&&typeof remote==="object"){
+  supportTickets=Object.assign({},supportTickets,remote);
+  saveSupportTickets();
+  renderSupportTicketSelect();
+ }
+},()=>{});
+
 </script>
 </body>
 </html>
