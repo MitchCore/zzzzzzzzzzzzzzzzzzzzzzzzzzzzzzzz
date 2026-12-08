@@ -829,10 +829,10 @@ const firebaseConfig={
 
 const chatFirebaseConfig={
  apiKey:"AIzaSyBuGoXazOhBdCxTjIYNx9zIud2H1CrhpQk",
- authDomain:"chatpopo23.firebaseapp.com",
- databaseURL:"https://chatpopo23-default-rtdb.firebaseio.com",
- projectId:"chatpopo23",
- storageBucket:"chatpopo23.firebasestorage.app",
+ authDomain:firebaseConfig.authDomain,
+ databaseURL:"https://kopdd-8a5d3-default-rtdb.firebaseio.com",
+ projectId:firebaseConfig.projectId,
+ storageBucket:firebaseConfig.storageBucket,
  messagingSenderId:"1079804940137",
  appId:"1:1079804940137:web:aeaf76c55e2afb2a33b7f8",
  measurementId:"G-GNHLKV2SJ5"
@@ -853,8 +853,7 @@ const app=initializeApp(firebaseConfig);
 const auth=getAuth(app);
 const db=getDatabase(app);
 
-const chatApp=initializeApp(chatFirebaseConfig,"chatpopo");
-const chatDb=getDatabase(chatApp);
+const chatDb=db;
 
 const $=id=>document.getElementById(id);
 
@@ -1601,23 +1600,19 @@ onValue(ref(db,"reports"),s=>{allReports=s.val()||{};renderPublicComplaints();if
 onValue(ref(db,"stories"),s=>{storiesData=s.val()||{};updateStats();renderStories()});
 
 onValue(ref(chatDb,"chatMessages"),s=>{
- const remote=s.val()||{};
- const local=loadLocalChat();
- const rooms=new Set([...Object.keys(remote),...Object.keys(local),...Object.keys(chatRoomsMessages)]);
- const merged={};
- for(const r of rooms){
-  merged[r]=Object.assign({},local[r]||{},remote[r]||{});
- }
- chatRoomsMessages=merged;
+ chatRoomsMessages=s.val()||{};
  renderChatMessages();
 },err=>{
- console.warn("Chat read fallback:",err);
- chatRoomsMessages=loadLocalChat();
- renderChatMessages();
+ console.error("Firebase chatMessages read error:",err);
+ chatRoomsMessages={};
+ const box=$("chatMessagesBox");
+ if(box)box.innerHTML='<div class="feature-empty">Не удалось загрузить чат из Firebase. Проверь правила базы kopdd-8a5d3.</div>';
 });
 onValue(ref(chatDb,"chatPresence"),s=>{
  chatPresenceData=s.val()||{};
  renderChatOnline();
+},err=>{
+ console.error("Firebase chatPresence read error:",err);
 });
 
 function resolveActiveNick(){
@@ -1732,62 +1727,117 @@ function renderChatMessages(){
  box.scrollTop=box.scrollHeight;
 }
 
-const LOCAL_CHAT_KEY="kopeyka_local_chat_v1";
-function loadLocalChat(){
- try{return JSON.parse(localStorage.getItem(LOCAL_CHAT_KEY)||"{}")}catch{return {}}
+let guestSessionId="";
+function getGuestSessionId(){
+ if(guestSessionId)return guestSessionId;
+ try{
+  const saved=sessionStorage.getItem("kopeyka_guest_sid");
+  if(saved){guestSessionId=saved;return saved;}
+ }catch{}
+ guestSessionId="guest_"+Date.now().toString(36)+"_"+Math.random().toString(36).slice(2,8);
+ try{sessionStorage.setItem("kopeyka_guest_sid",guestSessionId);}catch{}
+ return guestSessionId;
 }
-function saveLocalChat(data){
- try{localStorage.setItem(LOCAL_CHAT_KEY,JSON.stringify(data))}catch{}
-}
-(function seedLocalChat(){
- const lc=loadLocalChat();
- if(lc&&typeof lc==="object"){
-  for(const [room,msgs] of Object.entries(lc)){
-   chatRoomsMessages[room]=Object.assign({},msgs||{},chatRoomsMessages[room]||{});
-  }
+
+const CHAT_DB_REST_URL=firebaseConfig.databaseURL.replace(/\/+$/,"");
+
+async function pushChatMessageRest(room,msgObj){
+ const url=`${CHAT_DB_REST_URL}/chatMessages/${encodeURIComponent(room)}.json`;
+ const res=await fetch(url,{
+  method:"POST",
+  headers:{"Content-Type":"application/json"},
+  body:JSON.stringify(msgObj)
+ });
+ if(!res.ok){
+  const errBody=await res.text().catch(()=>"");
+  throw new Error(`Firebase RTDB (${res.status}): ${errBody||"доступ запрещён правилами базы"}`);
  }
-})();
+ const data=await res.json();
+ return data?.name||("msg_"+Date.now());
+}
+
+async function setChatPresenceRest(uid,presenceObj){
+ const url=`${CHAT_DB_REST_URL}/chatPresence/${encodeURIComponent(uid)}.json`;
+ await fetch(url,{
+  method:"PUT",
+  headers:{"Content-Type":"application/json"},
+  body:JSON.stringify(presenceObj)
+ }).catch(()=>{});
+}
+
+async function fetchChatMessagesRest(){
+ const url=`${CHAT_DB_REST_URL}/chatMessages.json`;
+ const res=await fetch(url);
+ if(!res.ok)return null;
+ return await res.json();
+}
+
+async function fetchChatPresenceRest(){
+ const url=`${CHAT_DB_REST_URL}/chatPresence.json`;
+ const res=await fetch(url);
+ if(!res.ok)return null;
+ return await res.json();
+}
+
+setInterval(async()=>{
+ try{
+  const [msgs,pres]=await Promise.all([fetchChatMessagesRest(),fetchChatPresenceRest()]);
+  if(msgs&&typeof msgs==="object"){
+   chatRoomsMessages=msgs;
+   renderChatMessages();
+  }
+  if(pres&&typeof pres==="object"){
+   chatPresenceData=pres;
+   renderChatOnline();
+  }
+ }catch{}
+},2500);
 
 window.sendChatMessage=async()=>{
  const input=$("chatMessageInput");
  const text=(input?.value||"").trim();
  if(!text)return;
  const senderNick=currentUser?resolveActiveNick():"Гость";
- const senderUid=currentUser?currentUser.uid:"guest_"+(localStorage.getItem("kopeyka_guest_uid")||(function(){const id="g_"+Date.now().toString(36)+"_"+Math.random().toString(36).slice(2,6);localStorage.setItem("kopeyka_guest_uid",id);return id})());
+ const senderUid=currentUser?currentUser.uid:getGuestSessionId();
  const msgObj={
   text,
   author:senderNick,
   uid:senderUid,
+  isGuest:!currentUser,
   createdAt:Date.now()
  };
- const localMsgId="lmsg_"+Date.now()+"_"+Math.random().toString(36).slice(2,6);
- if(!chatRoomsMessages[activeChatRoom])chatRoomsMessages[activeChatRoom]={};
- chatRoomsMessages[activeChatRoom][localMsgId]=msgObj;
- const lc=loadLocalChat();
- if(!lc[activeChatRoom])lc[activeChatRoom]={};
- lc[activeChatRoom][localMsgId]=msgObj;
- saveLocalChat(lc);
- input.value="";
- renderChatMessages();
 
  try{
-  const pushed=await push(ref(chatDb,`chatMessages/${activeChatRoom}`),msgObj);
-  if(pushed&&pushed.key){
-   delete chatRoomsMessages[activeChatRoom][localMsgId];
-   chatRoomsMessages[activeChatRoom][pushed.key]=msgObj;
-   delete lc[activeChatRoom][localMsgId];
-   lc[activeChatRoom][pushed.key]=msgObj;
-   saveLocalChat(lc);
-   renderChatMessages();
+  let savedKey=null;
+  try{
+   const pushed=await push(ref(chatDb,`chatMessages/${activeChatRoom}`),msgObj);
+   savedKey=pushed?.key||null;
+  }catch(sdkErr){
+   console.warn("SDK push failed, trying RTDB REST:",sdkErr);
+   savedKey=await pushChatMessageRest(activeChatRoom,msgObj);
   }
-  await set(ref(chatDb,"chatPresence/"+senderUid),{
+
+  if(!chatRoomsMessages[activeChatRoom])chatRoomsMessages[activeChatRoom]={};
+  chatRoomsMessages[activeChatRoom][savedKey||("m_"+Date.now())]=msgObj;
+  renderChatMessages();
+
+  set(ref(chatDb,"chatPresence/"+senderUid),{
    nick:senderNick,
    lastSeen:Date.now(),
    room:activeChatRoom
-  }).catch(()=>{});
-  if(currentUser)await notifyMentions(text);
+  }).catch(()=>setChatPresenceRest(senderUid,{
+   nick:senderNick,
+   lastSeen:Date.now(),
+   room:activeChatRoom
+  }));
+
+  input.value="";
+  if(currentUser){
+   try{await notifyMentions(text);}catch(nErr){console.warn("notifyMentions warning:",nErr);}
+  }
  }catch(e){
-  console.warn("Chat Firebase fallback active:",e);
+  console.error("Firebase sendChatMessage error:",e);
+  toast(e.message||"Не удалось отправить сообщение в Firebase. Проверь правила базы kopdd-8a5d3.");
  }
 };
 
@@ -3318,7 +3368,7 @@ function renderAllFeatures(){
  const popular=posts
   .filter(([,p])=>!cutoff||(p.createdAt||0)>=cutoff)
   .map(([id,p])=>({id,p,likes:Object.keys(allPostLikes[id]||{}).length}))
-  .sort((a,b)=>b.likes-a.likes||(b.p.createdAt||0)-(a[1].createdAt||0));
+  .sort((a,b)=>b.likes-a.likes||((b.p?.createdAt||0)-(a.p?.createdAt||0)));
  const exploreSlice=popular.slice(0,visibleExploreLimit);
  $("exploreGrid").innerHTML=exploreSlice.map(x=>`<article class="feature-card">${mediaHTML(x.p)}<span class="pill">♥ ${x.likes}</span><h3>${escapeHTML(x.p.title||"Без названия")}</h3><p>${renderRichText((x.p.description||"").slice(0,170))}</p><button class="secondary" onclick="openPostFromFeature('${x.id}')">Открыть публикацию</button></article>`).join("")||'<div class="feature-empty" style="grid-column:1/-1">За этот период публикаций пока нет.</div>';
  if(popular.length){
@@ -3398,6 +3448,42 @@ function summarizeAllPosts(){
   pinned:list.filter(p=>!!p.pinned).length,
   polls:list.filter(p=>p.poll&&Array.isArray(p.poll.options)).length,
   reposts:list.filter(p=>!!p.repostOf).length
+ };
+}
+</script>
+<script>
+if(typeof window.sendChatMessage!=="function"){
+ window.sendChatMessage=async function(){
+  const input=document.getElementById("chatMessageInput");
+  const text=(input?.value||"").trim();
+  if(!text)return;
+  const room=(typeof activeChatRoom==="string"&&activeChatRoom)||"general";
+  const baseUrl="https://kopdd-8a5d3-default-rtdb.firebaseio.com";
+  const msgObj={
+   text,
+   author:(typeof currentNick==="string"&&currentNick)||"Гость",
+   uid:(typeof currentUser==="object"&&currentUser?.uid)||("guest_"+Date.now()),
+   isGuest:!(typeof currentUser==="object"&&currentUser?.uid),
+   createdAt:Date.now()
+  };
+  try{
+   const res=await fetch(`${baseUrl}/chatMessages/${encodeURIComponent(room)}.json`,{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify(msgObj)
+   });
+   if(!res.ok)throw new Error("Ошибка Firebase RTDB ("+res.status+")");
+   const data=await res.json();
+   if(typeof chatRoomsMessages==="object"&&chatRoomsMessages){
+    if(!chatRoomsMessages[room])chatRoomsMessages[room]={};
+    chatRoomsMessages[room][data?.name||("m_"+Date.now())]=msgObj;
+    if(typeof renderChatMessages==="function")renderChatMessages();
+   }
+   if(input)input.value="";
+  }catch(e){
+   console.error(e);
+   if(typeof toast==="function")toast(e.message||"Не удалось отправить сообщение.");
+  }
  };
 }
 </script>
