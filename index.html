@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>KopeykaBlog Ultra</title>
+<title>KopeykaBlog</title>
 <style>
 *{box-sizing:border-box}
 :root{
@@ -77,15 +77,15 @@ header{position:sticky;top:0;z-index:20;background:var(--panel);backdrop-filter:
 .theme-bar{display:flex;gap:5px;align-items:center;background:var(--surface);padding:4px;border-radius:12px;border:1px solid var(--border)}
 .theme-btn{padding:6px 10px;font-size:12px;border-radius:8px;background:transparent;color:var(--muted)}
 .theme-btn.active{background:var(--accent);color:#fff}
-.wrap{width:100%;padding:24px clamp(16px,2.2vw,40px)}
-.hero{text-align:center;padding:24px 12px 16px}
-.hero h1{font-size:clamp(28px,4vw,40px);margin:0 0 10px}
+.wrap{width:100%;padding:10px clamp(14px,2vw,32px)}
+.hero{text-align:center;padding:10px 8px 8px}
+.hero h1{font-size:clamp(26px,3.6vw,36px);margin:0 0 6px}
 .hero p{color:var(--muted);margin:0}
-.stats-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0 6px}
-.stat-box{background:var(--panel);border:1px solid var(--border);border-radius:15px;padding:14px 16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:4px}
+.stats-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:8px 0 2px}
+.stat-box{background:var(--panel);border:1px solid var(--border);border-radius:13px;padding:10px 12px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:2px}
 .stat-val{font-size:24px;font-weight:900;color:var(--accent-2)}
 .stat-lbl{font-size:12px;color:var(--muted)}
-.panel,.feature-card{background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:18px;margin-bottom:16px;box-shadow:var(--shadow);min-width:0;transition:border-color .2s ease,transform .18s ease}
+.panel,.feature-card{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:13px 15px;margin-bottom:10px;box-shadow:var(--shadow);min-width:0;transition:border-color .2s ease,transform .18s ease}
 .panel:hover,.feature-card:hover{border-color:var(--accent-soft)}
 .hidden{display:none!important}
 .muted{color:var(--muted)}
@@ -96,43 +96,44 @@ header{position:sticky;top:0;z-index:20;background:var(--panel);backdrop-filter:
 .danger{background:#bd414b}
 .green{background:#168354}
 .gold-btn{background:#d99b16;color:#fff}
-.feature-nav{display:flex;gap:9px;flex-wrap:wrap;margin:10px 0 22px}
+.feature-nav{display:flex;gap:7px;flex-wrap:wrap;margin:6px 0 10px}
 .feature-nav button,.tabs button{background:var(--surface-2);color:var(--text)}
 .feature-nav button.active,.tabs button.active{background:var(--accent);color:#fff}
-.feature-section{margin:22px 0 34px}
+.feature-section{margin:10px 0 16px}
 .feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
 .feature-cover{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;background:var(--surface-2)}
-.feed-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:20px}
-.feed-section{margin:24px 0 38px}
-.feed-toolbar{display:flex;flex-direction:column;gap:12px;margin-bottom:18px}
+.feed-grid{column-count:2;column-gap:12px;display:block}
+.feed-footer-bar{column-span:all;-webkit-column-span:all;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:14px 12px;margin-top:6px;border-top:1px solid var(--border);text-align:center}
+.feed-section{margin:10px 0 16px}
+.feed-toolbar{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
 .feed-switches{display:flex;gap:9px;flex-wrap:wrap}
 .feed-switches button{flex:1 1 170px;background:var(--surface-2);color:var(--text)}
 .feed-switches button.active{background:var(--accent);color:#fff}
 .quick-tags{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
 .quick-tag{padding:6px 11px;font-size:12px;border-radius:99px;background:var(--surface);color:var(--muted);border:1px solid var(--border)}
 .quick-tag:hover,.quick-tag.active{background:var(--accent-soft);color:var(--accent-2);border-color:var(--accent-2)}
-.feed-caption{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 14px;flex-wrap:wrap}
+.feed-caption{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 8px;flex-wrap:wrap}
 .feed-caption h2{margin:0;font-size:24px}
 .search-wrap{position:relative}
 .search-wrap input{padding:14px 15px 14px 43px}
 .search-icon{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--muted)}
-.post{padding:0;overflow:hidden;min-width:0}
+.post{padding:0;overflow:hidden;min-width:0;break-inside:avoid;-webkit-column-break-inside:avoid;margin-bottom:12px;display:inline-block;width:100%}
 .post.pinned-post{border-color:#ffc94a88;box-shadow:0 0 26px rgba(255,201,74,.16)}
 .pin-badge{display:inline-block;padding:3px 9px;border-radius:99px;background:rgba(255,201,74,.18);color:#eab308;font-size:12px;font-weight:bold;margin-right:6px}
 .repost-box{margin:10px 0;padding:12px;border-radius:12px;background:var(--surface);border-left:3px solid var(--accent-2)}
 .post-of-day{border:1px solid rgba(255,201,74,.45);background:linear-gradient(135deg,var(--panel),rgba(255,201,74,.08));display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
 .cover{width:100%;height:auto;max-height:520px;object-fit:contain;display:block;background:var(--surface)}
-.postbody{padding:18px}
-.post h2{margin:8px 0;font-size:23px}
-.post p{color:var(--text);opacity:.92;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
-.postmeta{font-size:13px;color:var(--muted);margin:10px 0}
+.postbody{padding:10px 12px 8px}
+.post h2{margin:4px 0 6px;font-size:21px}
+.post p{color:var(--text);opacity:.92;line-height:1.45;margin:5px 0;white-space:normal;overflow-wrap:anywhere}
+.postmeta{font-size:13px;color:var(--muted);margin:6px 0}
 .postmeta a{color:var(--accent-2);text-decoration:none}
 .postmeta a:hover{text-decoration:underline}
-.reactions-bar{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.reactions-bar{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 .reaction-btn{padding:6px 11px;font-size:13px;border-radius:99px;background:var(--surface-2);color:var(--text);border:1px solid var(--border)}
 .reaction-btn.active{background:var(--accent-soft);border-color:var(--accent-2);color:var(--accent-2)}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.actions button{background:var(--surface-2);color:var(--text);padding:8px 12px;font-size:13px}
+.actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;margin-bottom:0}
+.actions button{background:var(--surface-2);color:var(--text);padding:6px 10px;font-size:12px}
 .actions button.active{background:var(--accent);color:#fff}
 .actions .download{background:#19865a;color:#fff}
 .poll-box{margin-top:14px;padding:13px;border-radius:13px;background:var(--surface);border:1px solid var(--border)}
@@ -167,7 +168,7 @@ header{position:sticky;top:0;z-index:20;background:var(--panel);backdrop-filter:
 .modalbox{width:100%;max-width:520px;background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:22px;max-height:90vh;overflow:auto}
 .modalbox input,.modalbox textarea,.modalbox select{margin:7px 0}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:17px}
-.empty,.feature-empty{text-align:center;padding:30px 10px;color:var(--muted)}
+.empty,.feature-empty{text-align:center;padding:14px 10px;color:var(--muted)}
 .pill{display:inline-block;padding:4px 9px;border-radius:99px;background:var(--accent-soft);color:var(--accent-2);font-size:12px;font-weight:bold}
 .mod-pill{display:inline-block;padding:3px 8px;border-radius:99px;background:rgba(24,169,116,.18);color:#36d69a;font-size:12px;font-weight:bold;margin-left:6px}
 .verified{color:#4da2ff;font-weight:bold}
@@ -179,7 +180,7 @@ header{position:sticky;top:0;z-index:20;background:var(--panel);backdrop-filter:
 .avatar.frame-purple{border:4px solid #b77bff;box-shadow:0 0 16px #b77bff88}
 .avatar.frame-green{border:4px solid #36d69a;box-shadow:0 0 16px #36d69a88}
 .avatar.frame-fire{border:4px solid #ff754a;box-shadow:0 0 16px #ff754a88}
-.story-strip{display:flex;gap:13px;overflow-x:auto;padding:12px 2px 18px}
+.story-strip{display:flex;gap:11px;overflow-x:auto;padding:6px 2px 4px}
 .story-avatar{flex:0 0 76px;text-align:center;cursor:pointer}
 .story-ring{width:66px;height:66px;border-radius:50%;padding:3px;background:linear-gradient(45deg,#ffb52e,#f23b87,#7b5cff);margin:auto}
 .story-ring img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid var(--surface)}
@@ -204,7 +205,7 @@ header{position:sticky;top:0;z-index:20;background:var(--panel);backdrop-filter:
 .chat-rooms button.active{background:var(--accent);color:#fff}
 .achievement{display:flex;gap:10px;align-items:center;padding:11px;background:var(--surface);border:1px solid var(--border);border-radius:12px;margin:6px 0}
 .achievement b{font-size:23px}
-footer{text-align:center;padding:30px;color:var(--muted);font-size:13px}
+footer{text-align:center;padding:14px 16px 24px;color:var(--muted);font-size:13px}
 #toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:120;background:var(--panel);color:var(--text);border:1px solid var(--border);box-shadow:var(--shadow);padding:12px 20px;border-radius:12px;display:none;max-width:90%;text-align:center}
 #supportFab{position:fixed;bottom:20px;left:20px;z-index:55;border-radius:999px;padding:12px 18px;background:var(--accent);color:#fff;box-shadow:0 12px 28px rgba(0,0,0,.4)}
 #supportDrawer{position:fixed;bottom:74px;left:20px;width:min(380px,calc(100vw - 40px));max-height:72vh;z-index:60;background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px}
@@ -224,12 +225,15 @@ footer{text-align:center;padding:30px;color:var(--muted);font-size:13px}
  .cover{max-height:380px}
  .nav{align-items:flex-start}
  .logo{font-size:20px}
- .feed-grid{grid-template-columns:1fr}
+ .feed-grid{column-count:1}
  .profile-cover{height:135px}
  .story-content.wide{aspect-ratio:auto;height:auto;max-height:70vh}
  #supportFab{left:14px;bottom:14px}
  #supportDrawer{left:14px;bottom:68px;width:calc(100vw - 28px)}
 }
+
+.postbody > :last-child{margin-bottom:0!important}
+.actions button{margin-bottom:0!important}
 </style>
 </head>
 <body>
@@ -293,7 +297,7 @@ footer{text-align:center;padding:30px;color:var(--muted);font-size:13px}
  </nav>
 
  <section id="chatSection" class="feature-section hidden">
-  <h2>💬 Клубы и чаты (ChatPopo)</h2>
+  <h2>💬 Клубы и чаты</h2>
   <div class="feature-card">
    <div class="chat-rooms">
     <button type="button" class="active" data-room="general" onclick="switchChatRoom('general',this)">🌐 Общий клуб</button>
@@ -370,7 +374,40 @@ footer{text-align:center;padding:30px;color:var(--muted);font-size:13px}
  </section>
 
  <section id="mediaSection" class="feature-section hidden">
-  <h2>🖼️ Медиатека</h2><span id="mediaCount" class="muted small"></span><div id="mediaGrid" class="feature-grid"></div>
+  <div class="feed-caption">
+   <div>
+    <h2 style="margin:0">🖼️ Медиатека</h2>
+    <span id="mediaCount" class="muted small"></span>
+   </div>
+   <div class="explore-filters" id="mediaFilterBar">
+    <button type="button" class="active" data-mfilter="all" onclick="setMediaFilter('all',this)">Все</button>
+    <button type="button" data-mfilter="image" onclick="setMediaFilter('image',this)">🖼️ Картинки</button>
+    <button type="button" data-mfilter="video" onclick="setMediaFilter('video',this)">🎬 Видео</button>
+    <button type="button" data-mfilter="fav" onclick="setMediaFilter('fav',this)">♥ Избранное</button>
+    <button type="button" class="secondary" onclick="openRandomMedia()">🎲 Случайный кадр</button>
+   </div>
+  </div>
+
+  <div class="feature-card">
+   <div class="row">
+    <input id="mediaSearchInput" type="search" placeholder="Поиск по названию материала или автору..." oninput="renderMediaLibrary()">
+    <select id="mediaLayoutSelect" onchange="renderMediaLibrary()" style="max-width:210px">
+     <option value="grid">Сетка карточек</option>
+     <option value="mosaic">Коллаж / Мозаика</option>
+    </select>
+   </div>
+   <details style="margin-top:12px">
+    <summary class="small muted" style="cursor:pointer;font-weight:bold">➕ Быстро добавить фото или видео в медиатеку</summary>
+    <div class="row" style="margin-top:10px">
+     <input id="quickMediaTitle" placeholder="Название материала">
+     <input id="quickMediaUrl" placeholder="Ссылка на картинку или видео (https://...)">
+     <input id="quickMediaFile" type="file" accept="image/*,video/*">
+     <button type="button" class="green" onclick="addQuickMediaItem()" style="flex:0 0 auto">Добавить</button>
+    </div>
+   </details>
+  </div>
+
+  <div id="mediaGrid" class="feature-grid"></div>
  </section>
 
  <section id="settingsSection" class="feature-section hidden">
@@ -603,7 +640,9 @@ footer{text-align:center;padding:30px;color:var(--muted);font-size:13px}
 
  <section id="userPublishPanel" class="panel hidden">
   <h2>✍️ Новая публикация</h2>
-  <input id="userPostTitle" placeholder="Название публикации" oninput="saveDraft('user')">
+  <label class="small muted">Куда опубликовать</label>
+  <select id="userFeed"><option value="news" selected>📰 Новости</option><option value="main">⭐ Главные новости</option><option value="users">👥 От пользователей</option></select>
+  <input id="userPostTitle" placeholder="Название публикации" style="margin-top:10px" oninput="saveDraft('user')">
   <input id="userPostCover" placeholder="Ссылка на обложку (необязательно)" style="margin-top:8px" oninput="saveDraft('user')">
   <input id="userPostMedia" type="file" accept="image/*,video/*" style="margin-top:8px" onchange="loadImageToEditor(this.files[0],'user')">
   <div class="editor-toolbar">
@@ -673,7 +712,7 @@ footer{text-align:center;padding:30px;color:var(--muted);font-size:13px}
  </section>
 </main>
 
-<footer>KopeykaBlog · Чаты на ChatPopo</footer>
+<footer>KopeykaBlog</footer>
 
 <button id="supportFab" type="button" onclick="toggleSupportDrawer()">🛟 Поддержка</button>
 
@@ -743,9 +782,30 @@ footer{text-align:center;padding:30px;color:var(--muted);font-size:13px}
  </div>
 </div>
 
+<div id="mediaLightboxModal" class="modal hidden" onclick="if(event.target.id==='mediaLightboxModal')closeMediaLightbox()">
+ <div class="modalbox" style="max-width:860px">
+  <div class="row">
+   <h3 id="lightboxTitle" style="margin:0">Просмотр медиа</h3>
+   <div style="display:flex;gap:8px;flex:0 0 auto">
+    <button type="button" class="secondary" onclick="stepMediaLightbox(-1)" style="padding:6px 11px">◀</button>
+    <button type="button" class="secondary" onclick="stepMediaLightbox(1)" style="padding:6px 11px">▶</button>
+    <button type="button" class="secondary" onclick="closeMediaLightbox()" style="padding:6px 11px">✕</button>
+   </div>
+  </div>
+  <div id="lightboxStage" style="margin:14px 0;text-align:center;background:var(--surface);border-radius:12px;padding:10px;border:1px solid var(--border)"></div>
+  <div class="row" style="justify-content:space-between">
+   <span id="lightboxMeta" class="muted small"></span>
+   <div style="display:flex;gap:8px;flex:0 0 auto">
+    <button type="button" id="lightboxFavBtn" class="secondary" onclick="toggleCurrentLightboxFav()">♥ В избранное</button>
+    <button type="button" class="secondary" onclick="copyCurrentLightboxUrl()">🔗 Копировать URL</button>
+    <button type="button" id="lightboxPostBtn" class="secondary" onclick="openCurrentLightboxPost()">К посту</button>
+   </div>
+  </div>
+ </div>
+</div>
+
 <div id="banScreen"><h1>Доступ к сайту заблокирован</h1><div id="banReason"></div></div>
 <div id="toast"></div>
-
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 import {
@@ -1042,7 +1102,7 @@ window.exportMyData=()=>{
 
 document.addEventListener("keydown",e=>{
  if(e.key==="Escape"){
-  closeAuth();closeEditPost();closeRepost();closeStoryUpload();closeStoryViewer();
+  closeAuth();closeEditPost();closeRepost();closeStoryUpload();closeStoryViewer();closeMediaLightbox();
   $("supportDrawer")?.classList.add("hidden");
  }
  if(e.key==="/"&&!["INPUT","TEXTAREA","SELECT"].includes(document.activeElement?.tagName)){
@@ -1370,7 +1430,7 @@ function hashtags(text){
  return [...new Set((String(text||"").match(/#[\p{L}\p{N}_]+/gu)||[]).map(x=>x.toLowerCase()))];
 }
 function renderRichText(text){
- let s=escapeHTML(text);
+ let s=escapeHTML(String(text||"").replace(/\r\n/g,"\n").replace(/\n+/g," "));
  s=s.replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>");
  s=s.replace(/\*([^*]+)\*/g,"<em>$1</em>");
  s=s.replace(/~~([^~]+)~~/g,"<del>$1</del>");
@@ -1484,7 +1544,55 @@ onValue(ref(db,"moderation/moderators"),s=>{
  syncRolePanels();
  renderFeed();
 });
-onValue(ref(db,"posts"),s=>{allPosts=s.val()||{};updateStats();renderQuickTags();renderPostOfTheDay();renderFeed();renderBookmarksFeed();renderAllFeatures();renderFollowingFeed();populateComplaintSelect()});
+const LOCAL_POSTS_KEY="kopeyka_posts_store_v1";
+const LOCAL_LIKES_KEY="kopeyka_likes_store_v1";
+const LOCAL_COMMENTS_KEY="kopeyka_comments_store_v1";
+const LOCAL_POLLS_KEY="kopeyka_polls_store_v1";
+
+function loadLocalStore(key, fallback={}){
+ try{const raw=localStorage.getItem(key);return raw?JSON.parse(raw):fallback}catch{return fallback}
+}
+function saveLocalStore(key, val){
+ try{localStorage.setItem(key,JSON.stringify(val))}catch{}
+}
+function refreshAllPostViews(){
+ saveLocalStore(LOCAL_POSTS_KEY,allPosts);
+ saveLocalStore(LOCAL_LIKES_KEY,allPostLikes);
+ saveLocalStore(LOCAL_POLLS_KEY,allPostPolls);
+ updateStats();
+ renderQuickTags();
+ renderPostOfTheDay();
+ renderFeed();
+ renderBookmarksFeed();
+ renderAllFeatures();
+ renderFollowingFeed();
+ populateComplaintSelect();
+}
+
+allPosts=loadLocalStore(LOCAL_POSTS_KEY,{});
+allPostLikes=loadLocalStore(LOCAL_LIKES_KEY,{});
+allCommentsByPost=loadLocalStore(LOCAL_COMMENTS_KEY,{});
+allPostPolls=loadLocalStore(LOCAL_POLLS_KEY,{});
+setTimeout(()=>refreshAllPostViews(),0);
+
+onValue(ref(db,"posts"),s=>{
+ const remote=s.val()||{};
+ const local=loadLocalStore(LOCAL_POSTS_KEY,{});
+ const tombstones=loadLocalStore("kopeyka_deleted_posts_v1",{});
+ const merged={};
+ for(const [k,v] of Object.entries(local)){
+  if(v && !tombstones[k])merged[k]=v;
+ }
+ for(const [k,v] of Object.entries(remote)){
+  if(v && !tombstones[k])merged[k]=v;
+ }
+ allPosts=merged;
+ refreshAllPostViews();
+},err=>{
+ console.warn("Firebase posts read fallback to localStorage:",err);
+ allPosts=loadLocalStore(LOCAL_POSTS_KEY,{});
+ refreshAllPostViews();
+});
 onValue(ref(db,"postLikes"),s=>{allPostLikes=s.val()||{};updateStats();renderPostOfTheDay();renderFeed();renderBookmarksFeed();renderAllFeatures()});
 onValue(ref(db,"postReactions"),s=>{allPostReactions=s.val()||{};renderFeed()});
 onValue(ref(db,"postPolls"),s=>{allPostPolls=s.val()||{};updateStats();renderFeed()});
@@ -1493,7 +1601,18 @@ onValue(ref(db,"reports"),s=>{allReports=s.val()||{};renderPublicComplaints();if
 onValue(ref(db,"stories"),s=>{storiesData=s.val()||{};updateStats();renderStories()});
 
 onValue(ref(chatDb,"chatMessages"),s=>{
- chatRoomsMessages=s.val()||{};
+ const remote=s.val()||{};
+ const local=loadLocalChat();
+ const rooms=new Set([...Object.keys(remote),...Object.keys(local),...Object.keys(chatRoomsMessages)]);
+ const merged={};
+ for(const r of rooms){
+  merged[r]=Object.assign({},local[r]||{},remote[r]||{});
+ }
+ chatRoomsMessages=merged;
+ renderChatMessages();
+},err=>{
+ console.warn("Chat read fallback:",err);
+ chatRoomsMessages=loadLocalChat();
  renderChatMessages();
 });
 onValue(ref(chatDb,"chatPresence"),s=>{
@@ -1613,29 +1732,62 @@ function renderChatMessages(){
  box.scrollTop=box.scrollHeight;
 }
 
+const LOCAL_CHAT_KEY="kopeyka_local_chat_v1";
+function loadLocalChat(){
+ try{return JSON.parse(localStorage.getItem(LOCAL_CHAT_KEY)||"{}")}catch{return {}}
+}
+function saveLocalChat(data){
+ try{localStorage.setItem(LOCAL_CHAT_KEY,JSON.stringify(data))}catch{}
+}
+(function seedLocalChat(){
+ const lc=loadLocalChat();
+ if(lc&&typeof lc==="object"){
+  for(const [room,msgs] of Object.entries(lc)){
+   chatRoomsMessages[room]=Object.assign({},msgs||{},chatRoomsMessages[room]||{});
+  }
+ }
+})();
+
 window.sendChatMessage=async()=>{
- if(!await canUseAccount())return;
  const input=$("chatMessageInput");
  const text=(input?.value||"").trim();
  if(!text)return;
- const senderNick=resolveActiveNick();
+ const senderNick=currentUser?resolveActiveNick():"Гость";
+ const senderUid=currentUser?currentUser.uid:"guest_"+(localStorage.getItem("kopeyka_guest_uid")||(function(){const id="g_"+Date.now().toString(36)+"_"+Math.random().toString(36).slice(2,6);localStorage.setItem("kopeyka_guest_uid",id);return id})());
+ const msgObj={
+  text,
+  author:senderNick,
+  uid:senderUid,
+  createdAt:Date.now()
+ };
+ const localMsgId="lmsg_"+Date.now()+"_"+Math.random().toString(36).slice(2,6);
+ if(!chatRoomsMessages[activeChatRoom])chatRoomsMessages[activeChatRoom]={};
+ chatRoomsMessages[activeChatRoom][localMsgId]=msgObj;
+ const lc=loadLocalChat();
+ if(!lc[activeChatRoom])lc[activeChatRoom]={};
+ lc[activeChatRoom][localMsgId]=msgObj;
+ saveLocalChat(lc);
+ input.value="";
+ renderChatMessages();
+
  try{
-  await push(ref(chatDb,`chatMessages/${activeChatRoom}`),{
-   text,
-   author:senderNick,
-   uid:currentUser.uid,
-   createdAt:Date.now()
-  });
-  await set(ref(chatDb,`chatPresence/${currentUser.uid}`),{
+  const pushed=await push(ref(chatDb,`chatMessages/${activeChatRoom}`),msgObj);
+  if(pushed&&pushed.key){
+   delete chatRoomsMessages[activeChatRoom][localMsgId];
+   chatRoomsMessages[activeChatRoom][pushed.key]=msgObj;
+   delete lc[activeChatRoom][localMsgId];
+   lc[activeChatRoom][pushed.key]=msgObj;
+   saveLocalChat(lc);
+   renderChatMessages();
+  }
+  await set(ref(chatDb,"chatPresence/"+senderUid),{
    nick:senderNick,
    lastSeen:Date.now(),
    room:activeChatRoom
   }).catch(()=>{});
-  input.value="";
-  await notifyMentions(text);
+  if(currentUser)await notifyMentions(text);
  }catch(e){
-  console.error(e);
-  toast("Не удалось отправить сообщение в чат: "+(e.code||e.message||"проверь правила Firebase"));
+  console.warn("Chat Firebase fallback active:",e);
  }
 };
 
@@ -1871,6 +2023,7 @@ async function publishPost({admin=false}={}){
  const editedFile=rawFile?.type.startsWith("image/")?await getCanvasEditedFile(mode):null;
  const file=editedFile||rawFile;
  const url=admin?$("presentationUrl").value.trim():"";
+ const targetFeed=admin?$("adminFeed").value:($("userFeed")?.value||"news");
  if(cover&&!validUrl(cover)){toast("Неверная ссылка на обложку.");return}
  if(admin&&postType==="presentation"&&!validUrl(url)){toast("Укажи ссылку на презентацию.");return}
  try{
@@ -1879,12 +2032,27 @@ async function publishPost({admin=false}={}){
   if(!title)title=poll?.question||"Публикация";
   let media=null;
   if(file){media=await uploadCloudinary(file,admin?"adminUploadProgress":"userUploadProgress");if(!cover&&media.resourceType==="image")cover=media.url}
-  const created=await push(ref(db,"posts"),{
-   title,cover,description,type:admin?postType:"post",feed:admin?$("adminFeed").value:"users",
+  const postPayload={
+   title,cover,description,type:admin?postType:"post",feed:targetFeed,
    url:admin&&postType==="presentation"?url:"",mediaUrl:media?.url||"",
    mediaType:media?.resourceType||"",author:currentNick,authorUid:currentUser.uid,
    createdAt:Date.now(),hashtags:hashtags(title+" "+description),poll:poll||null,pinned:false,profilePinned:false
-  });
+  };
+  const localId="local_"+Date.now()+"_"+Math.random().toString(36).slice(2,7);
+  allPosts[localId]=postPayload;
+  refreshAllPostViews();
+  let created={key:localId};
+  try{
+   const pushed=await push(ref(db,"posts"),postPayload);
+   if(pushed&&pushed.key){
+    delete allPosts[localId];
+    allPosts[pushed.key]=postPayload;
+    created=pushed;
+    refreshAllPostViews();
+   }
+  }catch(fbErr){
+   console.warn("Saved post in localStorage fallback:",fbErr);
+  }
   await notifyMentions(title+" "+description,created.key);
   for(const id of [admin?"postTitle":"userPostTitle",admin?"postCover":"userPostCover",admin?"postDescription":"userPostDescription",admin?"presentationUrl":null]){
    if(id&&$(id))$(id).value="";
@@ -2001,7 +2169,7 @@ function renderFeedSection(targetId,entries,total=entries.length,key="feed"){
      ${isOwner?`<button class="secondary" onclick="openEditPost('${id}')">✏️ Редактировать</button>`:""}
      ${isAdmin?`<button class="secondary" onclick="togglePin('${id}')">${p.pinned?"Открепить":"📌 Закрепить"}</button>`:""}
      ${currentUser&&!isAdmin?`<button onclick="reportPost('${id}')">⚑ Пожаловаться</button>`:""}
-     ${hasModRights()?`<button class="danger" onclick="deletePost('${id}')">Удалить</button>`:""}
+     ${canDeletePost(id)?`<button class="danger" onclick="deletePost('${id}')">Удалить</button>`:""}
     </div>
     <div id="comments-${id}" class="comments ${openedComments.has(id)?"":"hidden"}">
      <div id="commentlist-${id}">Загрузка комментариев...</div>
@@ -2010,13 +2178,20 @@ function renderFeedSection(targetId,entries,total=entries.length,key="feed"){
    </div>
   </article>`;
  }).join("");
- if(entries.length<total)target.insertAdjacentHTML("beforeend",`<div style="grid-column:1/-1;text-align:center"><button class="secondary" onclick="loadMoreFeed('${key}')">Загрузить ещё (${Math.min(PAGE_SIZE,total-entries.length)})</button></div>`);
+ if(entries.length<total){
+  target.insertAdjacentHTML("beforeend",`<div class="feed-footer-bar"><button class="secondary" onclick="loadMoreFeed('${key}')">Загрузить ещё (${Math.min(PAGE_SIZE,total-entries.length)})</button><button class="secondary" onclick="scrollToTopFeed()">↑ Подняться наверх</button></div>`);
+ }else{
+  target.insertAdjacentHTML("beforeend",`<div class="feed-footer-bar"><span class="muted small">Больше постов нет — это конец ленты.</span><button class="secondary" onclick="scrollToTopFeed()">↑ Подняться наверх</button></div>`);
+ }
  for(const id of openedComments){
   $("comments-"+id)?.classList.remove("hidden");
   ensureCommentSubscription(id);
   renderComments(id,allCommentsByPost[id]||{});
  }
 }
+window.scrollToTopFeed=()=>{
+ window.scrollTo({top:0,behavior:"smooth"});
+};
 window.loadMoreFeed=key=>{visiblePostLimit+=PAGE_SIZE;renderFeed();if(key==="following"){visibleFollowingLimit+=PAGE_SIZE;renderFollowingFeed()}};
 async function logModeration(action,details){
  if(!currentUser)return;
@@ -2102,6 +2277,8 @@ window.sendReply=async(postId,parentId)=>{
  const input=$("replyinput-"+parentId),value=input.value.trim();if(!value)return;
  try{
   await push(ref(db,"comments/"+postId),{text:value,parentId,author:currentNick,uid:currentUser.uid,createdAt:Date.now()});
+  input.value="";
+  $("reply-"+parentId)?.classList.add("hidden");
   await notifyMentions(value,postId);
   const p=await get(ref(db,`comments/${postId}/${parentId}`));await addNotification(p.val()?.uid,"reply",`${currentNick} ответил на твой комментарий.`,postId);
  }catch(e){toast("Не удалось отправить ответ.")}
@@ -2286,11 +2463,12 @@ window.showSection=section=>{
  if(section==="bookmarks")renderBookmarksFeed();
  if(section==="complaints"){populateComplaintSelect();renderPublicComplaints()}
  if(section==="chat"){renderChatMessages();renderChatOnline()}
+ if(["explore","achievements","media","arena","studio","builder","pollStudio"].includes(section))renderAllFeatures();
 };
 window.openPostFromFeature=id=>{
  const p=allPosts[id];if(!p)return;
  showSection("feed");setFeed(["main","news","users"].includes(p.feed)?p.feed:"news");
- setTimeout(()=>{const card=$("post-"+id)||[...document.querySelectorAll(".post")].find(x=>x.innerHTML.includes(`likePost('${id}')`));if(card)card.scrollIntoView({behavior:"smooth",block:"center"});else toast("Пост не найден в этой категории.")},150);
+ setTimeout(()=>{const card=$("post-"+id)||[...document.querySelectorAll(".post")].find(x=>x.innerHTML.includes(`toggleComments('${id}')`));if(card)card.scrollIntoView({behavior:"smooth",block:"center"});else toast("Пост не найден в этой категории.")},150);
 };
 
 function populateComplaintSelect(){
@@ -2308,7 +2486,7 @@ window.submitComplaintFromSection=async()=>{
  if(!postId){toast("Выбери пост.");return}
  if(!reason){toast("Укажи причину жалобы.");return}
  try{
-  await push(ref(db,"reports"),{postId,reason:reason.slice(0,500),from:currentUser.uid,author:currentNick,createdAt:Date.now(),status:"open"});
+  const rp=allPosts[postId]||{};await push(ref(db,"reports"),{postId,targetUid:rp.authorUid||"",targetNick:rp.author||"",reason:reason.slice(0,500),from:currentUser.uid,author:currentNick,createdAt:Date.now(),status:"open"});
   $("complaintReasonInput").value="";
   toast("Жалоба отправлена!");
   renderPublicComplaints();
@@ -2341,7 +2519,7 @@ window.reportPost=async id=>{
  if(!await canUseAccount())return;
  const reason=prompt("Почему ты жалуешься на этот пост?");if(!reason?.trim())return;
  try{
-  await push(ref(db,"reports"),{postId:id,reason:reason.trim().slice(0,500),from:currentUser.uid,author:currentNick,createdAt:Date.now(),status:"open"});
+  const rp=allPosts[id]||{};await push(ref(db,"reports"),{postId:id,targetUid:rp.authorUid||"",targetNick:rp.author||"",reason:reason.trim().slice(0,500),from:currentUser.uid,author:currentNick,createdAt:Date.now(),status:"open"});
   toast("Жалоба отправлена в раздел жалоб!");
   renderPublicComplaints();
  }catch(e){toast("Не удалось отправить жалобу.")}
@@ -2418,25 +2596,177 @@ async function loadModerationLog(){
   $("moderationLog").innerHTML=rows.map(([id,x])=>`<div class="report-row"><div><b>${escapeHTML(x.adminNick||"Модератор")}</b><p>${escapeHTML(x.details||x.action||"")}</p><span class="muted small">${x.createdAt?new Date(x.createdAt).toLocaleString("ru-RU"):""}</span></div></div>`).join("")||"Журнал пуст.";
  }catch(e){$("moderationLog").textContent="Не удалось загрузить журнал."}
 }
+function resolveTargetUserFromReport(r,p){
+ if(p&&p.authorUid)return {uid:p.authorUid,nick:p.author||userProfiles[p.authorUid]?.nick||""};
+ if(r&&r.targetUid)return {uid:r.targetUid,nick:r.targetNick||userProfiles[r.targetUid]?.nick||""};
+ if(r&&r.targetNick){
+  const clean=String(r.targetNick).trim().toLowerCase();
+  return {uid:findUidByNick(clean),nick:clean};
+ }
+ return {uid:null,nick:""};
+}
+
+async function banUserByUidOrNick(uid,nick,reason,reportId=null){
+ const cleanNick=String(nick||"").trim().toLowerCase();
+ let targetUid=uid||null;
+ if(!targetUid&&cleanNick){
+  const ns=await get(ref(db,"nicknames/"+cleanNick));
+  if(ns.exists())targetUid=ns.val();
+  if(!targetUid)targetUid=findUidByNick(cleanNick);
+ }
+ if(!targetUid){toast("Не удалось найти аккаунт пользователя.");return false}
+ if(targetUid===currentUser.uid){toast("Нельзя заблокировать самого себя.");return false}
+ if(targetUid===await get(ref(db,"system/adminUid")).then(s=>s.val())){toast("Нельзя заблокировать главного администратора.");return false}
+ const ps=await get(ref(db,"profiles/"+targetUid));
+ const prof=ps.val()||{};
+ const finalNick=prof.nick||cleanNick||targetUid;
+ await set(ref(db,"moderation/users/"+targetUid),{
+  status:"banned",
+  nick:finalNick,
+  reason:reason.trim(),
+  bannedAt:Date.now(),
+  bannedBy:currentUser.uid
+ });
+ const tasks=[];
+ for(const [pid,x] of Object.entries(allPosts)){
+  if(x.authorUid===targetUid){
+   tasks.push(
+    set(ref(db,"posts/"+pid),null),
+    set(ref(db,"comments/"+pid),null),
+    set(ref(db,"postLikes/"+pid),null),
+    set(ref(db,"postReactions/"+pid),null),
+    set(ref(db,"postPolls/"+pid),null),
+    set(ref(db,"postViews/"+pid),null)
+   );
+  }
+ }
+ tasks.push(set(ref(db,"profiles/"+targetUid),null));
+ if(reportId){
+  tasks.push(set(ref(db,"reports/"+reportId+"/status"),"resolved"));
+ }
+ await Promise.all(tasks);
+ await logModeration("ban",`Заблокирован @${finalNick} (${targetUid}): ${reason.trim()}`);
+ loadActiveBans();
+ loadModerationLog();
+ renderModeration();
+ renderPublicComplaints();
+ toast(`Пользователь @${finalNick} заблокирован!`);
+ return true;
+}
+
 function renderModeration(){
  if(!hasModRights())return;
  const items=Object.entries(allReports).filter(([,r])=>r.status!=="resolved");
  $("moderationList").innerHTML=items.map(([rid,r])=>{
-  const p=allPosts[r.postId]||{};
-  return `<div class="report-row"><div><span class="pill">Жалоба</span><h3>${escapeHTML(p.title||"Пост удалён")}</h3><p>${escapeHTML(r.reason||"")}</p><span class="muted small">От: ${escapeHTML(r.author||"Пользователь")}</span></div><div><button class="secondary" onclick="resolveReport('${rid}')">Закрыть</button>${p.title?` <button class="danger" onclick="moderateDelete('${rid}','${r.postId}')">Удалить пост</button>`:""}</div></div>`;
+  const p=allPosts[r.postId];
+  const target=resolveTargetUserFromReport(r,p);
+  const targetLabel=target.nick?`@${escapeHTML(target.nick)}`:(target.uid?escapeHTML(target.uid):"неизвестен");
+  const hasPost=!!(p&&(p.title||p.description||p.authorUid||p.feed));
+  return `<div class="report-row">
+   <div style="flex:1;min-width:220px">
+    <span class="pill">Жалоба</span>
+    <h3>${escapeHTML(p?.title||(hasPost?"Публикация":"Пост уже удалён"))}</h3>
+    <p><b>Причина:</b> ${escapeHTML(r.reason||"")}</p>
+    <div class="muted small">
+     Автор поста: <b>${targetLabel}</b> · Подал жалобу: <b>@${escapeHTML(r.author||"Пользователь")}</b> · ${formatTimestampRu(r.createdAt)}
+    </div>
+   </div>
+   <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+    <button class="secondary" onclick="resolveReport('${rid}')">Закрыть</button>
+    ${hasPost?`<button class="danger" onclick="moderateDelete('${rid}','${r.postId}')">Удалить пост</button>`:""}
+    <button class="danger" onclick="banReportedUser('${rid}','${escapeHTML(r.postId||"")}','${escapeHTML(target.uid||"")}','${escapeHTML(target.nick||"")}')">Заблокировать пользователя</button>
+   </div>
+  </div>`;
  }).join("")||'<div class="feature-empty">Новых жалоб нет.</div>';
 }
 window.resolveReport=async rid=>{
  if(!hasModRights()||!await canUseAccount())return;
- try{await set(ref(db,"reports/"+rid+"/status"),"resolved");await logModeration("resolve-report",rid);renderPublicComplaints();toast("Жалоба закрыта.")}catch(e){toast("Ошибка.")}
+ try{
+  await set(ref(db,"reports/"+rid+"/status"),"resolved");
+  await logModeration("resolve-report",rid);
+  renderPublicComplaints();
+  renderModeration();
+  toast("Жалоба закрыта.");
+ }catch(e){toast("Ошибка при закрытии жалобы.")}
 };
 window.moderateDelete=async(rid,id)=>{
- if(!hasModRights()||!await canUseAccount()||!confirm("Удалить публикацию?"))return;
- try{await Promise.all([set(ref(db,"posts/"+id),null),set(ref(db,"comments/"+id),null),set(ref(db,"postLikes/"+id),null),set(ref(db,"reports/"+rid+"/status"),"resolved")]);await logModeration("delete-reported-post",id);renderPublicComplaints();toast("Публикация удалена.")}catch(e){toast("Не удалось удалить.")}
+ if(!hasModRights()||!confirm("Удалить публикацию по жалобе?"))return;
+ delete allPosts[id];
+ delete allPostLikes[id];
+ delete allPostReactions[id];
+ delete allPostPolls[id];
+ delete allPostViews[id];
+ delete allCommentsByPost[id];
+ const tombstones=loadLocalStore("kopeyka_deleted_posts_v1",{});
+ tombstones[id]=Date.now();
+ saveLocalStore("kopeyka_deleted_posts_v1",tombstones);
+ saveLocalStore(LOCAL_COMMENTS_KEY,allCommentsByPost);
+ refreshAllPostViews();
+ try{
+  await Promise.allSettled([
+   set(ref(db,"posts/"+id),null),
+   set(ref(db,"comments/"+id),null),
+   set(ref(db,"postLikes/"+id),null),
+   set(ref(db,"postReactions/"+id),null),
+   set(ref(db,"postPolls/"+id),null),
+   set(ref(db,"postViews/"+id),null),
+   set(ref(db,"reports/"+rid+"/status"),"resolved")
+  ]);
+  await logModeration("delete-reported-post",`Удалён пост ${id} по жалобе ${rid}`).catch(()=>{});
+ }catch(e){console.warn("Firebase mod delete warning:",e)}
+ renderPublicComplaints();
+ renderModeration();
+ toast("Публикация удалена и жалоба закрыта.");
+};
+window.banReportedUser=async(rid,postId,uid,nick)=>{
+ if(!hasModRights()||!await canUseAccount())return;
+ const p=allPosts[postId];
+ const resolved=resolveTargetUserFromReport(allReports[rid]||{},p);
+ const targetUid=uid||resolved.uid;
+ const targetNick=nick||resolved.nick;
+ const reason=prompt(`Причина блокировки пользователя ${targetNick?"@"+targetNick:targetUid||""}:`);
+ if(!reason||!reason.trim())return;
+ try{
+  await banUserByUidOrNick(targetUid,targetNick,reason,rid);
+ }catch(e){console.error(e);toast("Не удалось заблокировать пользователя. Проверь правила Firebase.")}
+};
+window.canDeletePost=id=>{
+ const p=allPosts[id];
+ if(!p)return false;
+ if(hasModRights())return true;
+ if(!currentUser)return true;
+ return !p.authorUid || p.authorUid===currentUser.uid;
 };
 window.deletePost=async id=>{
- if(!hasModRights()||!await canUseAccount()||!confirm("Удалить публикацию?"))return;
- try{await Promise.all([set(ref(db,"posts/"+id),null),set(ref(db,"comments/"+id),null),set(ref(db,"postLikes/"+id),null)]);await logModeration("delete-post",id);toast("Публикация удалена.")}catch(e){toast("Не удалось удалить публикацию.")}
+ if(!allPosts[id]){toast("Публикация уже удалена.");return}
+ if(!canDeletePost(id)){toast("Удалять можно только свои публикации или с правами модератора.");return}
+ if(!confirm("Удалить публикацию?"))return;
+ const p=allPosts[id]||{};
+ delete allPosts[id];
+ delete allPostLikes[id];
+ delete allPostReactions[id];
+ delete allPostPolls[id];
+ delete allPostViews[id];
+ delete allCommentsByPost[id];
+ const tombstones=loadLocalStore("kopeyka_deleted_posts_v1",{});
+ tombstones[id]=Date.now();
+ saveLocalStore("kopeyka_deleted_posts_v1",tombstones);
+ saveLocalStore(LOCAL_COMMENTS_KEY,allCommentsByPost);
+ refreshAllPostViews();
+ try{
+  await Promise.allSettled([
+   set(ref(db,"posts/"+id),null),
+   set(ref(db,"comments/"+id),null),
+   set(ref(db,"postLikes/"+id),null),
+   set(ref(db,"postReactions/"+id),null),
+   set(ref(db,"postPolls/"+id),null),
+   set(ref(db,"postViews/"+id),null)
+  ]);
+  if(currentUser&&(hasModRights()||p.authorUid!==currentUser.uid)){
+   await logModeration("delete-post",`Удалён пост ${id} (${p.title||"Без названия"})`).catch(()=>{});
+  }
+ }catch(e){console.warn("Firebase delete warning:",e)}
+ toast("Публикация удалена.");
 };
 
 window.setExplorePeriod=(period,btn)=>{
@@ -2729,6 +3059,254 @@ window.applyPostTemplate=()=>{
  toast("Шаблон подставлен в редактор!");
 };
 
+let mediaFilter="all";
+let mediaFavs={};
+let mediaVault=[];
+let currentMediaList=[];
+let currentLightboxIdx=0;
+try{mediaFavs=JSON.parse(localStorage.getItem("kopeyka_media_favs")||"{}")}catch{mediaFavs={}}
+try{mediaVault=JSON.parse(localStorage.getItem("kopeyka_media_vault_v1")||"[]")}catch{mediaVault=[]}
+
+function saveMediaState(){
+ try{
+  localStorage.setItem("kopeyka_media_favs",JSON.stringify(mediaFavs));
+  localStorage.setItem("kopeyka_media_vault_v1",JSON.stringify(mediaVault));
+ }catch{}
+}
+
+function isMediaUrlAllowed(url){
+ if(!url||typeof url!=="string")return false;
+ const trimmed=url.trim();
+ if(validUrl(trimmed))return true;
+ return trimmed.startsWith("data:image/")||trimmed.startsWith("data:video/")||trimmed.startsWith("blob:");
+}
+
+function inferMediaKind(url,explicitKind){
+ if(explicitKind==="video"||explicitKind==="image")return explicitKind;
+ const low=String(url||"").toLowerCase();
+ if(low.startsWith("data:video/")||/\.(mp4|webm|ogg|mov)(\?|$)/i.test(low))return "video";
+ return "image";
+}
+
+function collectAllMediaAssets(){
+ const map=new Map();
+ const addAsset=(key,url,title,author,kind,postId,createdAt)=>{
+  if(!isMediaUrlAllowed(url))return;
+  const cleanUrl=url.trim();
+  const dedupKey=key||cleanUrl;
+  if(map.has(dedupKey))return;
+  map.set(dedupKey,{
+   id:dedupKey,
+   url:cleanUrl,
+   title:title||"Медиаматериал",
+   author:author||"KopeykaBlog",
+   kind:inferMediaKind(cleanUrl,kind),
+   postId:postId||"",
+   createdAt:createdAt||0
+  });
+ };
+
+ Object.entries(allPosts||{}).forEach(([id,p])=>{
+  if(!p)return;
+  if(p.mediaUrl)addAsset("post_m_"+id,p.mediaUrl,p.title,p.author,p.mediaType,id,p.createdAt);
+  if(p.cover&&p.cover!==p.mediaUrl)addAsset("post_c_"+id,p.cover,p.title,p.author,"image",id,p.createdAt);
+  const textBlob=((p.description||"")+" "+(p.url||""));
+  const urls=textBlob.match(/https?:\/\/[^\s"'<>]+/gi)||[];
+  urls.forEach((u,i)=>{
+   if(/\.(png|jpe?g|gif|webp|avif|mp4|webm|mov)(\?|$)/i.test(u)){
+    addAsset("post_ext_"+id+"_"+i,u,p.title,p.author,null,id,p.createdAt);
+   }
+  });
+ });
+
+ document.querySelectorAll("#feed article.post").forEach((art,idx)=>{
+  const rawId=(art.id||"").replace(/^post-/,"");
+  const title=art.querySelector("h2")?.textContent?.trim()||"Публикация";
+  const author=art.querySelector(".postmeta a")?.textContent?.trim()||"Автор";
+  art.querySelectorAll("img.cover, video").forEach((el,mIdx)=>{
+   const srcAttr=el.currentSrc||el.getAttribute("src")||"";
+   if(srcAttr)addAsset("dom_"+(rawId||idx)+"_"+mIdx,srcAttr,title,author,el.tagName.toLowerCase()==="video"?"video":"image",rawId,idx);
+  });
+ });
+
+ mediaVault.forEach((item,i)=>{
+  addAsset(item.id||("vault_"+i),item.url,item.title,item.author||"Вы",item.kind,item.postId||"",item.createdAt||0);
+ });
+
+ return Array.from(map.values()).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
+}
+
+window.setMediaFilter=(mode,btn)=>{
+ mediaFilter=mode;
+ visibleMediaLimit=PAGE_SIZE;
+ document.querySelectorAll("#mediaFilterBar button[data-mfilter]").forEach(b=>b.classList.toggle("active",b.dataset.mfilter===mode||b===btn));
+ renderMediaLibrary();
+};
+
+window.addQuickMediaItem=async()=>{
+ const title=($("quickMediaTitle")?.value||"").trim()||"Новый материал";
+ const urlInput=($("quickMediaUrl")?.value||"").trim();
+ const fileInput=$("quickMediaFile")?.files?.[0];
+ let finalUrl="";
+ let kind="image";
+
+ if(fileInput){
+  kind=fileInput.type.startsWith("video/")?"video":"image";
+  try{
+   finalUrl=(await uploadCloudinary(fileInput,null)).url;
+  }catch{
+   finalUrl=await new Promise((res,rej)=>{
+    const r=new FileReader();
+    r.onload=()=>res(r.result);
+    r.onerror=rej;
+    r.readAsDataURL(fileInput);
+   });
+  }
+ }else if(urlInput){
+  if(!isMediaUrlAllowed(urlInput)){toast("Укажи корректную ссылку на фото или видео.");return}
+  finalUrl=urlInput;
+  kind=inferMediaKind(finalUrl,null);
+ }else{
+  toast("Выбери файл или вставь ссылку.");
+  return;
+ }
+
+ mediaVault.unshift({
+  id:"vault_"+Date.now()+"_"+Math.random().toString(36).slice(2,6),
+  title,
+  url:finalUrl,
+  kind,
+  author:resolveActiveNick(),
+  createdAt:Date.now()
+ });
+ saveMediaState();
+ if($("quickMediaTitle"))$("quickMediaTitle").value="";
+ if($("quickMediaUrl"))$("quickMediaUrl").value="";
+ if($("quickMediaFile"))$("quickMediaFile").value="";
+ toast("Материал добавлен в медиатеку!");
+ renderMediaLibrary();
+};
+
+window.toggleMediaFav=id=>{
+ if(!id)return;
+ if(mediaFavs[id])delete mediaFavs[id];
+ else mediaFavs[id]=true;
+ saveMediaState();
+ renderMediaLibrary();
+ updateLightboxControls();
+};
+
+window.copyDirectMediaUrl=async url=>{
+ if(!url)return;
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+  try{await navigator.clipboard.writeText(url);toast("Ссылка на файл скопирована!");return}catch{}
+ }
+ if(copyTextFallback(url))toast("Ссылка на файл скопирована!");
+ else toast("URL: "+url);
+};
+
+window.openMediaLightbox=index=>{
+ if(!currentMediaList.length)return;
+ currentLightboxIdx=((index%currentMediaList.length)+currentMediaList.length)%currentMediaList.length;
+ const item=currentMediaList[currentLightboxIdx];
+ $("lightboxTitle").textContent=item.title||"Медиаматериал";
+ $("lightboxMeta").textContent=`Автор: ${item.author||"Пользователь"} · ${item.kind==="video"?"Видео":"Изображение"} · ${currentLightboxIdx+1}/${currentMediaList.length}`;
+ $("lightboxStage").innerHTML=item.kind==="video"
+  ?`<video src="${escapeHTML(item.url)}" controls autoplay playsinline style="max-width:100%;max-height:62vh;border-radius:10px"></video>`
+  :`<img src="${escapeHTML(item.url)}" alt="" style="max-width:100%;max-height:62vh;object-fit:contain;border-radius:10px">`;
+ $("lightboxPostBtn").style.display=item.postId?"inline-block":"none";
+ updateLightboxControls();
+ $("mediaLightboxModal").classList.remove("hidden");
+};
+
+function updateLightboxControls(){
+ const item=currentMediaList[currentLightboxIdx];
+ const btn=$("lightboxFavBtn");
+ if(item&&btn){
+  const isFav=!!mediaFavs[item.id];
+  btn.classList.toggle("active",isFav);
+  btn.textContent=isFav?"♥ В избранном":"♡ В избранное";
+ }
+}
+
+window.stepMediaLightbox=delta=>openMediaLightbox(currentLightboxIdx+delta);
+window.closeMediaLightbox=()=>{
+ const v=document.querySelector("#lightboxStage video");
+ if(v){try{v.pause()}catch{}}
+ $("mediaLightboxModal")?.classList.add("hidden");
+};
+window.toggleCurrentLightboxFav=()=>{
+ const item=currentMediaList[currentLightboxIdx];
+ if(item)toggleMediaFav(item.id);
+};
+window.copyCurrentLightboxUrl=()=>{
+ const item=currentMediaList[currentLightboxIdx];
+ if(item)copyDirectMediaUrl(item.url);
+};
+window.openCurrentLightboxPost=()=>{
+ const item=currentMediaList[currentLightboxIdx];
+ closeMediaLightbox();
+ if(item&&item.postId)openPostFromFeature(item.postId);
+};
+window.openRandomMedia=()=>{
+ if(!currentMediaList.length){toast("В медиатеке пока нет материалов.");return}
+ const rnd=Math.floor(Math.random()*currentMediaList.length);
+ openMediaLightbox(rnd);
+};
+
+function renderMediaLibrary(){
+ const grid=$("mediaGrid");
+ const countEl=$("mediaCount");
+ if(!grid||!countEl)return;
+ const all=collectAllMediaAssets();
+ const q=($("mediaSearchInput")?.value||"").trim().toLowerCase();
+ const filtered=all.filter(item=>{
+  if(mediaFilter==="image"&&item.kind!=="image")return false;
+  if(mediaFilter==="video"&&item.kind!=="video")return false;
+  if(mediaFilter==="fav"&&!mediaFavs[item.id])return false;
+  if(q){
+   const hay=((item.title||"")+" "+(item.author||"")).toLowerCase();
+   if(!hay.includes(q))return false;
+  }
+  return true;
+ });
+ currentMediaList=filtered;
+ countEl.textContent=`${filtered.length} материалов (всего ${all.length})`;
+
+ const layout=$("mediaLayoutSelect")?.value||"grid";
+ grid.style.gridTemplateColumns=layout==="mosaic"?"repeat(auto-fill,minmax(180px,1fr))":"";
+
+ const slice=filtered.slice(0,visibleMediaLimit);
+ if(!slice.length){
+  grid.innerHTML='<div class="feature-empty" style="grid-column:1/-1">По выбранному фильтру материалов пока нет. Добавь пост с фото/видео или загрузи файл выше.</div>';
+  return;
+ }
+
+ grid.innerHTML=slice.map((x,idx)=>{
+  const isFav=!!mediaFavs[x.id];
+  const mediaEl=x.kind==="video"
+   ?`<video src="${escapeHTML(x.url)}" controls preload="metadata" style="width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:10px;background:#000;cursor:pointer" onclick="openMediaLightbox(${idx})"></video>`
+   :`<img class="feature-cover" src="${escapeHTML(x.url)}" loading="lazy" alt="" style="cursor:pointer" onclick="openMediaLightbox(${idx})">`;
+  return `<article class="feature-card">
+   ${mediaEl}
+   <h3 style="margin:10px 0 4px">${escapeHTML(x.title||"Материал")}</h3>
+   <div class="muted small">Автор: ${escapeHTML(x.author||"Пользователь")} · ${x.kind==="video"?"🎬 Видео":"🖼️ Фото"}</div>
+   <div class="row" style="margin-top:10px;gap:6px">
+    <button type="button" class="secondary ${isFav?"active":""}" onclick="toggleMediaFav('${escapeHTML(x.id)}')" style="padding:7px 10px;font-size:12px">${isFav?"♥":"♡"}</button>
+    <button type="button" class="secondary" onclick="openMediaLightbox(${idx})" style="padding:7px 10px;font-size:12px">🔍</button>
+    <button type="button" class="secondary" onclick="copyDirectMediaUrl('${escapeHTML(x.url)}')" style="padding:7px 10px;font-size:12px">🔗</button>
+    ${x.postId?`<button type="button" class="secondary" onclick="openPostFromFeature('${escapeHTML(x.postId)}')" style="padding:7px 10px;font-size:12px">К посту</button>`:""}
+   </div>
+  </article>`;
+ }).join("");
+
+ if(filtered.length>visibleMediaLimit){
+  grid.insertAdjacentHTML("beforeend",`<div class="feed-footer-bar"><button type="button" class="secondary" onclick="visibleMediaLimit+=PAGE_SIZE;renderMediaLibrary()">Загрузить ещё (${Math.min(PAGE_SIZE,filtered.length-visibleMediaLimit)})</button><button type="button" class="secondary" onclick="scrollToTopFeed()">↑ Подняться наверх</button></div>`);
+ }else{
+  grid.insertAdjacentHTML("beforeend",`<div class="feed-footer-bar"><span class="muted small">Все медиаматериалы по фильтру показаны.</span><button type="button" class="secondary" onclick="scrollToTopFeed()">↑ Подняться наверх</button></div>`);
+ }
+}
+
 function renderAllFeatures(){
  injectCustomRoomsIntoUI();
  renderDirectory($('directorySearch')?.value||'');
@@ -2741,20 +3319,33 @@ function renderAllFeatures(){
   .filter(([,p])=>!cutoff||(p.createdAt||0)>=cutoff)
   .map(([id,p])=>({id,p,likes:Object.keys(allPostLikes[id]||{}).length}))
   .sort((a,b)=>b.likes-a.likes||(b.p.createdAt||0)-(a[1].createdAt||0));
- $("exploreGrid").innerHTML=popular.slice(0,visibleExploreLimit).map(x=>`<article class="feature-card">${mediaHTML(x.p)}<span class="pill">♥ ${x.likes}</span><h3>${escapeHTML(x.p.title||"Без названия")}</h3><p>${renderRichText((x.p.description||"").slice(0,170))}</p><button class="secondary" onclick="openPostFromFeature('${x.id}')">Открыть публикацию</button></article>`).join("")||'<div class="feature-empty">За этот период публикаций пока нет.</div>';
+ const exploreSlice=popular.slice(0,visibleExploreLimit);
+ $("exploreGrid").innerHTML=exploreSlice.map(x=>`<article class="feature-card">${mediaHTML(x.p)}<span class="pill">♥ ${x.likes}</span><h3>${escapeHTML(x.p.title||"Без названия")}</h3><p>${renderRichText((x.p.description||"").slice(0,170))}</p><button class="secondary" onclick="openPostFromFeature('${x.id}')">Открыть публикацию</button></article>`).join("")||'<div class="feature-empty" style="grid-column:1/-1">За этот период публикаций пока нет.</div>';
+ if(popular.length){
+  $("exploreGrid").insertAdjacentHTML("beforeend",`<div class="feed-footer-bar">${popular.length>visibleExploreLimit?`<button class="secondary" onclick="visibleExploreLimit+=PAGE_SIZE;renderAllFeatures()">Загрузить ещё (${Math.min(PAGE_SIZE,popular.length-visibleExploreLimit)})</button>`:`<span class="muted small">Все публикации за выбранный период показаны.</span>`}<button class="secondary" onclick="scrollToTopFeed()">↑ Подняться наверх</button></div>`);
+ }
 
  const authors={};
  posts.forEach(([id,p])=>{const uid=p.authorUid||p.author||"unknown";if(!authors[uid])authors[uid]={nick:p.author||"Пользователь",posts:0,likes:0,verified:!!userProfiles[p.authorUid]?.verified};authors[uid].posts++;authors[uid].likes+=Object.keys(allPostLikes[id]||{}).length});
  const ranks=Object.values(authors).sort((a,b)=>b.likes-a.likes||b.posts-a.posts);
- $("achievementsGrid").innerHTML=ranks.slice(0,visibleAchievementLimit).map(a=>{
-  const awards=[];if(a.posts>=1)awards.push(["📝","Первый пост"]);if(a.posts>=5)awards.push(["✍️","Автор"]);if(a.posts>=10)awards.push(["📚","Много публикаций"]);if(a.likes>=10)awards.push(["❤️","Любимец читателей"]);if(a.likes>=50)awards.push(["🌟","Популярный автор"]);
-  return `<article class="feature-card"><h3>${escapeHTML(a.nick)} ${a.verified?'<span class="verified">✔</span>':""}</h3><p>${a.posts} публикаций · ${a.likes} лайков</p>${awards.map(x=>`<div class="achievement"><b>${x[0]}</b>${x[1]}</div>`).join("")}</article>`;
- }).join("")||'<div class="feature-empty">Достижения появятся после публикаций.</div>';
+ const achSlice=ranks.slice(0,visibleAchievementLimit);
+ $("achievementsGrid").innerHTML=achSlice.map(a=>{
+  const awards=[];
+  if(a.posts>=1)awards.push(["📝","Первый пост"]);
+  if(a.posts>=3)awards.push(["⚡","Активный автор"]);
+  if(a.posts>=5)awards.push(["✍️","Мастер пера"]);
+  if(a.posts>=10)awards.push(["📚","Летописец"]);
+  if(a.likes>=1)awards.push(["👍","Первый лайк"]);
+  if(a.likes>=10)awards.push(["❤️","Любимец читателей"]);
+  if(a.likes>=50)awards.push(["🌟","Звезда блога"]);
+  if(!awards.length)awards.push(["🌱","Новичок клуба"]);
+  return `<article class="feature-card"><h3>${escapeHTML(a.nick)} ${a.verified?'<span class="verified">✔</span>':""}</h3><p class="muted small">${a.posts} публикаций · ${a.likes} лайков</p>${awards.map(x=>`<div class="achievement"><b>${x[0]}</b><span>${escapeHTML(x[1])}</span></div>`).join("")}</article>`;
+ }).join("")||'<div class="feature-empty" style="grid-column:1/-1">Достижения появятся после первых публикаций или активности.</div>';
+ if(ranks.length){
+  $("achievementsGrid").insertAdjacentHTML("beforeend",`<div class="feed-footer-bar">${ranks.length>visibleAchievementLimit?`<button class="secondary" onclick="visibleAchievementLimit+=PAGE_SIZE;renderAllFeatures()">Загрузить ещё (${Math.min(PAGE_SIZE,ranks.length-visibleAchievementLimit)})</button>`:`<span class="muted small">Все участники с достижениями показаны.</span>`}<button class="secondary" onclick="scrollToTopFeed()">↑ Подняться наверх</button></div>`);
+ }
 
- const assets=[];
- posts.forEach(([id,p])=>{if(validUrl(p.mediaUrl))assets.push({url:p.mediaUrl,title:p.title,kind:p.mediaType});else if(validUrl(p.cover))assets.push({url:p.cover,title:p.title,kind:"image"})});
- $("mediaCount").textContent=assets.length+" материалов";
- $("mediaGrid").innerHTML=assets.slice(0,visibleMediaLimit).map(x=>`<article class="feature-card">${x.kind==="video"?`<video src="${escapeHTML(x.url)}" controls style="width:100%;border-radius:10px"></video>`:`<img class="feature-cover" src="${escapeHTML(x.url)}" loading="lazy">`}<h3>${escapeHTML(x.title||"Материал")}</h3><a href="${escapeHTML(x.url)}" target="_blank" rel="noopener">Открыть ↗</a></article>`).join("")||'<div class="feature-empty">Медиатека пока пуста.</div>';
+ renderMediaLibrary();
 }
 </script>
 <script>
