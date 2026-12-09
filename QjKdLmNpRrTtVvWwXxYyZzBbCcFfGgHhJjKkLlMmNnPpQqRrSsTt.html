@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Панель переходов</title>
+<style>
+  :root{
+    --bg:#07090f;
+    --panel:#0d1220;
+    --line:#1d2a44;
+    --text:#dfe7f5;
+    --muted:#6b7a99;
+    --accent:#22d3ee;
+    --accent2:#a855f7;
+    --ok:#34d399;
+    --bad:#f87171;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    min-height:100vh;
+    background:
+      radial-gradient(900px 500px at 15% -10%, rgba(34,211,238,.12), transparent 60%),
+      radial-gradient(800px 500px at 110% 10%, rgba(168,85,247,.12), transparent 60%),
+      var(--bg);
+    color:var(--text);
+    font-family:"Segoe UI",system-ui,-apple-system,sans-serif;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:24px;
+  }
+  .panel{
+    width:100%;
+    max-width:640px;
+    background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,0)) , var(--panel);
+    border:1px solid var(--line);
+    border-radius:20px;
+    padding:28px;
+    box-shadow:0 0 0 1px rgba(34,211,238,.08), 0 24px 60px rgba(0,0,0,.6);
+  }
+  .head{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-bottom:6px;
+  }
+  .dot{
+    width:10px;height:10px;border-radius:50%;
+    background:var(--accent);
+    box-shadow:0 0 12px var(--accent);
+    animation:pulse 1.8s infinite;
+  }
+  @keyframes pulse{50%{opacity:.35}}
+  h1{
+    font-size:19px;
+    font-weight:600;
+    letter-spacing:.3px;
+  }
+  .sub{
+    color:var(--muted);
+    font-size:12.5px;
+    margin-bottom:22px;
+    padding-left:22px;
+  }
+  label{
+    display:block;
+    font-size:12px;
+    color:var(--muted);
+    text-transform:uppercase;
+    letter-spacing:.8px;
+    margin:16px 0 7px;
+  }
+  input{
+    width:100%;
+    padding:13px 15px;
+    background:#080c16;
+    border:1px solid var(--line);
+    border-radius:12px;
+    color:var(--text);
+    font-size:14.5px;
+    outline:none;
+    transition:border .2s, box-shadow .2s;
+  }
+  input:focus{
+    border-color:var(--accent);
+    box-shadow:0 0 0 3px rgba(34,211,238,.15);
+  }
+  .hint{
+    font-size:11.5px;
+    color:var(--muted);
+    margin-top:6px;
+  }
+  .row{
+    display:flex;
+    gap:12px;
+    margin-top:22px;
+  }
+  button{
+    flex:1;
+    padding:14px;
+    border:none;
+    border-radius:12px;
+    font-size:14.5px;
+    font-weight:600;
+    letter-spacing:.4px;
+    cursor:pointer;
+    color:#04121a;
+    background:linear-gradient(135deg,var(--accent),#38bdf8);
+    box-shadow:0 8px 24px rgba(34,211,238,.25);
+    transition:transform .15s, box-shadow .2s, opacity .2s;
+  }
+  button:hover{transform:translateY(-1px);box-shadow:0 12px 28px rgba(34,211,238,.35)}
+  button:active{transform:translateY(0)}
+  button.stop{
+    flex:0 0 120px;
+    background:linear-gradient(135deg,#f87171,#ef4444);
+    color:#fff;
+    box-shadow:0 8px 24px rgba(248,113,113,.25);
+  }
+  button:disabled{opacity:.35;cursor:not-allowed;transform:none;box-shadow:none}
+  .stats{
+    display:grid;
+    grid-template-columns:1fr 1fr 1fr;
+    gap:12px;
+    margin-top:22px;
+  }
+  .stat{
+    background:#080c16;
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:14px 12px;
+    text-align:center;
+  }
+  .stat .v{
+    font-size:20px;
+    font-weight:700;
+    color:var(--accent);
+    font-variant-numeric:tabular-nums;
+  }
+  .stat .k{
+    font-size:10.5px;
+    color:var(--muted);
+    text-transform:uppercase;
+    letter-spacing:.7px;
+    margin-top:4px;
+  }
+  .bar{
+    height:6px;
+    background:#080c16;
+    border:1px solid var(--line);
+    border-radius:99px;
+    margin-top:16px;
+    overflow:hidden;
+  }
+  .bar > i{
+    display:block;
+    height:100%;
+    width:0%;
+    background:linear-gradient(90deg,var(--accent),var(--accent2));
+    transition:width .25s ease;
+  }
+  .log{
+    margin-top:16px;
+    height:150px;
+    overflow-y:auto;
+    background:#05080f;
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:12px;
+    font-family:Consolas,monospace;
+    font-size:12px;
+    line-height:1.7;
+    color:var(--muted);
+  }
+  .log .ok{color:var(--ok)}
+  .log .err{color:var(--bad)}
+  .log .info{color:var(--accent)}
+  .log::-webkit-scrollbar{width:6px}
+  .log::-webkit-scrollbar-thumb{background:var(--line);border-radius:99px}
+</style>
+</head>
+<body>
+<div class="panel">
+  <div class="head"><span class="dot"></span><h1>Панель переходов</h1></div>
+  <div class="sub">Введи ссылку, задай число, запусти.</div>
+
+  <label for="url">Ссылка</label>
+  <input id="url" type="text" placeholder="https://nakruti.net/ref/VMFFSDEM" spellcheck="false">
+  <div class="hint">Любая http(s)-ссылка.</div>
+
+  <label for="count">Переходов</label>
+  <input id="count" type="number" min="1" max="10000" value="100" step="1">
+  <div class="hint">От 1 до 10000.</div>
+
+  <div class="row">
+    <button id="start">Запустить</button>
+    <button id="stop" class="stop" disabled>Стоп</button>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="v" id="sDone">0</div><div class="k">Выполнено</div></div>
+    <div class="stat"><div class="v" id="sTotal">0</div><div class="k">Всего</div></div>
+    <div class="stat"><div class="v" id="sRate">0</div><div class="k">В сек</div></div>
+  </div>
+
+  <div class="bar"><i id="progress"></i></div>
+  <div class="log" id="log"></div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const urlEl = $('url'), countEl = $('count');
+const startBtn = $('start'), stopBtn = $('stop');
+const sDone = $('sDone'), sTotal = $('sTotal'), sRate = $('sRate');
+const progress = $('progress'), logEl = $('log');
+
+let running = false, done = 0, total = 0, timer = null, t0 = 0;
+
+function log(msg, cls){
+  const line = document.createElement('div');
+  if(cls) line.className = cls;
+  const t = new Date().toLocaleTimeString('ru-RU');
+  line.textContent = `[${t}] ${msg}`;
+  logEl.appendChild(line);
+  logEl.scrollTop = logEl.scrollHeight;
+  while(logEl.childElementCount > 200) logEl.removeChild(logEl.firstChild);
+}
+
+function updateRate(){
+  if(!t0) return;
+  const sec = Math.max(0.001, (performance.now() - t0) / 1000);
+  sRate.textContent = Math.round(done / sec);
+}
+
+function fire(url){
+  // Открытие в скрытом фрейме — запрос уходит на сервер.
+  const iframe = document.createElement('iframe');
+  iframe.style.cssText = 'position:absolute;width:1px;height:1px;left:-9999px;top:-9999px;border:0';
+  iframe.src = url;
+  document.body.appendChild(iframe);
+  setTimeout(() => iframe.remove(), 8000);
+}
+
+function reset(){
+  done = 0; total = 0; t0 = 0;
+  sDone.textContent = '0';
+  sTotal.textContent = '0';
+  sRate.textContent = '0';
+  progress.style.width = '0%';
+}
+
+function stop(){
+  running = false;
+  clearInterval(timer); timer = null;
+  startBtn.disabled = false;
+  stopBtn.disabled = true;
+  if(done > 0) log(`Остановлено. Выполнено: ${done}`, 'err');
+}
+
+function validate(){
+  const raw = urlEl.value.trim();
+  if(!raw){ log('Ссылка пустая.', 'err'); return null; }
+  let u;
+  try { u = new URL(raw); } catch(e){ log('Ссылка невалидна.', 'err'); return null; }
+  if(!/^https?:$/.test(u.protocol)){ log('Нужен http или https.', 'err'); return null; }
+  const n = parseInt(countEl.value, 10);
+  if(!Number.isFinite(n) || n < 1){ log('Число переходов: от 1.', 'err'); return null; }
+  return { url: u.href, count: Math.min(n, 10000) };
+}
+
+startBtn.addEventListener('click', () => {
+  if(running) return;
+  const cfg = validate();
+  if(!cfg) return;
+
+  reset();
+  running = true;
+  total = cfg.count;
+  sTotal.textContent = total;
+  startBtn.disabled = true;
+  stopBtn.disabled = false;
+  t0 = performance.now();
+  log(`Старт: ${cfg.url} × ${total}`, 'info');
+
+  timer = setInterval(() => {
+    if(!running) return;
+    fire(cfg.url);
+    done++;
+    sDone.textContent = done;
+    progress.style.width = (done / total * 100).toFixed(2) + '%';
+    updateRate();
+    if(done >= total){
+      log(`Готово. Выполнено: ${done}`, 'ok');
+      stop();
+    }
+  }, 100);
+});
+stopBtn.addEventListener('click', stop);
+</script>
+</body>
+</html>
